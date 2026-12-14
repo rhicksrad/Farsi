@@ -29,3 +29,5 @@ The cover is an original AI-generated illustration for Ketâb. The 24 chapter il
 Persian speech was synthesized locally using Piper with the [Amir](https://huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/amir/medium) and [Ganji](https://huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/ganji/medium) medium models. The model cards identify their training datasets as CC0. The models are not bundled. The audio for reference vocabulary (IDs 480–894) and the corresponding reference readings are shared under the curriculum's CC BY-SA 4.0 terms above.
 
 The reader uses DM Sans, Source Serif 4, Noto Naskh Arabic and Vazirmatn under the SIL Open Font License. See the license files under public/book/fonts. Lucide icons are distributed with the notice in public/book/LUCIDE.txt.
+
+Nima’s synthetic voice uses the [Kokoro-82M model](https://huggingface.co/hexgrad/Kokoro-82M) with the British English bm_george voice and custom Persian phoneme input. Only rendered audio is included. The portrait of the fictional Arash and the tape cover are original AI-generated illustrations. The cassette sound effects were synthesized for this book.

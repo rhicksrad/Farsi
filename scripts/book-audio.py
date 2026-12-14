@@ -14,9 +14,11 @@ output = Path("public/book/audio")
 output.mkdir(parents=True, exist_ok=True)
 rows = json.loads(subprocess.check_output(["node","--input-type=module","-e","""
 import {phrases, vocabulary, alphabet} from './src/course.js';
+import {tapeLines} from "./src/tracks.js";
+import {coachLines} from "./src/expressions.js";
 import {readFileSync} from 'node:fs';
 const words = vocabulary(JSON.parse(readFileSync('public/data/curriculum.json')));
-console.log(JSON.stringify([...phrases,...words,...alphabet]));
+console.log(JSON.stringify([...phrases,...words,...alphabet,...tapeLines,...coachLines]));
 """]))
 
 def voice(name):
@@ -32,6 +34,10 @@ voices = [voice("amir"), voice("ganji")]
 symbols = {"sh":"ʃ","ch":"tʃ","kh":"x","gh":"q1","zh":"ʒ","â":"ɑ","y":"j",
            "j":"dʒ","g":"ɡ","’":"ʔ","'":"ʔ","-":"","w":"w"}
 def phone(word, guess):
+    if word == "châyi":
+        return "tʃɑːjˈiː"
+    if word == "chây":
+        return "tʃˈɑːj"
     raw = re.sub("sh|ch|kh|gh|zh|.",lambda m:symbols.get(m[0],m[0]),word)
     if raw == re.sub("[ˈˌː]", "", guess):
         return guess
@@ -44,7 +50,7 @@ def phone(word, guess):
 
 def render(row):
     i = row["id"]
-    v = voices[i%2 if i<480 else 0]
+    v = voices[i%2 if i<480 else (i-927)%2 if i<975 and i>=927 else 0]
     raw = row["say"].lower().replace("«","").replace("»","").strip()
     if raw[-1] not in "?!.":
         raw += "."
@@ -77,6 +83,6 @@ current = {}
 for row in rows:
     key = str(row['id'])
     current[key] = [row['fa'],row['say']]
-    if current[key]!=before.get(key) or not (output/(key+".mp3")).exists():
+    if key in sys.argv[2:] or current[key]!=before.get(key) or not (output/(key+".mp3")).exists():
         render(row)
 manifest.write_text(json.dumps(current,ensure_ascii=False,indent=1)+"\n")

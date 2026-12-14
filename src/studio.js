@@ -1,0 +1,48 @@
+export default [
+  {
+    title: "Rain, Take Two",
+    fa: "بارون، برداشت دوم",
+    intro: "A friend flips over a nineties mixtape during a late-night sound test for Persian Strike: Retribution.",
+    lines: [
+      ["Where’d the music go?", "آهنگا چی شدن؟", "Âhangâ chi shodan?"],
+      ["I recorded rain on this side of the tape.", "این طرفِ نوار صدای بارون ضبط کردم.", "In taraf-e navâr sedâ-ye bârun zabt kardam."],
+      ["Now do the action movie voice!", "حالا صدای گویندهٔ فیلمای اکشن رو دربیار!", "Hâlâ sedâ-ye guyande-ye filmâ-ye akshen ro darbiyâr!"],
+      ["One man. One city. One storm.", "یک مرد. یک شهر. یک طوفان.", "Yek mard. Yek shahr. Yek tufân."],
+      ["Wait, who’s yelling in the background?", "صبر کن، اون پشت کی داره داد می‌زنه؟", "Sabr kon, un posht ki dâre dâd mizane?"],
+      ["The neighbor. She’s yelling, “Bring the laundry in!”", "همسایه‌ست. داد می‌زنه «لباسا رو بیار تو!»", "Hamsâyast. Dâd mizane «Lebâsâ ro biyâr tu!»"],
+      ["So now every time it rains in the game…", "یعنی الان هر بار توی بازی بارون میاد…", "Ya’ni alân har bâr tu-ye bâzi bârun miâd..."],
+      ["I pause the game and bring the laundry in.", "بازی رو نگه می‌دارم و لباسا رو میارم تو.", "Bâzi ro negah midâram o lebâsâ ro miâram tu."],
+    ],
+    notes: [
+      "Sedâ-ye bârun means “the sound of rain.” After the vowel in sedâ, the linking sound is -ye.",
+      "A trailer voice gives each yek (“one”) its full weight. A friend telling the same story would usually say ye.",
+      "Biyâr is “bring” when you’re talking to one friend. Add tu (“inside”) to say where the laundry should go.",
+      "Hear biyâr (“bring!”) turn into miâram (“I bring”). The final -am tells you who’s doing the work.",
+    ],
+    tryIt: "Give the trailer a new ending. Announce one storm, then ask a friend to bring the tea inside.",
+    lesson: 65,
+  },
+  {
+    title: "Paid Leave",
+    fa: "مرخصی با حقوق",
+    intro: "Over a hand of Galaxy Brain, a friend asks you to invent one more card.",
+    lines: [
+      ["What’s the rarest card you can think of?", "کمیاب‌ترین کارتی که به ذهنت می‌رسه چیه؟", "Kamyâbtarin kârti ke be zehnet mirese chiye?"],
+      ["Paid leave.", "مرخصی با حقوق.", "Morakhkhasi bâ hoghugh."],
+      ["Hold on. Isn’t this game set in space?", "صبر کن ببینم. مگه این بازی توی فضا نیست؟", "Sabr kon bebinam. Mage in bâzi tu-ye fazâ nist?"],
+      ["Yep. You’re the octopus who runs the mafia.", "آره. تو همون هشت‌پایی که رئیس مافیاست.", "Âre. To hamun hasht-pâyi ke ra’is-e mâfiyâst."],
+      ["And you’re my robot?", "تو هم ربات منی؟", "To ham robât-e mani?"],
+      ["I was. You didn’t pay me for three months.", "بودم. سه ماه بهم حقوق ندادی.", "Budam. Se mâh behem hoghugh nadâdi."],
+      ["Then where’s my spaceship?", "پس سفینه‌م کجاست؟", "Pas safinam kojâst?"],
+      ["I sold it. We’re even now.", "فروختمش. حالا بی‌حسابیم.", "Forukhtamesh. Hâlâ bi-hesâbim."],
+    ],
+    notes: [
+      "Bâ means “with.” In morakhkhasi bâ hoghugh, the thing you get with your time off is your pay.",
+      "To hamun … ke means “you’re the very … who.” The -yi on hasht-pâ carries the “you are” after a vowel.",
+      "Budam (“I was”) is a complete deadpan answer. Pause there before explaining what went wrong.",
+      "In forukhtamesh, -am means “I” and -esh means “it.” Three English words fit into one Persian verb.",
+    ],
+    tryIt: "Play the octopus. Offer the robot a month of paid leave, then ask where your ship is.",
+    lesson: 107,
+  },
+];

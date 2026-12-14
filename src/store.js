@@ -6,6 +6,12 @@ export const empty = () => ({
   notes: {},
   schedule: {},
   drafts: {},
+  george: true,
+  illustrated: true,
+  tape: 0,
+  heard: [],
+  focus: {},
+  street: 0,
   night: false,
   large: false,
   slow: false,
@@ -14,23 +20,38 @@ export const empty = () => ({
 });
 export function parse(data) {
   const state = empty();
-  for (const name of ["night", "large", "slow", "roman"])
+  for (const name of [
+    "night",
+    "large",
+    "slow",
+    "roman",
+    "george",
+    "illustrated",
+  ])
     if (typeof data[name] === "boolean") state[name] = data[name];
   if (data.layout === "list") state.layout = "list";
   const valid = (id, max = 120) => Number.isInteger(id) && id >= 0 && id < max;
+  if (valid(data.tape, 6)) state.tape = data.tape;
+  if (valid(data.street)) state.street = data.street;
+  if (Array.isArray(data.heard))
+    state.heard = [...new Set(data.heard.filter((i) => valid(i, 6)))];
+  for (const [id, value] of Object.entries(data.focus ?? {})) {
+    if (valid(+id, 1265) && valid(value, 100) && value > 0)
+      state.focus[+id] = value;
+  }
   if (valid(data.last)) state.last = data.last;
   for (const kind of ["saved", "done"]) {
     if (!Array.isArray(data[kind])) throw Error("Invalid progress file");
     state[kind] = [
       ...new Set(
-        data[kind].filter((n) => valid(n, kind === "done" ? 120 : 927)),
+        data[kind].filter((n) => valid(n, kind === "done" ? 120 : 1265)),
       ),
     ];
   }
   for (const [id, text] of Object.entries(data.notes ?? {}))
     if (valid(+id) && typeof text === "string") state.notes[+id] = text;
   for (const [id, item] of Object.entries(data.schedule ?? {}))
-    if (valid(+id, 927) && valid(item?.step, 6) && Number.isInteger(item.due))
+    if (valid(+id, 1265) && valid(item?.step, 6) && Number.isInteger(item.due))
       state.schedule[+id] = { step: item.step, due: item.due };
   for (const [id, draft] of Object.entries(data.drafts ?? {}))
     if (
@@ -73,4 +94,15 @@ export function today() {
   return (
     Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000
   );
+}
+
+export function rememberMiss(id) {
+  state.focus[id] = Math.min(99, (state.focus[id] ?? 0) + 1);
+  state.schedule[id] = { step: 0, due: today() };
+  save();
+}
+export function focusQueue() {
+  return Object.keys(state.focus)
+    .map(Number)
+    .sort((a, b) => state.focus[b] - state.focus[a]);
 }

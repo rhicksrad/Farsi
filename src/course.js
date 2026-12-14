@@ -27,7 +27,7 @@ export function vocabulary(data) {
     id: index + 480,
     en: english === "i" ? "I" : english,
     fa: persian,
-    say: (source === "project-reviewed" ? phonetic : latin)
+    say: persian === "و" && english === "and" ? "va" : (source === "project-reviewed" ? phonetic : latin)
       .replaceAll("ɡ", "g")
       .replaceAll("Ɂ", "’"),
   }));

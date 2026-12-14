@@ -843,3 +843,5 @@ h2 { font-size: 1.15rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
+.word-label small {display:block; font: 600 .72em/1.1 "DM Sans",sans-serif; color:#594a33}
+.brand strong small {display:block; font: 500 .67rem/1.3 sans-serif; color:#efd39d}

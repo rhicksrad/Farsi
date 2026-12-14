@@ -9,22 +9,22 @@ export default [
         title: "Tea for two",
         lines: [
           ["Hello! What would you like?", "سلام! چی میل دارین؟", "Salâm! Chi meyl dârin?"],
-          ["Hello! Two teas, please.", "سلام! دو تا چای، لطفاً.", "Salâm! Do tâ chây, lotfan."],
+          ["Hello! Two teas, please.", "سلام! دو تا چایی، لطفاً.", "Salâm! Do tâ châyi, lotfan."],
           ["With sugar?", "با شکر؟", "Bâ shekar?"],
           ["No, thanks. Without sugar.", "نه، ممنون. بدون شکر.", "Na, mamnun. Bedun-e shekar."],
         ],
-        note: "Put the number first. Do tâ means “two” when you’re counting things. The noun stays singular, so two teas is do tâ chây.",
+        note: "Put the number first. Do tâ means “two” when you’re counting things. The noun stays singular, so two teas is do tâ châyi.",
         challenge: "Order two teas again, this time with sugar.",
       },
       {
         title: "Introducing yourself",
         lines: [
-          ["Hi, I’m Mina.", "سلام، من مینام.", "Salâm, man Minâm."],
+          ["Hi, I’m Arash.", "سلام، من آرشم.", "Salâm, man Ârasham."],
           ["Hi, I’m Ryan.", "سلام، من رایانم.", "Salâm, man Râyânam."],
           ["Is this your first time here?", "اولین باره میاین اینجا؟", "Avvalin bâre miâyin injâ?"],
           ["Yes, I’m new here.", "آره، اینجا تازه‌واردم.", "Âre, injâ tâze-vârdam."],
         ],
-        note: "The ending -am on Râyân does the work of “am” in English. After a name ending in â, it shortens to -m. Listen for Minâ-m.",
+        note: "The ending -am on Râyân does the work of “am” in English. Listen for it after both names, Ârash-am and Râyân-am.",
         challenge: "Say your name and add that you’re new here, all in one turn.",
       },
       {

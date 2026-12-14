@@ -5,16 +5,34 @@
 Ryan’s English-to-Persian companion to *English with Mina*. The chapters revisit its situations from the other side of the conversation. The dialogues, explanations, exercises and sound guides teach spoken Iranian Persian. The book uses the shared chapter illustrations and a new cover.
 
 - Each of the 24 chapters contains five dialogues and a sentence pattern. Choose any chapter or resume the last unfinished lesson. Read the bilingual exchange, identify three clips, build a Persian reply, then play both sides with a partner or practise solo.
+- Each lesson has its own [Persian miniature and geometric tile](docs/scenes/README.md). Use the expand button beside Print to see the whole painting and replay its opening line. Toggle **Persian backgrounds** from the R menu.
 - The speaker plays one line. Listen plays the whole exchange. Use the speed button for 0.75× playback and the eye to hide romanization. These are synthetic voices and the readings are approximate. Variations in speech and other valid translations are possible.
 - On Speak, choose Study together to take turns translating in opposite directions and swap roles. Optional microphone practice is for local playback only. The ChatGPT option prepares a prompt to copy manually. It never includes personal notes, progress or audio.
 - Use the printer in the lesson toolbar to print the full chapter. Save individual lines with the bookmark. The notebook stores lesson notes. The magnifying glass or / searches across the book.
 - Completing a lesson schedules its two replies for the following day. Practice accepts an optional typed attempt in either script and shows a model for comparison. Ratings are self-reported. “Again” schedules the next day and “Got it” increases the interval to 2, 4, 8, 16 and 32 days.
-- Progress, preferences and notes live in local storage. Select the R monogram to export or import a JSON backup across browsers. No account or server key is required. Do not publish personal backups.
+- On GitHub Pages, progress, preferences and notes live in local storage. Select the R monogram to export or import a JSON backup across browsers. No account or server key is required. Do not publish personal backups.
 - A hidden chapter is waiting behind a search for **بازی**, **bâzi** or **game**. The original game is a separate Vite entry at `arcade.html`. Its top-left title returns to the book.
+
+## Conversation practice
+
+- The small readings follow the Persian words from right to left. A second, continuous reading runs left to right. Search and typed review accept either form. Try the two tea buttons in lesson 1 to compare [chây](https://en.wiktionary.org/wiki/چای) and [châyi](https://en.wiktionary.org/wiki/چایی).
+- Open **Arash** to compare 120 casual phrases with polite alternatives. Each pair includes a note on where the expression fits. Arash is a fictional young Iranian who moved from Tehran to Vancouver. His friend Nima gets the last word in 24 short exchanges. All lesson dialogue is spoken in Persian. The English translations are for reading.
+- Arash uses Piper Amir. Nima uses the George voice from Voice Studio with phonetic input. George has an accent. Compare replays Nima’s line with the Iranian Persian model. In the register quiz, both options use the same voice to avoid giving away the answer.
+- **Side B** contains six fictional scenes inspired by family conversations and Ryan’s games. Record any of Ryan’s replies and play My mix, download it as a WAV, or save it in the private edition. Unsaved takes last only on the current track.
+
+## Private edition
+
+The owner-only Cloudflare Site uses the same sources and a separate Sites hosting manifest with an R2 binding named BUCKET. The authenticated Worker serves a private album with one captioned image per chapter, a saved mix per track and optional pronunciation recordings per line. Stored media is namespaced by the gateway’s authenticated user ID. Keep that deployment owner-only. Never commit personal media or exported progress.
+
+**Book race** combines finished lesson numbers across the owner’s devices. Only completion totals cross between the two textbooks. The receiving Worker on the other book stores the highest confirmed total. Both Workers need a shared BOOK_RACE_KEY set as a hosted secret. The Farsi Worker also needs BOOK_RACE_URL pointing to the other book’s HTTPS score endpoint. These values stay out of the client bundle. Repeated lessons count once. The two books share first place in a tie.
+
+Select the monogram in the public edition to export earlier progress, then import it under the monogram in the private edition. The two sites have separate browser storage. The private edition merges completed lessons. Notes, drafts, practice history and preferences remain on the device.
 
 ## Maintaining the book
 
 Use Node 22.12+ or 24, `npm ci`, then `npm run dev`. Run `npm run check` before release. Vite builds both pages with relative asset URLs for GitHub Pages.
+
+Run `python scripts/george.py /path/to/models` with kokoro-onnx, FFmpeg and the Voice Studio model files to rebuild Nima’s changed clips. Generate the original tape sounds with `python scripts/tape-foley.py`.
 
 The three volumes in `src/volume*.js` each contain eight chapters. Lesson order and the order of the vocabulary list determine stable IDs for audio, bookmarks and progress. Keep these IDs stable or migrate saved state. The chapter patterns live in `src/patterns.js`.
 

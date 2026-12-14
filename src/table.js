@@ -1,0 +1,48 @@
+export default [
+  {
+    title: "Two teas, take one",
+    fa: "دو تا چایی، برداشت اول",
+    intro: "Two books on the kitchen table. You made one to teach English. This one is yours. Press play.",
+    lines: [
+      ["Two teas, please. Is it recording?", "دو تا چایی، لطفاً. داره ضبط می‌کنه؟", "Do tâ châyi, lotfan. Dâre zabt mikone?"],
+      ["Yes, I can even hear your spoon.", "آره، حتی صدای قاشقتون میاد.", "Âre, hattâ sedâ-ye ghâshoghetun miyâd."],
+      ["Does my English book start with tea too?", "کتاب انگلیسی منم با چای شروع می‌شه؟", "Ketâb-e englisi-ye manam bâ chây shoru’ mishe?"],
+      ["Yes, just like my book.", "آره، درست مثل کتاب من.", "Âre, dorost mesl-e ketâb-e man."],
+      ["Shall I speak English and you speak Farsi?", "من انگلیسی حرف بزنم، تو فارسی؟", "Man englisi harf bezanam, to fârsi?"],
+      ["Deal. You go first.", "قبوله. شما شروع کنین.", "Ghabule. Shomâ shoru’ konin."],
+      ["One question first. Will you pour the tea?", "اول یه سؤال. چای می‌ریزی؟", "Avval ye so’âl. Chây mirizi?"],
+      ["Sorry, I haven’t read lesson two yet!", "ببخشین، هنوز درس دوم رو نخوندم!", "Bebakhshin, hanuz dars-e dovvom ro nakhundam!"],
+    ],
+    notes: [
+      "Sedâ-ye … miyâd literally means “the sound of … comes.” Slip in ghâshoghetun, “your spoon,” to say what you can hear.",
+      "Mesl-e means “like.” Add dorost in front for “just like.” Then link ketâb to man with another little e to say “my book.”",
+      "Ghabule seals the deal. Shomâ and the -in in konin make the invitation respectful, even when you’re talking to just one person.",
+      "Hanuz with a negative verb means “not yet.” Khundam is “I read it.” Add na- to get nakhundam.",
+    ],
+    tryIt: "Pick a sound at your table. Describe it in Farsi and ask the other person to name it in English.",
+    lesson: 1,
+  },
+  {
+    title: "Leave it running",
+    fa: "بذارین روشن بمونه",
+    intro: "Back at the kitchen table, a spoon taps the side of a tea glass.",
+    lines: [
+      ["Two teas, please. Is it recording?", "دو تا چایی، لطفاً. داره ضبط می‌کنه؟", "Do tâ châyi, lotfan. Dâre zabt mikone?"],
+      ["Yes. What shall we practise this time?", "آره. این دفعه چی تمرین کنیم؟", "Âre. In daf’e chi tamrin konim?"],
+      ["That reminds me. We used to send my dad tapes.", "یه چیزی یادم افتاد. واسه بابام نوار می‌فرستادیم.", "Ye chizi yâdam oftâd. Vâse bâbâm navâr miferestâdim."],
+      ["Instead of letters?", "به‌جای نامه؟", "Be jâ-ye nâme?"],
+      ["Yes. His favourite part was the very end of the tape.", "آره. ته نوار رو از همه بیشتر دوست داشت.", "Âre. Tah-e navâr ro az hame bishtar dust dâsht."],
+      ["What did you say at the end?", "تهش چی می‌گفتین؟", "Tahesh chi migoftin?"],
+      ["Nothing. Just a spoon in a tea glass. He’d say, “It’s like I’m home.”", "هیچی. فقط صدای قاشق توی استکان. می‌گفت انگار خونه‌م.", "Hichi. Faghat sedâ-ye ghâshogh tu-ye estekân. Migoft engâr khunam."],
+      ["Then let’s leave it running. Shall I pour the tea?", "پس بذارین روشن بمونه. چای بریزم؟", "Pas bezârin rowshan bemune. Chây berizam?"],
+    ],
+    notes: [
+      "In daf’e means “this time.” With a rising voice, the -im in tamrin konim invites the other person to decide with you.",
+      "Be jâ-ye means “instead of.” You can ask a whole follow-up question with just this phrase and a noun.",
+      "Tah-e navâr means “the end of the tape.” Once you both know what you mean, replace the tape with -esh and say tahesh.",
+      "Remember chây mirizi, “will you pour the tea?” Now you’re offering. Start with be- and end with -am to make it chây berizam?",
+    ],
+    tryIt: "Ask someone which sound feels like home to them. Follow up with a question about the person who made that sound.",
+    lesson: 120,
+  },
+];

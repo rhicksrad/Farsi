@@ -1,3 +1,4 @@
+import {phonetic} from "./readings.js";
 import "./style.css";
 import { WORDS } from "./data/words.js";
 import {
@@ -172,12 +173,13 @@ async function spawnWord() {
 
   elements.target.className = "incoming-word";
   elements.target.style.opacity = "";
-  elements.phonetic.textContent = state.currentWord.phonetic;
-  elements.latin.textContent = state.currentWord.latin;
+  const sound = pronunciation(state.currentWord);
+  elements.phonetic.textContent = sound;
+  elements.latin.textContent = state.currentWord.persian==="و"&&state.currentWord.english==="and"?"va":state.currentWord.latin;
   elements.english.textContent = state.currentWord.english;
   elements.persian.textContent = state.currentWord.persian;
   const clues = visibleClues(state.difficulty, state.direction);
-  elements.phonetic.hidden = !clues.phonetic;
+  elements.phonetic.hidden = !clues.persian;
   elements.latin.hidden = !clues.latin;
   elements.english.hidden = !clues.english;
   elements.persian.hidden = !clues.persian;
@@ -335,6 +337,11 @@ function pointOnCurve(start, control, end, progress) {
   };
 }
 
+function pronunciation(word) {
+  if(word.persian==="و"&&word.english==="and")return "va";
+  const reading=word.source && word.source!=="project-reviewed"?word.latin:word.phonetic;
+  return phonetic(reading.replaceAll("ɡ","g"));
+}
 function renderBank(words) {
   elements.bank.replaceChildren();
   for (const [index, word] of words.entries()) {
@@ -355,6 +362,9 @@ function renderBank(words) {
       button.classList.add("persian-bank");
       label.lang = "fa";
       label.dir = "rtl";
+      const sound = document.createElement("small");
+      sound.lang="en";sound.dir="ltr";sound.textContent=pronunciation(word);
+      label.append(sound);
     }
     button.append(number, label);
     button.addEventListener("click", () => fireAnswer(button, word));
@@ -612,7 +622,7 @@ function updateDifficultyCopy() {
     ? "pronunciation, Latin spelling, and Persian script"
     : settings.showLatin
       ? "Latin spelling and Persian script"
-      : "Persian script only";
+      : "Persian with sound guide";
   elements.instructions.textContent = `${capitalize(state.difficulty)} mode: ${clues}.`;
   elements.bankCount.textContent = `${settings.bankSize} words`;
 }

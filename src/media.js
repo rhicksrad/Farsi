@@ -1,3 +1,4 @@
+import { audioSource } from "./corrections.js";
 import { state, toast } from "./store.js";
 import { icon } from "./ui.js";
 
@@ -12,13 +13,29 @@ function display() {
     el.setAttribute("aria-label", playing ? "Stop playback" : "Play Persian");
     el.closest(".line")?.classList.toggle("playing", playing);
   });
+  document.querySelectorAll("[data-compare]").forEach((el) => {
+    el.classList.toggle(
+      "playing",
+      current === (state.george ? "audio/" : "george/") + el.dataset.compare,
+    );
+    if (current === (state.george ? "audio/" : "george/") + el.dataset.compare)
+      el.closest(".line")?.classList.add("playing");
+  });
+  const aside = document.querySelector("[data-action^='aside/']");
+  if (aside)
+    aside.innerHTML =
+      queue.length && queue[0] >= 1216
+        ? icon("Pause") + " Stop"
+        : icon("Play") + " Play both";
   const all = document.querySelector("[data-action=listen]");
   if (all)
-    all.innerHTML = queue.length
-      ? icon("Pause") + " Stop"
-      : icon("Play") + " Listen";
+    all.innerHTML =
+      queue.length && queue[0] < 480
+        ? icon("Pause") + " Stop"
+        : icon("Play") + " Listen";
 }
 export function silence() {
+  document.dispatchEvent(new Event("ketab-stop"));
   if (track) {
     track.pause();
     track.onended = null;
@@ -28,7 +45,7 @@ export function silence() {
   queue = [];
   display();
 }
-export function speak(ids) {
+export function speak(ids, model = false) {
   const stop = Array.isArray(ids) ? queue.length : current === ids;
   silence();
   if (stop) return;
@@ -36,7 +53,10 @@ export function speak(ids) {
   track ??= new Audio();
   function next(i) {
     current = queue.length ? queue[i] : ids;
-    track.src = `./book/audio/${current}.mp3`;
+    track.src =
+      typeof current === "number"
+        ? audioSource(current, model)
+        : `./book/${current}.mp3`;
     track.playbackRate = state.slow ? 0.75 : 1;
     track.onended = () => (i + 1 < queue.length ? next(i + 1) : silence());
     track.play().catch((err) => {

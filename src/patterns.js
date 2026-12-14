@@ -5,13 +5,13 @@ export const patterns = [
     "Counting things",
     [
       ["دو تا", "do tâ", "two"],
-      ["چای", "chây", "tea"],
+      ["چایی", "châyi", "tea"],
       ["لطفاً", "lotfan", "please"],
     ],
     "Tâ is a counter. Leave the thing you count in the singular. Swap in se for three or panj for five.",
     "Ask for three teas.",
-    ["سه تا چای، لطفاً", "دو تا چای، لطفاً"],
-    ["Se tâ chây, lotfan.", "Do tâ chây, lotfan."],
+    ["سه تا چایی، لطفاً", "دو تا چایی، لطفاً"],
+    ["Se tâ châyi, lotfan.", "Do tâ châyi, lotfan."],
     0,
   ],
   [

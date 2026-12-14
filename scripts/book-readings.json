@@ -4,8 +4,8 @@
   "Salâm! Chi meyl dârin?"
  ],
  "1": [
-  "سلام! دو تا چای، لطفاً.",
-  "Salâm! Do tâ chây, lotfan."
+  "سلام! دو تا چایی، لطفاً.",
+  "Salâm! Do tâ châyi, lotfan."
  ],
  "2": [
   "با شکر؟",
@@ -16,8 +16,8 @@
   "Na, mamnun. Bedun-e shekar."
  ],
  "4": [
-  "سلام، من مینام.",
-  "Salâm, man Minâm."
+  "سلام، من آرشم.",
+  "Salâm, man Ârasham."
  ],
  "5": [
   "سلام، من رایانم.",
@@ -1916,8 +1916,8 @@
   "Ki avval shoru' mikone?"
  ],
  "479": [
-  "من شروع می‌کنم. همه‌چی با دو تا چای شروع شد.",
-  "Man shoru' mikonam. Hamechi bâ do tâ chây shoru' shod."
+  "من شروع می‌کنم. همه‌چی با دو تا چایی شروع شد.",
+  "Man shoru' mikonam. Hamechi bâ do tâ châyi shoru' shod."
  ],
  "480": [
   "سلام",
@@ -2109,7 +2109,7 @@
  ],
  "527": [
   "و",
-  "vâv"
+  "va"
  ],
  "528": [
   "بودن",
@@ -3706,5 +3706,1357 @@
  "926": [
   "یک",
   "yek"
+ ],
+ "927": [
+  "دو تا چایی، لطفاً. داره ضبط می‌کنه؟",
+  "Do tâ châyi, lotfan. Dâre zabt mikone?"
+ ],
+ "928": [
+  "آره، حتی صدای قاشقتون میاد.",
+  "Âre, hattâ sedâ-ye ghâshoghetun miyâd."
+ ],
+ "929": [
+  "کتاب انگلیسی منم با چای شروع می‌شه؟",
+  "Ketâb-e englisi-ye manam bâ chây shoru’ mishe?"
+ ],
+ "930": [
+  "آره، درست مثل کتاب من.",
+  "Âre, dorost mesl-e ketâb-e man."
+ ],
+ "931": [
+  "من انگلیسی حرف بزنم، تو فارسی؟",
+  "Man englisi harf bezanam, to fârsi?"
+ ],
+ "932": [
+  "قبوله. شما شروع کنین.",
+  "Ghabule. Shomâ shoru’ konin."
+ ],
+ "933": [
+  "اول یه سؤال. چای می‌ریزی؟",
+  "Avval ye so’âl. Chây mirizi?"
+ ],
+ "934": [
+  "ببخشین، هنوز درس دوم رو نخوندم!",
+  "Bebakhshin, hanuz dars-e dovvom ro nakhundam!"
+ ],
+ "935": [
+  "چرا اسم موتور بازی‌هاتو گذاشتی قنات؟",
+  "Cherâ esm-e motor-e bâzihâto gozâshti Ghanât?"
+ ],
+ "936": [
+  "قنات رو نمی‌بینین، ولی آبش به باغتون می‌رسه.",
+  "Ghanât ro nemibinin, vali âbesh be bâghetun mirese."
+ ],
+ "937": [
+  "خب، از مال تو چی رد می‌شه؟",
+  "Khob, az mâl-e to chi rad mishe?"
+ ],
+ "938": [
+  "یه چیز رو توی موتور عوض می‌کنم، هر سه تا بازی عوض می‌شن.",
+  "Ye chiz ro tu-ye motor avaz mikonam, har se tâ bâzi avaz mishan."
+ ],
+ "939": [
+  "اگه اشتباه کنی چی؟",
+  "Age eshtebâh koni chi?"
+ ],
+ "940": [
+  "فرض کنین توی پاسارگاد بارون میاد.",
+  "Farz konin tu-ye Pâsârgâd bârun miâd."
+ ],
+ "941": [
+  "خب، چه عیبی داره؟",
+  "Khob, che eybi dâre?"
+ ],
+ "942": [
+  "هیچی. ولی توی سفینه هم داره بارون میاد!",
+  "Hichi. Vali tu-ye safine ham dâre bârun miâd!"
+ ],
+ "943": [
+  "کل پاسارگاد رو ساختی. دنبال کی راه افتادی؟",
+  "Koll-e Pâsârgâd ro sâkhti. Donbâl-e ki râh oftâdi?"
+ ],
+ "944": [
+  "اون آقاهه. صبح رفت نون بگیره.",
+  "Un âghâhe. Sobh raft nun begire."
+ ],
+ "945": [
+  "هنوز توی راهه؟",
+  "Hanuz tu-ye râhe?"
+ ],
+ "946": [
+  "آره. کاخ رو گذاشتم درست سر راهش.",
+  "Âre. Kâkh ro gozâshtam dorost sar-e râhesh."
+ ],
+ "947": [
+  "چرا نونوایی رو جابه‌جا نمی‌کنی؟",
+  "Cherâ nunvâyi ro jâbejâ nemikoni?"
+ ],
+ "948": [
+  "نونوا زودتر اومده بود.",
+  "Nunvâ zudtar umade bud."
+ ],
+ "949": [
+  "پس واسه همینه که شهر ساختن رو دوست داری؟",
+  "Pas vâse-ye hamine ke shahr sâkhtan ro dust dâri?"
+ ],
+ "950": [
+  "دقیقاً. یه کاخ رو جابه‌جا می‌کنم تا یه نفر با نون گرم برسه خونه.",
+  "Daghighan. Ye kâkh ro jâbejâ mikonam tâ ye nafar bâ nun-e garm berese khune."
+ ],
+ "951": [
+  "آهنگا چی شدن؟",
+  "Âhangâ chi shodan?"
+ ],
+ "952": [
+  "این طرفِ نوار صدای بارون ضبط کردم.",
+  "In taraf-e navâr sedâ-ye bârun zabt kardam."
+ ],
+ "953": [
+  "حالا صدای گویندهٔ فیلمای اکشن رو دربیار!",
+  "Hâlâ sedâ-ye guyande-ye filmâ-ye akshen ro darbiyâr!"
+ ],
+ "954": [
+  "یک مرد. یک شهر. یک طوفان.",
+  "Yek mard. Yek shahr. Yek tufân."
+ ],
+ "955": [
+  "صبر کن، اون پشت کی داره داد می‌زنه؟",
+  "Sabr kon, un posht ki dâre dâd mizane?"
+ ],
+ "956": [
+  "همسایه‌ست. داد می‌زنه «لباسا رو بیار تو!»",
+  "Hamsâyast. Dâd mizane «Lebâsâ ro biyâr tu!»"
+ ],
+ "957": [
+  "یعنی الان هر بار توی بازی بارون میاد…",
+  "Ya’ni alân har bâr tu-ye bâzi bârun miâd..."
+ ],
+ "958": [
+  "بازی رو نگه می‌دارم و لباسا رو میارم تو.",
+  "Bâzi ro negah midâram o lebâsâ ro miâram tu."
+ ],
+ "959": [
+  "کمیاب‌ترین کارتی که به ذهنت می‌رسه چیه؟",
+  "Kamyâbtarin kârti ke be zehnet mirese chiye?"
+ ],
+ "960": [
+  "مرخصی با حقوق.",
+  "Morakhkhasi bâ hoghugh."
+ ],
+ "961": [
+  "صبر کن ببینم. مگه این بازی توی فضا نیست؟",
+  "Sabr kon bebinam. Mage in bâzi tu-ye fazâ nist?"
+ ],
+ "962": [
+  "آره. تو همون هشت‌پایی که رئیس مافیاست.",
+  "Âre. To hamun hasht-pâyi ke ra’is-e mâfiyâst."
+ ],
+ "963": [
+  "تو هم ربات منی؟",
+  "To ham robât-e mani?"
+ ],
+ "964": [
+  "بودم. سه ماه بهم حقوق ندادی.",
+  "Budam. Se mâh behem hoghugh nadâdi."
+ ],
+ "965": [
+  "پس سفینه‌م کجاست؟",
+  "Pas safinam kojâst?"
+ ],
+ "966": [
+  "فروختمش. حالا بی‌حسابیم.",
+  "Forukhtamesh. Hâlâ bi-hesâbim."
+ ],
+ "967": [
+  "دو تا چایی، لطفاً. داره ضبط می‌کنه؟",
+  "Do tâ châyi, lotfan. Dâre zabt mikone?"
+ ],
+ "968": [
+  "آره. این دفعه چی تمرین کنیم؟",
+  "Âre. In daf’e chi tamrin konim?"
+ ],
+ "969": [
+  "یه چیزی یادم افتاد. واسه بابام نوار می‌فرستادیم.",
+  "Ye chizi yâdam oftâd. Vâse bâbâm navâr miferestâdim."
+ ],
+ "970": [
+  "به‌جای نامه؟",
+  "Be jâ-ye nâme?"
+ ],
+ "971": [
+  "آره. ته نوار رو از همه بیشتر دوست داشت.",
+  "Âre. Tah-e navâr ro az hame bishtar dust dâsht."
+ ],
+ "972": [
+  "تهش چی می‌گفتین؟",
+  "Tahesh chi migoftin?"
+ ],
+ "973": [
+  "هیچی. فقط صدای قاشق توی استکان. می‌گفت انگار خونه‌م.",
+  "Hichi. Faghat sedâ-ye ghâshogh tu-ye estekân. Migoft engâr khunam."
+ ],
+ "974": [
+  "پس بذارین روشن بمونه. چای بریزم؟",
+  "Pas bezârin rowshan bemune. Chây berizam?"
+ ],
+ "975": [
+  "دمت گرم، چایی چسبید!",
+  "Damet garm, châyi chasbid!"
+ ],
+ "976": [
+  "دستتون درد نکنه، چای خیلی خوب بود.",
+  "Dastetun dard nakone, chây kheyli khub bud."
+ ],
+ "977": [
+  "چه خبرا؟ من رایانم.",
+  "Che khabarâ? Man Râyânam."
+ ],
+ "978": [
+  "سلام، رایان هستم. خوشوقتم.",
+  "Salâm, Râyân hastam. Khoshvaghtam."
+ ],
+ "979": [
+  "بیا اون میز رو بقاپیم.",
+  "Biyâ un miz ro beghâpim."
+ ],
+ "980": [
+  "می‌شه اون میز رو بگیریم؟",
+  "Mishe un miz ro begirim?"
+ ],
+ "981": [
+  "جا واسه منم هست؟",
+  "Jâ vâse manam hast?"
+ ],
+ "982": [
+  "اجازه هست کنارتون بشینم؟",
+  "Ejâze hast kenâretun beshinam?"
+ ],
+ "983": [
+  "پایه‌ای یه دست بزنیم؟",
+  "Pâye-i ye dast bezanim?"
+ ],
+ "984": [
+  "دوست دارین یه دست شطرنج بازی کنیم؟",
+  "Dust dârin ye dast shatranj bâzi konim?"
+ ],
+ "985": [
+  "من با قرمزا بیشتر حال می‌کنم.",
+  "Man bâ ghermezâ bishtar hâl mikonam."
+ ],
+ "986": [
+  "قرمزها رو بیشتر دوست دارم.",
+  "Ghermezhâ ro bishtar dust dâram."
+ ],
+ "987": [
+  "یه ذره زعفرونم بنداز تو سبد.",
+  "Ye zarre za’ferunam bendâz tu sabad."
+ ],
+ "988": [
+  "یه کم زعفرون هم می‌دین، لطفاً؟",
+  "Ye kam za’ferun ham midin, lotfan?"
+ ],
+ "989": [
+  "این انارا حرف ندارن!",
+  "In anârâ harf nadâran!"
+ ],
+ "990": [
+  "این انارها واقعاً عالی‌ان.",
+  "In anârhâ vâghean âli-an."
+ ],
+ "991": [
+  "مامانم عاشق این گلاست.",
+  "Mâmânam âshegh-e in golâst."
+ ],
+ "992": [
+  "مادرم این گل‌ها رو خیلی دوست دارن.",
+  "Mâdaram in golhâ ro kheyli dust dâran."
+ ],
+ "993": [
+  "چقدر پیاده شدم؟",
+  "Cheghadr piyâde shodam?"
+ ],
+ "994": [
+  "جمعش چقدر شد، ببخشید؟",
+  "Jam’esh cheghadr shod, bebakhshid?"
+ ],
+ "995": [
+  "این می‌ره مرکز شهر یا پرت می‌شم؟",
+  "In mire markaz-e shahr yâ part misham?"
+ ],
+ "996": [
+  "ببخشید، این اتوبوس می‌ره مرکز شهر؟",
+  "Bebakhshid, in otobus mire markaz-e shahr?"
+ ],
+ "997": [
+  "یه ایستگاه دیگه مونده، آره؟",
+  "Ye istgâh-e dige munde, âre?"
+ ],
+ "998": [
+  "ببخشید، ایستگاه بعد باید پیاده شم؟",
+  "Bebakhshid, istgâh-e ba’d bâyad piyâde sham?"
+ ],
+ "999": [
+  "آها، گرفتم! روبه‌روی بانکه.",
+  "Âhâ, gereftam! Ruberu-ye bânke."
+ ],
+ "1000": [
+  "متوجه شدم، روبه‌روی بانکه. ممنون.",
+  "Motavajjeh shodam, ruberu-ye bânke. Mamnun."
+ ],
+ "1001": [
+  "همین‌جا پیاده‌م کن، قربونت.",
+  "Haminjâ piyâde-m kon, ghorbunet."
+ ],
+ "1002": [
+  "لطف می‌کنین همین‌جا نگه دارین؟",
+  "Lotf mikonin haminjâ negah dârin?"
+ ],
+ "1003": [
+  "کتاب شطرنج کجا گیر میاد؟",
+  "Ketâb-e shatranj kojâ gir miâd?"
+ ],
+ "1004": [
+  "ببخشید، کتاب شطرنج کدوم قفسه‌ست؟",
+  "Bebakhshid, ketâb-e shatranj kodum ghafase-st?"
+ ],
+ "1005": [
+  "شنبه یه سر میام.",
+  "Shanbe ye sar miâm."
+ ],
+ "1006": [
+  "اگه اجازه بدین، شنبه صبح میام.",
+  "Age ejâze bedin, shanbe sobh miâm."
+ ],
+ "1007": [
+  "بریم یه دوری بزنیم؟",
+  "Berim ye dowri bezanim?"
+ ],
+ "1008": [
+  "مایلین یه کم قدم بزنیم؟",
+  "Mâyelin ye kam ghadam bezanim?"
+ ],
+ "1009": [
+  "پس یازده، حله؟",
+  "Pas yâzdah, halle?"
+ ],
+ "1010": [
+  "پس ساعت یازده براتون مناسبه؟",
+  "Pas sâ’at-e yâzdah barâtun monâsebe?"
+ ],
+ "1011": [
+  "جمعه پاشو بیا پیشمون.",
+  "Jom’e pâsho biyâ pishemun."
+ ],
+ "1012": [
+  "خوشحال می‌شیم جمعه تشریف بیارین.",
+  "Khoshhâl mishim jom’e tashrif biyârin."
+ ],
+ "1013": [
+  "دم در می‌بینمت، دیر نکنی‌ها!",
+  "Dam-e dar mibinamet, dir nakoni hâ!"
+ ],
+ "1014": [
+  "جلوی ورودی منتظرتون می‌مونم.",
+  "Jelo-ye vorudi montazeretun mimunam."
+ ],
+ "1015": [
+  "این داداشته؟ عین خودته!",
+  "In dâdâshete? Eyn-e khodete!"
+ ],
+ "1016": [
+  "ایشون برادرتون هستن؟ خیلی شبیهتونن.",
+  "Ishun barâdaretun hastan? Kheyli shabihetunan."
+ ],
+ "1017": [
+  "چه صدای خفنی داره!",
+  "Che sedâ-ye khafani dâre!"
+ ],
+ "1018": [
+  "چه صدای دلنشینی دارن!",
+  "Che sedâ-ye delneshini dâran!"
+ ],
+ "1019": [
+  "بیا یه دست بزنیم، خودم ساختمش!",
+  "Biyâ ye dast bezanim, khodam sâkhtamesh!"
+ ],
+ "1020": [
+  "دوست دارین بازیم رو امتحان کنین؟",
+  "Dust dârin bâzim ro emtehân konin?"
+ ],
+ "1021": [
+  "ببین نعنام چه گلی کاشته!",
+  "Bebin na’nâm che goli kâshte!"
+ ],
+ "1022": [
+  "ببینین نعنای من چقدر خوب رشد کرده.",
+  "Bebinin na’nâ-ye man cheghadr khub roshd karde."
+ ],
+ "1023": [
+  "یه داستان باحال سراغ داری؟",
+  "Ye dâstân-e bâhâl sorâgh dâri?"
+ ],
+ "1024": [
+  "ممکنه یه داستان ساده معرفی کنین؟",
+  "Momkene ye dâstân-e sâde mo’arrefi konin?"
+ ],
+ "1025": [
+  "انگار از ته چاه حرف می‌زنی!",
+  "Engâr az tah-e châh harf mizani!"
+ ],
+ "1026": [
+  "صداتون خیلی ضعیفه. می‌شه بلندتر صحبت کنین؟",
+  "Sedâtun kheyli za’ife. Mishe bolandtar sohbat konin?"
+ ],
+ "1027": [
+  "تهش رو نگرفتم، چی گفتی؟",
+  "Tahesh ro nagereftam, chi gofti?"
+ ],
+ "1028": [
+  "می‌شه آخرش رو دوباره بگین؟",
+  "Mishe âkharesh ro dobâre begin?"
+ ],
+ "1029": [
+  "اسمشو برام هجی می‌کنی؟",
+  "Esmesho barâm heji mikoni?"
+ ],
+ "1030": [
+  "لطف می‌کنین اسمشون رو هجی کنین؟",
+  "Lotf mikonin esmeshun ro heji konin?"
+ ],
+ "1031": [
+  "قاطی کردم، پونزده یا پنجاه؟",
+  "Ghâti kardam, punzdah yâ panjâh?"
+ ],
+ "1032": [
+  "ببخشید، فرمودین پانزده یا پنجاه؟",
+  "Bebakhshid, farmudin pânzdah yâ panjâh?"
+ ],
+ "1033": [
+  "در قرمزه رو دیدی؟ خودشه!",
+  "Dar-e ghermeze ro didi? Khodeshe!"
+ ],
+ "1034": [
+  "همون خونه‌ست که درش قرمزه.",
+  "Hamun khunast ke daresh ghermeze."
+ ],
+ "1035": [
+  "برگشت رو هم بگیرم که خیالم راحت شه؟",
+  "Bargasht ro ham begiram ke khiyâlam râhat she?"
+ ],
+ "1036": [
+  "می‌شه بلیت برگشت رو هم الان بگیرم؟",
+  "Mishe belit-e bargasht ro ham alân begiram?"
+ ],
+ "1037": [
+  "باز قطار تأخیر داره؟ ای بابا!",
+  "Bâz ghatâr ta’khir dâre? Ey bâbâ!"
+ ],
+ "1038": [
+  "ببخشید، مشخصه قطار کی می‌رسه؟",
+  "Bebakhshid, moshakhkhase ghatâr key mirese?"
+ ],
+ "1039": [
+  "با همین بلیت راهم می‌دن؟",
+  "Bâ hamin belit râham midan?"
+ ],
+ "1040": [
+  "این بلیت برای قطار بعدی هم معتبره؟",
+  "In belit barâ-ye ghatâr-e ba’di ham mo’tabare?"
+ ],
+ "1041": [
+  "پاشو جامونو عوض کنیم.",
+  "Pâsho jâmuno avaz konim."
+ ],
+ "1042": [
+  "اگه زحمتی نیست، جامون رو عوض کنیم؟",
+  "Age zahmati nist, jâmun ro avaz konim?"
+ ],
+ "1043": [
+  "از کشتی جا موندیم، حالا چی کار کنیم؟",
+  "Az keshti jâ mundim, hâlâ chi kâr konim?"
+ ],
+ "1044": [
+  "به کشتی نرسیدیم. امکانش هست یه شب دیگه بمونیم؟",
+  "Be keshti naresidim. Emkânesh hast ye shab-e dige bemunim?"
+ ],
+ "1045": [
+  "چه سوتی‌ای دادم! اتوبوس رو اشتباه سوار شدم.",
+  "Che suti-i dâdam! Otobus ro eshtebâh savâr shodam."
+ ],
+ "1046": [
+  "اشتباهی سوار یه اتوبوس دیگه شدم.",
+  "Eshtebâhi savâr-e ye otobus-e dige shodam."
+ ],
+ "1047": [
+  "تا ورزشگاه رو پیاده گز کردم.",
+  "Tâ varzeshgâh ro piyâde gaz kardam."
+ ],
+ "1048": [
+  "بقیهٔ راه رو تا ورزشگاه پیاده رفتم.",
+  "Baghiye-ye râh ro tâ varzeshgâh piyâde raftam."
+ ],
+ "1049": [
+  "دو یک بردیم! عجب حالی داد!",
+  "Do yek bordim! Ajab hâli dâd!"
+ ],
+ "1050": [
+  "دو بر یک بردیم. خیلی خوش گذشت.",
+  "Do bar yek bordim. Kheyli khosh gozasht."
+ ],
+ "1051": [
+  "دیدم کیفم نیست، دلم ریخت!",
+  "Didam kifam nist, delam rikht!"
+ ],
+ "1052": [
+  "متوجه شدم کیفم نیست. خیلی نگران شدم.",
+  "Motavajjeh shodam kifam nist. Kheyli negarân shodam."
+ ],
+ "1053": [
+  "دنیا رو ببین! آخرش با هم رفتیم شام.",
+  "Donyâ ro bebin! Âkharesh bâ ham raftim shâm."
+ ],
+ "1054": [
+  "چه تصادف جالبی! آخرش با هم شام خوردیم.",
+  "Che tasâdof-e jâlebi! Âkharesh bâ ham shâm khordim."
+ ],
+ "1055": [
+  "صدات تیکه‌تیکه میاد.",
+  "Sedât tikke-tikke miyâd."
+ ],
+ "1056": [
+  "صداتون قطع و وصل می‌شه.",
+  "Sedâtun ghat’ o vasl mishe."
+ ],
+ "1057": [
+  "سقفتو حفظ شدم! دوربینو عوض کن.",
+  "Saghfeto hefz shodam! Durbino avaz kon."
+ ],
+ "1058": [
+  "فقط سقف رو می‌بینم. می‌شه دوربین رو عوض کنین؟",
+  "Faghat saghf ro mibinam. Mishe durbin ro avaz konin?"
+ ],
+ "1059": [
+  "یه کوچولو برو عقب، تابلو جا شه.",
+  "Ye kuchulu boro aghab, tâblo jâ she."
+ ],
+ "1060": [
+  "لطفاً کمی عقب‌تر برین تا کل تابلو دیده بشه.",
+  "Lotfan kami aghabtar berin tâ kol-e tâblo dide beshe."
+ ],
+ "1061": [
+  "باز تصویرت هنگ کرد!",
+  "Bâz tasviret hang kard!"
+ ],
+ "1062": [
+  "تصویرتون دوباره ثابت موند.",
+  "Tasviretun dobâre sâbet mund."
+ ],
+ "1063": [
+  "یه کلوزآپ بگیر بفرست.",
+  "Ye keluzâp begir beferest."
+ ],
+ "1064": [
+  "می‌شه یه عکس از نزدیک برام بفرستین؟",
+  "Mishe ye aks az nazdik barâm beferestin?"
+ ],
+ "1065": [
+  "دم عیده، تهران قفله!",
+  "Dam-e eyde, Tehrân ghofle!"
+ ],
+ "1066": [
+  "نزدیک عیده و ترافیک تهران خیلی سنگینه.",
+  "Nazdik-e eyde o terâfik-e Tehrân kheyli sangine."
+ ],
+ "1067": [
+  "وای، دهنم آب افتاد!",
+  "Vây, dahanam âb oftâd!"
+ ],
+ "1068": [
+  "چه بوی خوبی میاد! حسابی اشتها پیدا کردم.",
+  "Che bu-ye khubi miyâd! Hesâbi eshtehâ peydâ kardam."
+ ],
+ "1069": [
+  "ته‌دیگش حرف نداره!",
+  "Tahdigesh harf nadâre!"
+ ],
+ "1070": [
+  "ته‌دیگتون واقعاً عالیه.",
+  "Tahdigetun vâghe’an âliye."
+ ],
+ "1071": [
+  "واسه کوکو همیشه جا دارم!",
+  "Vâse kuku hamishe jâ dâram!"
+ ],
+ "1072": [
+  "ممنون، یه تکه کوکو هم میل دارم.",
+  "Mamnun, ye tekke kuku ham meyl dâram."
+ ],
+ "1073": [
+  "عیدت مبارک! عیدی‌م کو؟",
+  "Eydet mobârak! Eydim ku?"
+ ],
+ "1074": [
+  "عیدتون مبارک! سال خوبی داشته باشین.",
+  "Eydetun mobârak! Sâl-e khubi dâshte bâshin."
+ ],
+ "1075": [
+  "یکشنبه پایه‌ای؟",
+  "Yekshanbe pâye-i?"
+ ],
+ "1076": [
+  "یکشنبه براتون مناسبه؟",
+  "Yekshanbe barâtun monâsebe?"
+ ],
+ "1077": [
+  "حله، شیش و نیم می‌بینمت.",
+  "Halle, shish o nim mibinamet."
+ ],
+ "1078": [
+  "بسیار خوب، ساعت شش و نیم می‌بینمتون.",
+  "Besyâr khub, sâ’at-e shesh o nim mibinametun."
+ ],
+ "1079": [
+  "یه لوکیشن بده، گم شدم!",
+  "Ye lokeyshen bede, gom shodam!"
+ ],
+ "1080": [
+  "ممکنه محل دقیق قرار رو روی نقشه برام بفرستین؟",
+  "Momkene mahall-e daghigh-e gharâr ro ru-ye naghshe barâm beferestin?"
+ ],
+ "1081": [
+  "بارون گرفت، می‌پریم تو کافه.",
+  "Bârun gereft, miparim tu kâfe."
+ ],
+ "1082": [
+  "اگه بارون گرفت، می‌تونیم بریم کافه.",
+  "Age bârun gereft, mitunim berim kâfe."
+ ],
+ "1083": [
+  "تخته رو بیار، یه دست بزنیم.",
+  "Takhte ro biyâr, ye dast bezanim."
+ ],
+ "1084": [
+  "اگه می‌شه تخته‌نرد رو بیارین تا یه دست بازی کنیم.",
+  "Age mishe takhte nard ro biyârin tâ ye dast bâzi konim."
+ ],
+ "1085": [
+  "داداش، بسته واسه کیه؟",
+  "Dâdâsh, baste vâse kiye?"
+ ],
+ "1086": [
+  "ببخشید، بسته به اسم کیه؟",
+  "Bebakhshid, baste be esm-e kiye?"
+ ],
+ "1087": [
+  "عه، دوازده؟ من دو شنیدم!",
+  "E, davâzdah? Man do shenidam!"
+ ],
+ "1088": [
+  "ببخشید، فرمودین دوازده؟ من دو شنیدم.",
+  "Bebakhshid, farmudin davâzdah? Man do shenidam."
+ ],
+ "1089": [
+  "زنگو اشتباهی زدی، رفیق. پایینیه.",
+  "Zango eshtebâhi zadi, rafigh. Pâyiniye."
+ ],
+ "1090": [
+  "فکر کنم زنگ رو اشتباه زدین. لطفاً پایینی رو بزنین.",
+  "Fekr konam zang ro eshtebâh zadin. Lotfan pâyini ro bezanin."
+ ],
+ "1091": [
+  "ای بابا، چپ و راستو قاطی کردم!",
+  "Ey bâbâ, chap o râsto ghâti kardam!"
+ ],
+ "1092": [
+  "عذر می‌خوام، چپ و راست رو اشتباه گفتم.",
+  "Ozr mikhâm, chap o râst ro eshtebâh goftam."
+ ],
+ "1093": [
+  "بده من، بهش یه ندا می‌دم.",
+  "Bede man, behesh ye nedâ midam."
+ ],
+ "1094": [
+  "اگه اجازه بدین، الان بهشون زنگ می‌زنم.",
+  "Age ejâze bedin, alân beheshun zang mizanam."
+ ],
+ "1095": [
+  "عه، این بلیته رو ببین! یادش به‌خیر.",
+  "E, in belite ro bebin! Yâdesh bekheyr."
+ ],
+ "1096": [
+  "این بلیت رو ببینین، چه خاطرهٔ خوبی بود.",
+  "In belit ro bebinin, che khâtere-ye khubi bud."
+ ],
+ "1097": [
+  "سینماهه رو می‌گی؟ جمعش کردن.",
+  "Sinemâhe ro migi? Jam’esh kardan."
+ ],
+ "1098": [
+  "منظورتون همون سینماست؟ تعطیلش کردن.",
+  "Manzuretun hamun sinemâst? Ta’tilesh kardan."
+ ],
+ "1099": [
+  "جمعه‌ها جیم می‌شدیم، می‌رفتیم سینما.",
+  "Jom’ehâ jim mishodim, miraftim sinemâ."
+ ],
+ "1100": [
+  "جمعه‌ها یواشکی می‌رفتیم سینما.",
+  "Jom’ehâ yavâshaki miraftim sinemâ."
+ ],
+ "1101": [
+  "آهنگش از تو سرم نمی‌ره!",
+  "Âhangesh az tu saram nemire!"
+ ],
+ "1102": [
+  "آهنگ فیلم هنوز توی ذهنم مونده.",
+  "Âhang-e film hanuz tu-ye zehnam munde."
+ ],
+ "1103": [
+  "این آهنگه منو پرت می‌کنه به بچگی‌هام.",
+  "In âhange mano part mikone be bachegihâm."
+ ],
+ "1104": [
+  "این آهنگ من رو یاد دوران بچگی‌م می‌ندازه.",
+  "In âhang man ro yâd-e dowrân-e bachegim mindâze."
+ ],
+ "1105": [
+  "عه، اینجا که جای منه!",
+  "E, injâ ke jâ-ye mane!"
+ ],
+ "1106": [
+  "ببخشید، فکر کنم این صندلی مال منه.",
+  "Bebakhshid, fekr konam in sandali mâl-e mane."
+ ],
+ "1107": [
+  "سوتی دادم، بلیت مال فرداست!",
+  "Suti dâdam, belit mâl-e fardâst!"
+ ],
+ "1108": [
+  "عذر می‌خوام، تاریخ رو اشتباه کردم. بلیت برای فرداست.",
+  "Ozr mikhâm, târikh ro eshtebâh kardam. Belit barâ-ye fardâst."
+ ],
+ "1109": [
+  "می‌تونی ردیفش کنی بغل هم بشینیم؟",
+  "Mituni radifesh koni baghal-e ham beshinim?"
+ ],
+ "1110": [
+  "امکانش هست دو تا صندلی کنار هم بهمون بدین؟",
+  "Emkânesh hast do tâ sandali kenâr-e ham behemun bedin?"
+ ],
+ "1111": [
+  "ای داد، کتم جا موند!",
+  "Ey dâd, kotam jâ mund!"
+ ],
+ "1112": [
+  "ببخشید، کتم رو روی صندلی جا گذاشتم.",
+  "Bebakhshid, kotam ro ru-ye sandali jâ gozâshtam."
+ ],
+ "1113": [
+  "ایول، خودشه! دمت گرم.",
+  "Eyval, khodeshe! Damet garm."
+ ],
+ "1114": [
+  "بله، خودشه. خیلی ممنون که پیداش کردین.",
+  "Bale, khodeshe. Kheyli mamnun ke peydâsh kardin."
+ ],
+ "1115": [
+  "بیا تو، صفا آوردی!",
+  "Biyâ tu, safâ âvordi!"
+ ],
+ "1116": [
+  "بفرمایین تو، خیلی خوش اومدین.",
+  "Befarmâyin tu, kheyli khosh umadin."
+ ],
+ "1117": [
+  "یلداست دیگه، امشب خواب بی‌خواب!",
+  "Yaldâst dige, emshab khâb bi-khâb!"
+ ],
+ "1118": [
+  "شب یلداست، امشب تا دیروقت بیدار می‌مونیم.",
+  "Shab-e Yaldâst, emshab tâ dirvaght bidâr mimunim."
+ ],
+ "1119": [
+  "یه چایی کم‌رنگ حسابی می‌چسبه.",
+  "Ye châyi-ye kamrang hesâbi michasbe."
+ ],
+ "1120": [
+  "اگه زحمتی نیست، یه چای کم‌رنگ لطفاً.",
+  "Age zahmati nist, ye chây-e kamrang lotfan."
+ ],
+ "1121": [
+  "یه نیت کن، ببینیم چی میاد!",
+  "Ye niyyat kon, bebinim chi miyâd!"
+ ],
+ "1122": [
+  "لطفاً نیت کنین تا براتون فال بگیرم.",
+  "Lotfan niyyat konin tâ barâtun fâl begiram."
+ ],
+ "1123": [
+  "قفل کردم، یه تقلب برسون!",
+  "Ghofl kardam, ye taghallob beresun!"
+ ],
+ "1124": [
+  "چیزی یادم نمیاد. می‌شه یه راهنمایی بکنین؟",
+  "Chizi yâdam nemiyâd. Mishe ye râhnamâyi bekonin?"
+ ],
+ "1125": [
+  "بیا با سارا آشنات کنم، خیلی باحاله.",
+  "Biyâ bâ Sârâ âshnât konam, kheyli bâhâle."
+ ],
+ "1126": [
+  "اجازه بدین شما رو با سارا آشنا کنم.",
+  "Ejâze bedin shomâ ro bâ Sârâ âshnâ konam."
+ ],
+ "1127": [
+  "جفتتون خورهٔ بازی‌سازی‌این!",
+  "Joftetun khore-ye bâzisâzi-in!"
+ ],
+ "1128": [
+  "هر دوتون به بازی‌سازی علاقهٔ زیادی دارین.",
+  "Har dotun be bâzisâzi alâghe-ye ziyâdi dârin."
+ ],
+ "1129": [
+  "یه دست بزن ببین حال می‌کنی یا نه.",
+  "Ye dast bezan bebin hâl mikoni yâ na."
+ ],
+ "1130": [
+  "یه دور امتحان کنین، ببینین خوشتون میاد یا نه.",
+  "Ye dowr emtehân konin, bebinin khoshetun miyâd yâ na."
+ ],
+ "1131": [
+  "رک بگو، کجاش رو مخته؟",
+  "Rok begu, kojâsh ru mokhete?"
+ ],
+ "1132": [
+  "لطفاً راحت بگین کدوم قسمت اذیتتون کرد.",
+  "Lotfan râhat begin kodum ghesmat aziyyatetun kard."
+ ],
+ "1133": [
+  "خیالت تخت، تخته‌ها با من!",
+  "Khiyâlet takht, takhtehâ bâ man!"
+ ],
+ "1134": [
+  "نگران نباشین، من صفحه‌های شطرنج رو میارم.",
+  "Negarân nabâshin, man safhehâ-ye shatranj ro miyâram."
+ ],
+ "1135": [
+  "اون وسط جای سوزن انداختن نیست!",
+  "Un vasat jâ-ye suzan andâkhtan nist!"
+ ],
+ "1136": [
+  "وسط زمین خیلی شلوغه.",
+  "Vasat-e zamin kheyli sholughe."
+ ],
+ "1137": [
+  "من می‌گم رضا رو بذاریم راست.",
+  "Man migam Rezâ ro bezârim râst."
+ ],
+ "1138": [
+  "به نظرم بهتره رضا سمت راست بازی کنه.",
+  "Be nazaram behtare Rezâ samt-e râst bâzi kone."
+ ],
+ "1139": [
+  "دو بار جا گذاشتش!",
+  "Do bâr jâ gozâshtesh!"
+ ],
+ "1140": [
+  "دو بار از مدافعشون رد شد.",
+  "Do bâr az modâfe’eshun rad shod."
+ ],
+ "1141": [
+  "بنده‌خدا دیگه بُریده.",
+  "Bande-khodâ dige boride."
+ ],
+ "1142": [
+  "فکر کنم خیلی خسته شده.",
+  "Fekr konam kheyli khaste shode."
+ ],
+ "1143": [
+  "با اون پاس ترکوند!",
+  "Bâ un pâs terkund!"
+ ],
+ "1144": [
+  "واقعاً پاس فوق‌العاده‌ای داد.",
+  "Vâghe’an pâs-e fogh-ol’âde-i dâd."
+ ],
+ "1145": [
+  "تهِ تهش جعبه‌ای چند؟",
+  "Tah-e tahesh ja’be-i chand?"
+ ],
+ "1146": [
+  "ببخشید، قیمت هر جعبه چقدره؟",
+  "Bebakhshid, gheymat-e har ja’be cheghadre?"
+ ],
+ "1147": [
+  "پس کیلویی سه دلار آب می‌خوره.",
+  "Pas kiloyi se dolâr âb mikhore."
+ ],
+ "1148": [
+  "پس هر کیلو سه دلار درمیاد.",
+  "Pas har kilo se dolâr darmiâd."
+ ],
+ "1149": [
+  "زیریا له و لورده‌ن!",
+  "Ziriyâ leh o lavarde-an!"
+ ],
+ "1150": [
+  "گلابی‌های ته جعبه آسیب دیدن.",
+  "Golâbi-hâ-ye tah-e ja’be âsib didan."
+ ],
+ "1151": [
+  "این همه بخریم، رو دستمون می‌مونه.",
+  "In hame bekharim, ru dastemun mimune."
+ ],
+ "1152": [
+  "اگه این‌قدر بخریم، احتمالاً اضافه میاد.",
+  "Age in-ghadr bekharim, ehtemâlan ezâfe miâd."
+ ],
+ "1153": [
+  "من با یه کیلو اوکی‌ام.",
+  "Man bâ ye kilo okey-am."
+ ],
+ "1154": [
+  "به نظرم یه کیلو کافیه.",
+  "Be nazaram ye kilo kâfiye."
+ ],
+ "1155": [
+  "بازیم هی هنگ می‌کنه.",
+  "Bâzim hey hang mikone."
+ ],
+ "1156": [
+  "بازی مرتب گیر می‌کنه.",
+  "Bâzi morattab gir mikone."
+ ],
+ "1157": [
+  "تا می‌زنم روش، می‌پره بیرون.",
+  "Tâ mizanam rush, mipare birun."
+ ],
+ "1158": [
+  "به محض اینکه لمسش می‌کنم، برنامه بسته می‌شه.",
+  "Be mahz-e inke lamsesh mikonam, barnâme baste mishe."
+ ],
+ "1159": [
+  "یه بار بزن روش، صداشو بده بالا.",
+  "Ye bâr bezan rush, sedâsho bede bâlâ."
+ ],
+ "1160": [
+  "لطفاً یه بار روش بزنین و صدا رو زیاد کنین.",
+  "Lotfan ye bâr rush bezanin o sedâ ro ziyâd konin."
+ ],
+ "1161": [
+  "عه، دستم خورد بهش!",
+  "E, dastam khord behesh!"
+ ],
+ "1162": [
+  "ببخشید، اشتباهی دکمه رو زدم.",
+  "Bebakhshid, eshtebâhi dokme ro zadam."
+ ],
+ "1163": [
+  "یه ذره بکشش بالاتر، حلّه.",
+  "Ye zarre bekeshesh bâlâtar, halle."
+ ],
+ "1164": [
+  "اگه کمی بالاتر بذارینش، مشکل حل می‌شه.",
+  "Age kami bâlâtar bezârinesh, moshkel hal mishe."
+ ],
+ "1165": [
+  "داشتم واسه خودم تو بازار می‌چرخیدم.",
+  "Dâshtam vâse-ye khodam tu bâzâr micharkhidam."
+ ],
+ "1166": [
+  "داشتم توی بازار قدم می‌زدم.",
+  "Dâshtam tu-ye bâzâr ghadam mizadam."
+ ],
+ "1167": [
+  "یهو یکی اسممو داد زد!",
+  "Yeho yeki esmamo dâd zad!"
+ ],
+ "1168": [
+  "یه‌دفعه شنیدم کسی اسمم رو صدا زد.",
+  "Ye-daf’e shenidam kasi esmam ro sedâ zad."
+ ],
+ "1169": [
+  "یه عمر بود ازش خبر نداشتم.",
+  "Ye omr bud azash khabar nadâshtam."
+ ],
+ "1170": [
+  "مدت زیادی بود که از ایشون بی‌خبر بودم.",
+  "Moddat-e ziyâdi bud ke az ishun bi-khabar budam."
+ ],
+ "1171": [
+  "تا گفت قایق کاغذی، دوزاریم افتاد!",
+  "Tâ goft ghâyegh-e kâghazi, dozârim oftâd!"
+ ],
+ "1172": [
+  "وقتی گفت قایق کاغذی، یادم اومد.",
+  "Vaghti goft ghâyegh-e kâghazi, yâdam umad."
+ ],
+ "1173": [
+  "آخرشو بگم، کف می‌کنی!",
+  "Âkharesho begam, kaf mikoni!"
+ ],
+ "1174": [
+  "فکر کنم آخرش براتون جالب باشه.",
+  "Fekr konam âkharesh barâtun jâleb bâshe."
+ ],
+ "1175": [
+  "اینو از کجا آوردی؟",
+  "Ino az kojâ âvordi?"
+ ],
+ "1176": [
+  "می‌تونم بپرسم این خبر رو از کجا شنیدین؟",
+  "Mitunam beporsam in khabar ro az kojâ shenidin?"
+ ],
+ "1177": [
+  "ببین رو کاغذه چی زده.",
+  "Bebin ru kâghaze chi zade."
+ ],
+ "1178": [
+  "ممکنه بخونین روی اطلاعیه چی نوشته؟",
+  "Momkene bekhunin ru-ye ettelâ’iye chi neveshte?"
+ ],
+ "1179": [
+  "ایول، پس پایین بازه!",
+  "Eyval, pas pâyin bâze!"
+ ],
+ "1180": [
+  "چه خوب، پس طبقهٔ پایین بازه.",
+  "Che khub, pas tabaghe-ye pâyin bâze."
+ ],
+ "1181": [
+  "بذار یه سر به سایتشون بزنم.",
+  "Bezâr ye sar be sâyteshun bezanam."
+ ],
+ "1182": [
+  "اجازه بدین وب‌سایتشون رو بررسی کنم.",
+  "Ejâze bedin veb-sâyteshun ro barrasi konam."
+ ],
+ "1183": [
+  "یه عکس ازش بنداز تو گروه.",
+  "Ye aks azash bendâz tu goruh."
+ ],
+ "1184": [
+  "لطفاً عکسش رو توی گروه بفرستین.",
+  "Lotfan aksesh ro tu-ye goruh beferestin."
+ ],
+ "1185": [
+  "پایه‌ای یه شب بازی راه بندازیم؟",
+  "Pâye-i ye shab-e bâzi râh bendâzim?"
+ ],
+ "1186": [
+  "امکانش هست اینجا یه شب بازی برگزار کنیم؟",
+  "Emkânesh hast injâ ye shab-e bâzi bargozâr konim?"
+ ],
+ "1187": [
+  "جوابو لو ندی‌ها!",
+  "Javâbo low nadi hâ!"
+ ],
+ "1188": [
+  "لطفاً جواب رو زود نگین.",
+  "Lotfan javâb ro zud nagin."
+ ],
+ "1189": [
+  "کی اینجا پرنده پر نمی‌زنه؟",
+  "Key injâ parande par nemizane?"
+ ],
+ "1190": [
+  "معمولاً چه ساعتی اینجا خلوت‌تره؟",
+  "Ma’mulan che sâ’ati injâ khalvattare?"
+ ],
+ "1191": [
+  "کاغذ و خودکار پای من.",
+  "Kâghaz o khodkâr pâ-ye man."
+ ],
+ "1192": [
+  "کاغذ و خودکار رو من تهیه می‌کنم.",
+  "Kâghaz o khodkâr ro man tahiye mikonam."
+ ],
+ "1193": [
+  "پس سه‌شنبه هفت، ردیفه؟",
+  "Pas seshanbe haft, radife?"
+ ],
+ "1194": [
+  "پس سه‌شنبه ساعت هفت براتون مناسبه؟",
+  "Pas seshanbe sâ’at-e haft barâtun monâsebe?"
+ ],
+ "1195": [
+  "باشه، یه چایی می‌زنم و می‌رم.",
+  "Bâshe, ye châyi mizanam o miram."
+ ],
+ "1196": [
+  "ممنون، فقط چند دقیقه مزاحمتون می‌شم.",
+  "Mamnun, faghat chand daghighe mozâhemetun misham."
+ ],
+ "1197": [
+  "شاید رودربایستی داشت.",
+  "Shâyad rudarbâyesti dâsht."
+ ],
+ "1198": [
+  "شاید براشون سخت بود مخالفت کنن.",
+  "Shâyad barâshun sakht bud mokhâlefat konan."
+ ],
+ "1199": [
+  "یه وقت به زحمت نیفتیا!",
+  "Ye vaght be zahmat nayofti â!"
+ ],
+ "1200": [
+  "خواهش می‌کنم به زحمت نیفتین.",
+  "Khâhesh mikonam be zahmat nayoftin."
+ ],
+ "1201": [
+  "دستت درد نکنه، دیگه جا ندارم.",
+  "Dastet dard nakone, dige jâ nadâram."
+ ],
+ "1202": [
+  "دستتون درد نکنه، کاملاً سیر شدم.",
+  "Dastetun dard nakone, kâmelan sir shodam."
+ ],
+ "1203": [
+  "پس شنبه می‌ریزیم سرت!",
+  "Pas shanbe mirizim saret!"
+ ],
+ "1204": [
+  "شنبه براتون مناسبه یا وقت دیگه‌ای بهتره؟",
+  "Shanbe barâtun monâsebe yâ vaght-e dige-i behtare?"
+ ],
+ "1205": [
+  "به‌به، چه عجب از این ورا!",
+  "Bah bah, che ajab az in varâ!"
+ ],
+ "1206": [
+  "چه خوب که تشریف آوردین!",
+  "Che khub ke tashrif âvordin!"
+ ],
+ "1207": [
+  "با این صدا پرت می‌شم به بچگیم.",
+  "Bâ in sedâ part misham be bachegim."
+ ],
+ "1208": [
+  "این صدا منو یاد دوران کودکی‌م می‌ندازه.",
+  "In sedâ mano yâd-e dowrân-e kudakim mindâze."
+ ],
+ "1209": [
+  "بریم تو، خیسِ موش شدیم!",
+  "Berim tu, khis-e mush shodim!"
+ ],
+ "1210": [
+  "اگه موافقین بریم داخل، حسابی خیس شدیم.",
+  "Age movâfeghin berim dâkhel, hesâbi khis shodim."
+ ],
+ "1211": [
+  "دلم واست یه ذره شده.",
+  "Delam vâsat ye zarre shode."
+ ],
+ "1212": [
+  "خیلی خوشحالم که دوباره می‌بینمتون.",
+  "Kheyli khoshhâlam ke dobâre mibinametun."
+ ],
+ "1213": [
+  "خب رایان، بقیه‌ش با تو!",
+  "Khob Râyân, baghiyesh bâ to!"
+ ],
+ "1214": [
+  "رایان، ممکنه شما ادامهٔ داستان رو بگین؟",
+  "Râyân, momkene shomâ edâme-ye dâstân ro begin?"
+ ],
+ "1215": [
+  "سلام رایان! من آرشم. از تهران اومدم ونکوور. پایه‌ای یه چایی بزنیم؟",
+  "Salâm Râyân! Man Ârasham. Az Tehrân umadam Vankuver. Pâye-i ye châyi bezanim?"
+ ],
+ "1216": [
+  "دو تا چایی گرفتم. تو چی می‌خوری؟",
+  "Do tâ châyi gereftam. To chi mikhori?"
+ ],
+ "1217": [
+  "دومی رو.",
+  "Dovvomi ro."
+ ],
+ "1218": [
+  "با این قیمت، زعفرونو بیمه کنیم؟",
+  "Bâ in gheymat, za’feruno bime konim?"
+ ],
+ "1219": [
+  "ببین بو کردنش مجانیه؟",
+  "Bebin bu kardanesh majâniye?"
+ ],
+ "1220": [
+  "این خیابونو مثل کف دستم می‌شناسم.",
+  "In khiyâbuno mesl-e kaf-e dastam mishnâsam."
+ ],
+ "1221": [
+  "پس واسه نونوا دست تکون بده. بار سومه از جلوش رد می‌شیم.",
+  "Pas vâse nunvâ dast tekun bede. Bâr-e sevvome az jolosh rad mishim."
+ ],
+ "1222": [
+  "ساعت ده قرار بذاریم. به وقت ونکوور.",
+  "Sâ’at-e dah gharâr bezârim. Be vaght-e Vankuver."
+ ],
+ "1223": [
+  "یعنی من ده از خونه راه بیفتم؟",
+  "Ya’ni man dah az khune râh bioftam?"
+ ],
+ "1224": [
+  "من که پیانو می‌زنم، کل ساختمون گوش می‌ده.",
+  "Man ke piyâno mizanam, koll-e sâkhtemun gush mide."
+ ],
+ "1225": [
+  "پایینی با جارو ضرب می‌گیره.",
+  "Pâyini bâ jâru zarb migire."
+ ],
+ "1226": [
+  "گفتم پونزده تا شمع. پنجاه تا فرستادن!",
+  "Goftam punzdah tâ sham’. Panjâh tâ ferestâdan!"
+ ],
+ "1227": [
+  "پونزده تاشو روشن کن. بقیه‌ش واسه تولد من.",
+  "Punzdah tâsho rowshan kon. Baghiyesh vâse tavalod-e man."
+ ],
+ "1228": [
+  "یه بارم که شده زودتر از قطار رسیدم!",
+  "Ye bâram ke shode zudtar az ghatâr residam!"
+ ],
+ "1229": [
+  "آره، قطار فردا.",
+  "Âre, ghatâr-e fardâ."
+ ],
+ "1230": [
+  "یه دقیقه رفتم تخمه بگیرم. گل زدیم؟",
+  "Ye daghighe raftam tokhme begiram. Gol zadim?"
+ ],
+ "1231": [
+  "آره. برو بازم بگیر.",
+  "Âre. Boro bâzam begir."
+ ],
+ "1232": [
+  "به‌به، واسه نقاشیم چه بی‌حرکت نشستی!",
+  "Bah-bah, vâse nagghâshim che bi-harekat neshasti!"
+ ],
+ "1233": [
+  "تصویر گیر کرد. من رفتم نون گرفتم.",
+  "Tasvir gir kard. Man raftam nun gereftam."
+ ],
+ "1234": [
+  "ته‌دیگو مساوی تقسیم کردم.",
+  "Tahdigo mosâvi taghsim kardam."
+ ],
+ "1235": [
+  "بین دو تا بشقاب خودت؟",
+  "Beyn-e do tâ boshghâb-e khodet?"
+ ],
+ "1236": [
+  "بارون که بند اومد بریم قدم بزنیم.",
+  "Bârun ke band umad berim ghadam bezanim."
+ ],
+ "1237": [
+  "تو ونکوور؟ چه سالی؟",
+  "Tu Vankuver? Che sâli?"
+ ],
+ "1238": [
+  "همهٔ زنگا رو زدم که زودتر درو باز کنن.",
+  "Hame-ye zangâ ro zadam ke zudtar daro bâz konan."
+ ],
+ "1239": [
+  "خب، حالا به همه بگو شام چی داریم.",
+  "Khob, hâlâ be hame begu shâm chi dârim."
+ ],
+ "1240": [
+  "هنوزم صدای اون سینما تو گوشمه.",
+  "Hanuzam sedâ-ye un sinemâ tu gusheme."
+ ],
+ "1241": [
+  "بابات که می‌گفت بشین؟",
+  "Bâbât ke migoft beshin?"
+ ],
+ "1242": [
+  "با کتم برات جا گرفتم.",
+  "Bâ kotam barât jâ gereftam."
+ ],
+ "1243": [
+  "می‌دونم. کل فیلمو دید.",
+  "Midunam. Koll-e filmo did."
+ ],
+ "1244": [
+  "از حافظ پرسیدم بهش پیام بدم یا نه.",
+  "Az Hâfez porsidam behesh payâm bedam yâ na."
+ ],
+ "1245": [
+  "اونم دید و جواب نداد؟",
+  "Unam did o javâb nadâd?"
+ ],
+ "1246": [
+  "شاه من یه راه فرار مخفی داره.",
+  "Shâh-e man ye râh-e farâr-e makhfi dâre."
+ ],
+ "1247": [
+  "بذارش سر جاش.",
+  "Bezâresh sar-e jâsh."
+ ],
+ "1248": [
+  "من جای مربی بودم سه نفرو می‌کشیدم بیرون.",
+  "Man jâ-ye morabbi budam se nafaro mikeshidam birun."
+ ],
+ "1249": [
+  "از این سه تا جلویی شروع کن. نمی‌بینم.",
+  "Az in se tâ joloyi shoru’ kon. Nemibinam."
+ ],
+ "1250": [
+  "می‌گه گلابیای زیری عین بالاییان.",
+  "Mige golâbiyâ-ye ziri eyn-e bâlâyiyan."
+ ],
+ "1251": [
+  "بودن. دیروز.",
+  "Budan. Diruz."
+ ],
+ "1252": [
+  "دکمهٔ ذخیره رو انقدر بزرگ کردم که حتماً ببینیش.",
+  "Dokme-ye zakhire ro enghadr bozorg kardam ke hatman bebinish."
+ ],
+ "1253": [
+  "حالا کجا بنویسم؟",
+  "Hâlâ kojâ benevisam?"
+ ],
+ "1254": [
+  "هنوز سلام نکرده بودم که گل‌فروشه اسممو گفت!",
+  "Hanuz salâm nakarde budam ke golforushe esmamo goft!"
+ ],
+ "1255": [
+  "هنوزم اسمت رو سینه‌ته.",
+  "Hanuzam esmet ru sine-te."
+ ],
+ "1256": [
+  "شنیدم قراره تو کتابخونه کافه بزنن.",
+  "Shenidam gharâre tu ketâbkhune kâfe bezanan."
+ ],
+ "1257": [
+  "من گفتم فلاسک آوردم.",
+  "Man goftam felâsk âvordam."
+ ],
+ "1258": [
+  "گلکسی برین رو دو دقیقه‌ای توضیح می‌دم.",
+  "Galaksi Breyn ro do daghighe-i tozih midam."
+ ],
+ "1259": [
+  "پنج دقیقه‌ست داری راجع به هشت‌پا حرف می‌زنی.",
+  "Panj daghighe-st dâri râje’ be hasht-pâ harf mizani."
+ ],
+ "1260": [
+  "از کجا بفهمم واقعاً می‌خواد شام بمونیم؟",
+  "Az kojâ befahmam vâghean mikhâd shâm bemunim?"
+ ],
+ "1261": [
+  "کفشامونو قایم کرده.",
+  "Kafshâmuno ghâyem karde."
+ ],
+ "1262": [
+  "شب اولو یادته؟ دو تا چایی گرفتم.",
+  "Shab-e avvalo yâdete? Do tâ châyi gereftam."
+ ],
+ "1263": [
+  "یادمه. هنوز منتظر دومی‌ام.",
+  "Yâdame. Hanuz montazer-e dovvomi-am."
+ ],
+ "1264": [
+  "چایی",
+  "châyi"
  ]
 }

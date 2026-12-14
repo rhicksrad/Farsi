@@ -489,7 +489,7 @@ export default [
           ["How should we end the evening?", "شب رو چه‌طوری تموم کنیم؟", "Shab ro chetori tamum konim?"],
           ["Let’s each share a short memory.", "بیاین هر کدوم یه خاطرهٔ کوتاه تعریف کنیم.", "Biâyin har kodum ye khâtere-ye kutâh ta'rif konim."],
           ["Who’ll go first?", "کی اول شروع می‌کنه؟", "Ki avval shoru' mikone?"],
-          ["I will. It all started with two teas.", "من شروع می‌کنم. همه‌چی با دو تا چای شروع شد.", "Man shoru' mikonam. Hamechi bâ do tâ chây shoru' shod."],
+          ["I will. It all started with two teas.", "من شروع می‌کنم. همه‌چی با دو تا چایی شروع شد.", "Man shoru' mikonam. Hamechi bâ do tâ châyi shoru' shod."],
         ],
         note: "Shoru’ kardan means to start something. With shoru’ shodan, the event itself begins. Compare ‘I’ll start’ with ‘it all started’.",
         challenge: "Tell the story of the café from chapter one in your own Farsi. Add an unexpected detail, then invite a guest to continue.",

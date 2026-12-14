@@ -1,0 +1,48 @@
+export default [
+  {
+    title: "Why Qanat?",
+    fa: "چرا قنات؟",
+    intro: "Over tea, an older relative asks Ryan what a water tunnel has to do with making games.",
+    lines: [
+      ["Why did you call your game engine Qanat?", "چرا اسم موتور بازی‌هاتو گذاشتی قنات؟", "Cherâ esm-e motor-e bâzihâto gozâshti Ghanât?"],
+      ["You can’t see the tunnel, but its water reaches your garden.", "قنات رو نمی‌بینین، ولی آبش به باغتون می‌رسه.", "Ghanât ro nemibinin, vali âbesh be bâghetun mirese."],
+      ["So what flows through yours?", "خب، از مال تو چی رد می‌شه؟", "Khob, az mâl-e to chi rad mishe?"],
+      ["I change one thing in the engine and all three games change.", "یه چیز رو توی موتور عوض می‌کنم، هر سه تا بازی عوض می‌شن.", "Ye chiz ro tu-ye motor avaz mikonam, har se tâ bâzi avaz mishan."],
+      ["What if you make a mistake?", "اگه اشتباه کنی چی؟", "Age eshtebâh koni chi?"],
+      ["Imagine it’s raining in Pasargadae.", "فرض کنین توی پاسارگاد بارون میاد.", "Farz konin tu-ye Pâsârgâd bârun miâd."],
+      ["What’s wrong with that?", "خب، چه عیبی داره؟", "Khob, che eybi dâre?"],
+      ["Nothing. But it’s raining inside the spaceship too!", "هیچی. ولی توی سفینه هم داره بارون میاد!", "Hichi. Vali tu-ye safine ham dâre bârun miâd!"],
+    ],
+    notes: [
+      "The relative uses familiar to. Ryan answers respectfully with the -in ending in nemibinin and -etun in bâghetun, “your garden.”",
+      "Avaz mikonam means “I change something.” Switch to avaz mishan when the games themselves change.",
+      "Farz konin invites someone to picture a situation. You can put a whole sentence right after it.",
+      "Ham follows the surprise. Tu-ye safine ham means “inside the spaceship too.” Leave a little pause after hichi to let the joke land.",
+    ],
+    tryIt: "Give your engine a new bug. Start with farz konin and tell your tea companion where else the rain turned up.",
+    lesson: 91,
+  },
+  {
+    title: "A Shortcut for Bread",
+    fa: "یه میان‌بُر برای نون",
+    intro: "A friend catches Ryan following one tiny pedestrian across his imagined Pasargadae in SHAHANSHAH.",
+    lines: [
+      ["You built all of Pasargadae. Who are you following?", "کل پاسارگاد رو ساختی. دنبال کی راه افتادی؟", "Koll-e Pâsârgâd ro sâkhti. Donbâl-e ki râh oftâdi?"],
+      ["That guy. He went out for bread this morning.", "اون آقاهه. صبح رفت نون بگیره.", "Un âghâhe. Sobh raft nun begire."],
+      ["He’s still on his way?", "هنوز توی راهه؟", "Hanuz tu-ye râhe?"],
+      ["Yeah. I put the palace right in his way.", "آره. کاخ رو گذاشتم درست سر راهش.", "Âre. Kâkh ro gozâshtam dorost sar-e râhesh."],
+      ["Why don’t you move the bakery?", "چرا نونوایی رو جابه‌جا نمی‌کنی؟", "Cherâ nunvâyi ro jâbejâ nemikoni?"],
+      ["The baker was here first.", "نونوا زودتر اومده بود.", "Nunvâ zudtar umade bud."],
+      ["So that’s why you love building cities?", "پس واسه همینه که شهر ساختن رو دوست داری؟", "Pas vâse-ye hamine ke shahr sâkhtan ro dust dâri?"],
+      ["Exactly. I get to move a palace so one guy gets home with warm bread.", "دقیقاً. یه کاخ رو جابه‌جا می‌کنم تا یه نفر با نون گرم برسه خونه.", "Daghighan. Ye kâkh ro jâbejâ mikonam tâ ye nafar bâ nun-e garm berese khune."],
+    ],
+    notes: [
+      "Un âghâhe singles out a man you can both see. Raft nun begire literally says “he went to get bread.”",
+      "Sar-e râhesh means “in his path.” Put dorost before it for “right in his path.”",
+      "Umade bud means “had arrived.” The baker got there before the palace did. Zudtar, “earlier,” makes the order clear.",
+      "Tâ introduces the purpose of the move. Use berese, “so he gets there,” to describe the outcome you want.",
+    ],
+    tryIt: "Defend the baker’s claim to the street. Suggest a shortcut and tell your friend who gets home sooner.",
+    lesson: 95,
+  },
+];
