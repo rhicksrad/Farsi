@@ -36,7 +36,7 @@ export function parse(data) {
   if (Array.isArray(data.heard))
     state.heard = [...new Set(data.heard.filter((i) => valid(i, 6)))];
   for (const [id, value] of Object.entries(data.focus ?? {})) {
-    if (valid(+id, 1265) && valid(value, 100) && value > 0)
+    if (valid(+id, 1366) && valid(value, 100) && value > 0)
       state.focus[+id] = value;
   }
   if (valid(data.last)) state.last = data.last;
@@ -44,14 +44,14 @@ export function parse(data) {
     if (!Array.isArray(data[kind])) throw Error("Invalid progress file");
     state[kind] = [
       ...new Set(
-        data[kind].filter((n) => valid(n, kind === "done" ? 120 : 1265)),
+        data[kind].filter((n) => valid(n, kind === "done" ? 120 : 1366)),
       ),
     ];
   }
   for (const [id, text] of Object.entries(data.notes ?? {}))
     if (valid(+id) && typeof text === "string") state.notes[+id] = text;
   for (const [id, item] of Object.entries(data.schedule ?? {}))
-    if (valid(+id, 1265) && valid(item?.step, 6) && Number.isInteger(item.due))
+    if (valid(+id, 1366) && valid(item?.step, 6) && Number.isInteger(item.due))
       state.schedule[+id] = { step: item.step, due: item.due };
   for (const [id, draft] of Object.entries(data.drafts ?? {}))
     if (

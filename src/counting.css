@@ -1,0 +1,167 @@
+.counting {
+  margin: 2.1rem 0;
+}
+.counting h2 {
+  margin: 0;
+}
+.counting h2 em {
+  color: var(--teal);
+}
+.counting > p {
+  margin: 0.55rem 0 1.15rem;
+  color: var(--quiet);
+}
+.count-ranges,
+.number-grid {
+  display: grid;
+  gap: 0.55rem;
+}
+.count-ranges {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.count-ranges button,
+.number-card,
+.count-tools .tool {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--teal);
+}
+.count-ranges button {
+  justify-content: center;
+  border-radius: 9px;
+  font-size: 0.97rem;
+  padding: 0.65rem 2px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.count-ranges button:hover,
+.number-card:hover {
+  border-color: var(--copper);
+}
+.count-ranges button[aria-pressed="true"],
+.speed-guide[aria-pressed="true"] {
+  background: var(--solid);
+  color: var(--on);
+  border-color: var(--solid);
+}
+.count-tools {
+  margin: 1.25rem 0 1rem;
+}
+.count-tools button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.count-tools .primary,
+.speed-guide {
+  padding: 0.65rem 1.05rem;
+}
+.number-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.number-card {
+  min-width: 0;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+.number-card:nth-child(11) {
+  grid-column: 1 / -1;
+  background: var(--sand);
+}
+.number-symbol {
+  min-width: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  padding-right: 0.65rem;
+  border-right: 1px solid var(--line);
+  color: var(--ink);
+  line-height: 1.1;
+}
+.number-symbol strong {
+  font: 600 1.45rem/1 var(--display);
+}
+.number-symbol span {
+  font: normal 1.25rem/1.4 Vazir;
+  color: var(--copper);
+}
+.number-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.1rem;
+}
+.number-card bdi {
+  font: normal 1.55rem/1.5 Naskh;
+}
+.number-name small {
+  font-size: 0.91rem;
+  color: var(--quiet);
+}
+.listen-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--teal);
+  background: var(--tint);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.letters button.playing,
+.number-card.playing,
+.number-card:nth-child(11).playing {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
+  background: var(--tint);
+}
+.number-card.playing .listen-icon {
+  background: var(--solid);
+  color: var(--on);
+}
+.script-only .number-name small {
+  display: none;
+}
+.guide-nav {
+  margin: 1rem 0 1.6rem;
+}
+@media (max-width: 740px) {
+  .number-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    grid-template-rows: none;
+  }
+  .number-card {
+    padding: 0.53rem 0.78rem;
+  }
+  .count-ranges {
+    gap: 0.31rem;
+  }
+  .count-ranges button {
+    font-size: clamp(0.75rem, 3.35vw, 0.94rem);
+  }
+}
+@media (max-width: 390px) {
+  .counting .between {
+    gap: 0.4rem;
+  }
+  .counting h2 {
+    font-size: 1.52rem;
+  }
+  .number-card {
+    padding: 0.55rem 0.45rem;
+  }
+  .number-symbol {
+    min-width: 2.75rem;
+    padding-right: 0.45rem;
+  }
+  .speed-guide {
+    padding-inline: 0.75rem;
+  }
+}

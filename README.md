@@ -15,6 +15,8 @@ Ryan’s English-to-Persian companion to *English with Mina*. The chapters revis
 
 ## Conversation practice
 
+- [Numbers 0–100](https://rhicksrad.github.io/Farsi/#numbers) shows the digits, spelling and reading. Tap any card to hear or repeat the number, or play the range in order. The speed button works for numbers and letter examples.
+- Ganji voices the isolated practice words, number cards and alphabet examples. They have about 145 ms of quiet before speech. The Vite build groups the 32 examples and each number range into small sound packs. Personal recordings always take priority.
 - The small readings follow the Persian words from right to left. A second, continuous reading runs left to right. Search and typed review accept either form. Try the two tea buttons in lesson 1 to compare [chây](https://en.wiktionary.org/wiki/چای) and [châyi](https://en.wiktionary.org/wiki/چایی).
 - Open **Arash** to compare 120 casual phrases with polite alternatives. Each pair includes a note on where the expression fits. Arash is a fictional young Iranian who moved from Tehran to Vancouver. His friend Nima gets the last word in 24 short exchanges. All lesson dialogue is spoken in Persian. The English translations are for reading.
 - Arash uses Piper Amir. Nima uses the George voice from Voice Studio with phonetic input. George has an accent. Compare replays Nima’s line with the Iranian Persian model. In the register quiz, both options use the same voice to avoid giving away the answer.

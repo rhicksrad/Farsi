@@ -1,11 +1,29 @@
+import { prepareClip, playable } from "./speech-cache.js";
 import { audioSource } from "./corrections.js";
 import { state, toast } from "./store.js";
 import { icon } from "./ui.js";
 
-let track,
+let run = 0,
+  track,
   current,
   queue = [];
+export function prepareWord(id) {
+  prepareClip(audioSource(id));
+}
 function display() {
+  document.querySelectorAll("[data-example]").forEach((el) => {
+    const playing = +el.dataset.example === current;
+    el.classList.toggle("playing", playing);
+    const symbol = el.querySelector(".listen-icon");
+    if (symbol) symbol.innerHTML = icon(playing ? "AudioLines" : "Volume2", 18);
+  });
+  const count = document.querySelector('[data-action="countRange"]');
+  if (count) {
+    const running = queue.length && queue[0] >= 1265;
+    count.innerHTML = running
+      ? icon("Square", 16) + " Stop"
+      : icon("Play", 16) + " " + count.dataset.label;
+  }
   document.querySelectorAll("[data-audio]").forEach((el) => {
     const playing = current === +el.dataset.audio;
     el.classList.toggle("playing", playing);
@@ -24,7 +42,7 @@ function display() {
   const aside = document.querySelector("[data-action^='aside/']");
   if (aside)
     aside.innerHTML =
-      queue.length && queue[0] >= 1216
+      queue.length && queue[0] >= 1216 && queue[0] < 1264
         ? icon("Pause") + " Stop"
         : icon("Play") + " Play both";
   const all = document.querySelector("[data-action=listen]");
@@ -34,37 +52,61 @@ function display() {
         ? icon("Pause") + " Stop"
         : icon("Play") + " Listen";
 }
+function clearTrack() {
+  if (!track) return;
+  track.onended = null;
+  track.onerror = null;
+  track.pause();
+  if (track.src.startsWith("blob:")) URL.revokeObjectURL(track.src);
+  track.removeAttribute("src");
+}
 export function silence() {
+  run++;
   document.dispatchEvent(new Event("ketab-stop"));
-  if (track) {
-    track.pause();
-    track.onended = null;
-    track.onerror = null;
-  }
+  clearTrack();
   current = null;
   queue = [];
   display();
 }
-export function speak(ids, model = false) {
-  const stop = Array.isArray(ids) ? queue.length : current === ids;
+export function speak(ids, model = false, replay = false) {
+  const stop =
+    !replay && (Array.isArray(ids) ? queue[0] === ids[0] : current === ids);
   silence();
   if (stop) return;
   queue = Array.isArray(ids) ? ids : [];
   track ??= new Audio();
+  const token = run;
   function next(i) {
+    if (i > 0) clearTrack();
     current = queue.length ? queue[i] : ids;
-    track.src =
+    const path =
       typeof current === "number"
         ? audioSource(current, model)
         : `./book/${current}.mp3`;
-    track.playbackRate = state.slow ? 0.75 : 1;
-    track.onended = () => (i + 1 < queue.length ? next(i + 1) : silence());
-    track.play().catch((err) => {
-      if (err.name !== "AbortError") {
+    // Start inside the tap handler, including on iOS. Never delay a first
+    // play waiting for a pending preload. A second tap supersedes this one.
+    function start(source) {
+      const speed = state.slow ? 0.75 : 1;
+      track.defaultPlaybackRate = speed;
+      track.src = source;
+      track.preservesPitch = true;
+      track.playbackRate = speed;
+      track.onended = () => {
+        if (run !== token) return;
+        if (i + 1 < queue.length) next(i + 1);
+        else silence();
+      };
+      track.play().catch((err) => {
+        if (token !== run || err.name === "AbortError") return;
+        if (source !== path) {
+          clearTrack();
+          return start(path);
+        }
         silence();
         toast("Audio unavailable. Check your connection and try again.");
-      }
-    });
+      });
+    }
+    start(playable(path));
     display();
   }
   next(0);

@@ -21,7 +21,7 @@ import {
 import { rememberMiss, state as s, today, save } from "./store.js";
 import { openDialog, bookmark } from "./shared.js";
 import { patterns } from "./patterns.js";
-import { speak, silence, release } from "./media.js";
+import { speak, silence, release, prepareWord } from "./media.js";
 
 // CSS resolves image URLs relative to the built stylesheet in assets/.
 const paintings = new URL("./book/scenes/", document.baseURI).href;
@@ -153,6 +153,8 @@ export function reader(id) {
     <small id="saved">Saved locally</small></details>
     </section></div>`;
   chapterPhoto(l.c);
+  for (let i = 0; i < 4; i++) prepareWord(id * 4 + i);
+  if (id === 0) [488, 1264].forEach(prepareWord);
   const menu = main.querySelector(".lessonlist");
   const active = menu.querySelector(".here");
   if (menu.scrollWidth > menu.clientWidth)

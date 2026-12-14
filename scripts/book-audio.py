@@ -15,10 +15,11 @@ output.mkdir(parents=True, exist_ok=True)
 rows = json.loads(subprocess.check_output(["node","--input-type=module","-e","""
 import {phrases, vocabulary, alphabet} from './src/course.js';
 import {tapeLines} from "./src/tracks.js";
+import {numbers} from "./src/numbers.js";
 import {coachLines} from "./src/expressions.js";
 import {readFileSync} from 'node:fs';
 const words = vocabulary(JSON.parse(readFileSync('public/data/curriculum.json')));
-console.log(JSON.stringify([...phrases,...words,...alphabet,...tapeLines,...coachLines]));
+console.log(JSON.stringify([...phrases,...words,...alphabet,...tapeLines,...coachLines,...numbers]));
 """]))
 
 def voice(name):
@@ -48,9 +49,35 @@ def phone(word, guess):
     pos = vowels[min(target,len(vowels)-1)].start()
     return raw[:pos]+"ˈ"+raw[pos:]
 
+# Isolated words need time to form their consonants. Choose a take that
+# starts quietly and leave 145 ms before the first sound for speaker wake-up.
+def standalone(v, line):
+    takes = []
+    for _ in range(5):
+        x = v.phoneme_ids_to_audio(v.phonemes_to_ids(list(line)),
+            SynthesisConfig(length_scale=1.25, noise_scale=.35, noise_w_scale=.18))
+        x = x / max(.01, np.max(np.abs(x)))
+        peak = np.max(np.abs(x[:220]))
+        takes.append((peak, x))
+        if peak < .004:
+            break
+    x = min(takes, key=lambda t:t[0])[1]
+    voiced = np.flatnonzero(np.abs(x) > .003)
+    if not len(voiced):
+        raise ValueError("No voice for " + line)
+    # Retain 15 ms around quiet fricatives. Fade only the two outer edges.
+    start, end = max(0, voiced[0]-330), min(len(x), voiced[-1]+331)
+    core = x[start:end].copy()
+    ramp = np.linspace(0, 1, 45)
+    core[:45] *= ramp
+    core[-45:] *= ramp[::-1]
+    return np.pad(core, (round(22.05*145)-(voiced[0]-start),
+                         round(22.05*105)-(end-1-voiced[-1])))
+
 def render(row):
     i = row["id"]
-    v = voices[i%2 if i<480 else (i-927)%2 if i<975 and i>=927 else 0]
+    isolated = 480 <= i < 927 or i >= 1264
+    v = voices[1 if isolated else i%2 if i<480 else (i-927)%2 if 927<=i<975 else 0]
     raw = row["say"].lower().replace("«","").replace("»","").strip()
     if raw[-1] not in "?!.":
         raw += "."
@@ -67,13 +94,19 @@ def render(row):
         else:
             line += p
             if any(c in p for c in ".?!"):
+                if isolated:
+                    if "n" in row:
+                        line = line.replace("i o ", "ijo ").replace(" o ", "o ")
+                    chunks.append(standalone(v, line.strip()))
+                    line = ""
+                    continue
                 audio = v.phoneme_ids_to_audio(v.phonemes_to_ids(list(line.strip())),
                     SynthesisConfig(length_scale=1.12,noise_scale=0.45,noise_w_scale=0.27))
                 chunks += [audio / max(0.01, np.abs(audio).max()), np.zeros(2900)]
                 line = ""
     samples = (np.concatenate(chunks)*27500).astype("<i2")
     subprocess.run(["ffmpeg","-loglevel","error","-f","s16le","-ar","22050","-ac","1",
-                    "-i","-","-b:a","64k","-y",str(output/f"{i}.mp3")],input=samples.tobytes(),check=True)
+                    "-i","-","-b:a","80k" if isolated else "64k","-y",str(output/f"{i}.mp3")],input=samples.tobytes(),check=True)
     if i%50==0:
         print(i,flush=True)
 

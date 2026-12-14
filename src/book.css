@@ -432,6 +432,7 @@ nav a[aria-current]:after {
   border-color: var(--teal);
 }
 .cover .secondary {
+  background:color-mix(in srgb,var(--paper) 92%,transparent);
   border-color: #ad927565;
 }
 .cover .primary {
