@@ -100,13 +100,13 @@ export const teaCards = [
     "کنار پنجره",
     [
       "What is the best trip you have taken by train?",
-      "بهترین سفرتون با قطار کجا بوده؟",
-      "Behtarin safaretun bâ ghatâr kojâ bude?",
+      "کدوم سفرتون با قطار از همه بهتر بود؟",
+      "Kodum safaretun bâ ghatâr az hame behtar bud?",
     ],
     [
-      "I remember a trip with my friends.",
-      "یه سفر با دوستام یادمه.",
-      "Ye safar bâ dustâm yâdame.",
+      "My trip with my friends.",
+      "همون سفری که با دوستام رفتم.",
+      "Hamun safari ke bâ dustâm raftam.",
     ],
     [
       "What could you see from the window?",
@@ -210,9 +210,9 @@ export const teaCards = [
       "Age faghat ye konsert mitunestim berim, ki ro entekhâb mikardin?",
     ],
     [
-      "I would love to hear live music again.",
-      "دلم می‌خواد دوباره موسیقی زنده بشنوم.",
-      "Delam mikhâd dobâre musighi-ye zende beshnavam.",
+      "I’d pick a local group. I’d love to hear live music again.",
+      "یه گروه محلی رو انتخاب می‌کنم. دلم می‌خواد دوباره موسیقی زنده بشنوم.",
+      "Ye goruh-e mahalli ro entekhâb mikonam. Delam mikhâd dobâre musighi-ye zende beshnavam.",
     ],
     [
       "Which song should I learn before we go?",
@@ -229,7 +229,7 @@ export const teaCards = [
       "Kodum film-e irâni ro bâ ham bebinim?",
     ],
     [
-      "Let us watch a comedy.",
+      "Let’s watch a comedy.",
       "یه فیلم خنده‌دار ببینیم.",
       "Ye film-e khande-dâr bebinim.",
     ],
@@ -381,9 +381,9 @@ export const teaCards = [
       "Age bâ ham ye bâzi misâkhtim, darbâre-ye chi bud?",
     ],
     [
-      "Let us make a game about our two books.",
-      "بیاین دربارهٔ کتاب‌هامون یه بازی بسازیم.",
-      "Biyâyn darbâre-ye ketâbhâmun ye bâzi besâzim.",
+      "Let’s make a game about our two books.",
+      "بیاین دربارهٔ دو تا کتابمون یه بازی بسازیم.",
+      "Biyâyn darbâre-ye do tâ ketâbemun ye bâzi besâzim.",
     ],
     ["How would we win?", "چطوری برنده می‌شدیم؟", "Chetori barande mishodim?"],
   ],
@@ -397,8 +397,8 @@ export const teaCards = [
     ],
     [
       "Thank them for a lovely evening.",
-      "برای شب خوبی که داشتی تشکر کن.",
-      "Barâ-ye shab-e khubi ke dâshti tashakkor kon.",
+      "ازشون بابت شب خوبی که داشتی تشکر کن.",
+      "Azashun bâbat-e shab-e khubi ke dâshti tashakkor kon.",
     ],
     [
       "Would you say it differently to a friend?",
