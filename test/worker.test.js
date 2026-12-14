@@ -176,7 +176,7 @@ test("voice slots require canonical line IDs and WAV uploads of at most 2 MiB", 
     "7.wav",
     "%31",
     "-1",
-    "1366",
+    "1558",
     "99999",
   ]) {
     assert.equal((await send("voice/" + id, "PUT", wave)).status, 404, id);

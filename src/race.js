@@ -63,7 +63,7 @@ export function scoreboard(next) {
  <h1>First to <em>120</em></h1><p>You’re learning Farsi. Hossein’s learning English. Each finished lesson earns one point, even if you practise it a dozen times.</p></div>
  ${racePanel(true)}
  <div class="race-tea"><img src="./book/folio/1.webp" alt=""><div><h3>${fa("دو تا چایی، لطفاً.", "do tâ châyi lotfan")}</h3>
- <p>Two teas, please. When both books are finished, order in each other’s language.</p></div></div>
+ <p>Two teas, please. Ask Hossein how he takes his tea.</p><a class="text" href="#tea">Tea with Hossein ${icon("ArrowRight")}</a></div></div>
  <p class="help">Only totals travel between books. The scores refresh while this page is open. Completed lessons from your devices are combined when you reconnect.</p>
  <a class="primary" href="#lesson/${next + 1}">Continue learning ${icon("ArrowRight")}</a></section>`;
 }

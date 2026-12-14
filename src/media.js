@@ -19,7 +19,7 @@ function display() {
   });
   const count = document.querySelector('[data-action="countRange"]');
   if (count) {
-    const running = queue.length && queue[0] >= 1265;
+    const running = queue.length && queue[0] >= 1265 && queue[0] < 1366;
     count.innerHTML = running
       ? icon("Square", 16) + " Stop"
       : icon("Play", 16) + " " + count.dataset.label;
@@ -60,7 +60,7 @@ function clearTrack() {
   if (track.src.startsWith("blob:")) URL.revokeObjectURL(track.src);
   track.removeAttribute("src");
 }
-export function silence() {
+function stopModel() {
   run++;
   document.dispatchEvent(new Event("ketab-stop"));
   clearTrack();
@@ -68,7 +68,11 @@ export function silence() {
   queue = [];
   display();
 }
-export function speak(ids, model = false, replay = false) {
+export function silence() {
+  stopModel();
+  document.querySelector("#replay audio")?.pause();
+}
+export function speak(ids, model = false, replay = false, onEnd) {
   const stop =
     !replay && (Array.isArray(ids) ? queue[0] === ids[0] : current === ids);
   silence();
@@ -94,7 +98,10 @@ export function speak(ids, model = false, replay = false) {
       track.onended = () => {
         if (run !== token) return;
         if (i + 1 < queue.length) next(i + 1);
-        else silence();
+        else {
+          silence();
+          onEnd?.();
+        }
       };
       track.play().catch((err) => {
         if (token !== run || err.name === "AbortError") return;
@@ -118,7 +125,10 @@ export function release() {
   session++;
   recording?.stream.getTracks().forEach((t) => t.stop());
   recording = null;
-  if (url) URL.revokeObjectURL(url);
+  if (url) {
+    document.querySelector("#replay audio")?.pause();
+    URL.revokeObjectURL(url);
+  }
   url = null;
 }
 export async function record(btn) {
@@ -130,12 +140,17 @@ export async function record(btn) {
   silence();
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
     return toast("This browser can’t record. Try saying the lines aloud.");
+  const host = document.querySelector("#replay");
+  if (!host) return;
+  release();
+  host.replaceChildren();
   const token = ++session;
   btn.disabled = true;
   let stream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    if (token !== session) return stream.getTracks().forEach((t) => t.stop());
+    if (token !== session || !host.isConnected)
+      return stream.getTracks().forEach((t) => t.stop());
     const chunks = [];
     const recorder = (recording = new MediaRecorder(stream));
     recorder.ondataavailable = (e) => chunks.push(e.data);
@@ -143,9 +158,10 @@ export async function record(btn) {
       stream.getTracks().forEach((t) => t.stop());
       if (token !== session) return;
       release();
+      if (!host.isConnected) return;
       url = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType }));
-      document.querySelector("#replay").innerHTML =
-        `<audio src="${url}" controls></audio>`;
+      host.innerHTML = `<audio src="${url}" controls></audio>`;
+      host.querySelector("audio").addEventListener("play", stopModel);
       btn.innerHTML = icon("Mic") + " Record again";
       btn.disabled = false;
     };
@@ -164,3 +180,8 @@ export async function record(btn) {
     btn.disabled = false;
   }
 }
+
+window.addEventListener("pagehide", () => {
+  silence();
+  release();
+});

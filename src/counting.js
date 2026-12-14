@@ -34,6 +34,7 @@ export function counting(at = 0) {
     <div class="count-ranges" role="group" aria-label="Choose a number range">
      ${Array.from({ length: 10 }, (_, i) => `<button data-action="decade/${i}" aria-pressed="${i === group}">${label(i)}</button>`).join("")}
     </div>
+    <a class="text ear-link" href="#ear">${icon("Headphones", 17)} Test my ear</a>
     <div id="count-cards">${cards()}</div>
   </section>`;
 }

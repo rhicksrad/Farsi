@@ -1,0 +1,50 @@
+{
+  "name": "Everyday Farsi · Ketâb",
+  "short_name": "Farsi",
+  "lang": "en",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#03383b",
+  "background_color": "#03383b",
+  "icons": [
+    {
+      "src": "./icons/simurgh-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/simurgh-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/simurgh-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "books"
+  ],
+  "shortcuts": [
+    {
+      "name": "Today’s five",
+      "url": "./#five"
+    },
+    {
+      "name": "Tea with Hossein",
+      "url": "./#tea"
+    },
+    {
+      "name": "Numbers by ear",
+      "url": "./#ear"
+    }
+  ]
+}

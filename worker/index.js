@@ -3,7 +3,7 @@
 const media = {
   photo: { count: 24, type: "image/jpeg", limit: 2 * 1024 * 1024 },
   tape: { count: 6, type: "audio/wav", limit: 12 * 1024 * 1024 },
-  voice: { count: 1366, type: "audio/wav", limit: 2 * 1024 * 1024 },
+  voice: { count: 1558, type: "audio/wav", limit: 2 * 1024 * 1024 },
 };
 
 function reply(status, body = null, headers = {}) {

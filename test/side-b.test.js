@@ -60,7 +60,7 @@ test("earlier backups still import and new progress survives a round trip", () =
   };
   assert.deepEqual(parse(JSON.parse(JSON.stringify(current))), current);
   assert.deepEqual(
-    parse({ ...current, focus: { 1366: 1, 0: "bad" } }).focus,
+    parse({ ...current, focus: { 1558: 1, 0: "bad" } }).focus,
     {},
   );
 });
@@ -75,7 +75,7 @@ test("every Persian textbook word has an aligned reading", () => {
   const manifest = Object.values(
     JSON.parse(readFileSync("scripts/book-readings.json")),
   );
-  assert.equal(manifest.length, 1366);
+  assert.equal(manifest.length, 1558);
   const check = ([script, say]) => {
     const words = script.trim().split(/\s+/);
     assert.deepEqual(

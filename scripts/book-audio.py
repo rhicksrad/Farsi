@@ -15,11 +15,12 @@ output.mkdir(parents=True, exist_ok=True)
 rows = json.loads(subprocess.check_output(["node","--input-type=module","-e","""
 import {phrases, vocabulary, alphabet} from './src/course.js';
 import {tapeLines} from "./src/tracks.js";
+import {newLines} from "./src/spoken.js";
 import {numbers} from "./src/numbers.js";
 import {coachLines} from "./src/expressions.js";
 import {readFileSync} from 'node:fs';
 const words = vocabulary(JSON.parse(readFileSync('public/data/curriculum.json')));
-console.log(JSON.stringify([...phrases,...words,...alphabet,...tapeLines,...coachLines,...numbers]));
+console.log(JSON.stringify([...phrases,...words,...alphabet,...tapeLines,...coachLines,...numbers,...newLines]));
 """]))
 
 def voice(name):
@@ -76,8 +77,8 @@ def standalone(v, line):
 
 def render(row):
     i = row["id"]
-    isolated = 480 <= i < 927 or i >= 1264
-    v = voices[1 if isolated else i%2 if i<480 else (i-927)%2 if 927<=i<975 else 0]
+    isolated = 480 <= i < 927 or 1264 <= i < 1366
+    v = voices[1 if isolated or i >= 1366 else i%2 if i<480 else (i-927)%2 if 927<=i<975 else 0]
     raw = row["say"].lower().replace("«","").replace("»","").strip()
     if raw[-1] not in "?!.":
         raw += "."
@@ -104,6 +105,8 @@ def render(row):
                     SynthesisConfig(length_scale=1.12,noise_scale=0.45,noise_w_scale=0.27))
                 chunks += [audio / max(0.01, np.abs(audio).max()), np.zeros(2900)]
                 line = ""
+    if i >= 1366:
+        chunks.insert(0, np.zeros(round(.145*22050)))
     samples = (np.concatenate(chunks)*27500).astype("<i2")
     subprocess.run(["ffmpeg","-loglevel","error","-f","s16le","-ar","22050","-ac","1",
                     "-i","-","-b:a","80k" if isolated else "64k","-y",str(output/f"{i}.mp3")],input=samples.tobytes(),check=True)

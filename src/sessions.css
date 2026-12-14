@@ -1,0 +1,724 @@
+.daily-invitations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  border: 1px solid #b88c46;
+  background: #b88c46;
+  box-shadow: 0 2px 9px #47260515;
+}
+.daily-home .daily-invitations {
+  margin: 2rem 0 -1.2rem;
+}
+.daily-invitations > a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.94rem 1.3rem;
+  color: #fff6dd;
+  background:
+    linear-gradient(105deg, #0b4446e8, #063738f7 65%),
+    url("/book/gol-o-morgh.webp") 40% 50%/360px;
+}
+.daily-invitations a:hover {
+  filter: brightness(1.12);
+}
+.daily-invitations a.tea-link {
+  background:
+    linear-gradient(110deg, #532434ea, #421725f5 65%),
+    url("/book/gol-o-morgh.webp") 70% 50%/360px;
+}
+.daily-invitations a > div:not(.small-paint, .beads) {
+  flex: 1;
+}
+.daily-invitations strong {
+  display: block;
+  font: 580 1.48rem/1.26 var(--display);
+  letter-spacing: -0.03em;
+}
+.daily-invitations span {
+  font-size: 0.93rem;
+  color: #f5e5c2;
+}
+.daily-invitations a > svg {
+  color: #e7bc72;
+  flex-shrink: 0;
+}
+.petal-seal {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ebc679;
+  box-shadow:
+    0 0 0 3px #003338,
+    0 0 0 4px #dba452;
+  border-radius: 35% 35% 45% 45%/48% 48% 36% 36%;
+  background: #053739;
+}
+.beads,
+.stitches {
+  display: flex;
+  gap: 6px;
+}
+.beads i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid #ffda95;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+.beads i.lit {
+  background: #ffda95;
+}
+.small-paint {
+  aspect-ratio: 1.75;
+  background: var(--art) var(--x) var(--y) / var(--w) var(--h) no-repeat;
+}
+.tea-link .small-paint {
+  width: 84px;
+  border: 2px solid #f0ce89;
+  box-shadow:
+    0 0 0 2px #4d1a23,
+    0 0 0 3px #ffdaa8;
+  border-radius: 48% 48% 8% 8%/38% 38% 8% 8%;
+}
+.exchange,
+.daily {
+  padding-bottom: 3.6rem;
+}
+.exchange .exchange-nav,
+.daily .exchange-nav {
+  padding: 1.65rem 0 1.15rem;
+}
+.exchange-nav .back {
+  margin: 0;
+}
+.exchange-nav .speed-guide {
+  padding: 0.45rem 0.8rem;
+}
+.exchange-nav .row,
+.tea-foot {
+  margin: 0;
+}
+.tea-table {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  background: var(--paper);
+  border: 1px solid #bf9550;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px #331d0918;
+}
+.tea-side {
+  background:
+    linear-gradient(#02272cdf, #063337eb),
+    url("/book/gol-o-morgh.webp") center/480px;
+  color: #fff8e8;
+  padding: clamp(20px, 2.6vw, 42px);
+}
+.tea-side .small-paint {
+  border-radius: 50% 50% 6px 6px/30% 30% 6px 6px;
+  box-shadow:
+    0 0 0 2px #f6ce88,
+    0 0 0 6px #0c373c,
+    0 0 0 7px #ddab57;
+  margin: 6px 6px 2.1rem;
+}
+.tea-side .eyebrow {
+  color: #ffdaa0;
+}
+.tea-side h1 {
+  font-size: clamp(2rem, 3.3vw, 3.55rem);
+  line-height: 1.04;
+  color: inherit;
+  margin: 0.7rem 0 1rem;
+}
+.tea-side h1 em {
+  color: #f1c371;
+}
+.tea-side p {
+  line-height: 1.62;
+}
+.tea-side details,
+.arash-cue details {
+  font-size: 0.92rem;
+  margin-top: 0.8rem;
+}
+.tea-side summary {
+  color: #ffdda4;
+}
+.tea-side details p {
+  margin-top: 0.75rem;
+}
+.tea-pick {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 1.25rem -0.4rem;
+}
+.tea-pick .tool {
+  color: #fff8e8;
+}
+.tea-pick .tool:hover {
+  background: #ffffff20;
+}
+.tea-pick .select {
+  min-width: 0;
+  flex: 1;
+}
+.tea-pick .select select {
+  width: 100%;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  background: var(--paper);
+  border-color: #c89543;
+}
+.tea-main {
+  min-width: 0;
+  padding: clamp(18px, 3.2vw, 50px);
+  scroll-margin-top: 12px;
+}
+.tea-main h2 {
+  margin: 1.75rem 0 1rem;
+  font-size: clamp(1.8rem, 2.9vw, 2.65rem);
+}
+.tea-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  border-bottom: 1px solid var(--line);
+}
+.tea-steps button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.1rem 0.9rem;
+  font-size: 0.98rem;
+  color: var(--quiet);
+  border-bottom: 3px solid transparent;
+}
+.tea-steps button span {
+  display: inline-grid;
+  place-items: center;
+  color: var(--teal);
+  background: var(--tint);
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+}
+.tea-steps button[aria-current] {
+  font-weight: 700;
+  color: var(--teal);
+  border-bottom-color: var(--teal);
+}
+.tea-steps button[aria-current] span {
+  background: var(--solid);
+  color: white;
+}
+.tea-foot {
+  font-size: 0.93rem;
+  color: var(--quiet);
+  margin-top: 1.2rem;
+}
+.tea-foot a {
+  display: flex;
+  align-items: center;
+  gap: 0.43rem;
+  color: var(--teal);
+}
+.guest-turn h3,
+.rehearsal h3,
+.daily-content h2 {
+  margin: 0.6rem 0 0.8rem;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.guest-turn summary,
+.arash-cue summary {
+  color: var(--teal);
+}
+.guest-turn details {
+  margin: 1.3rem 0;
+}
+.rehearsal {
+  border-radius: 10px;
+}
+#activity .rehearsal {
+  padding: 1.45rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin: 1.35rem 0;
+}
+.rehearsal .input {
+  min-height: 46px;
+  margin: 0.85rem 0;
+  width: 100%;
+  font-size: 1rem;
+  background: var(--bg);
+}
+.rehearsal button[hidden] {
+  display: none;
+}
+.rehearsal .row {
+  margin: 0;
+  gap: 0.8rem 1.13rem;
+}
+.rehearsal button:is(.secondary, .primary),
+.self-mark .row button {
+  padding: 0.71rem 1rem;
+  gap: 0.41rem;
+}
+.rehearsal .help {
+  font-size: 0.91rem;
+  line-height: 1.4;
+  margin: 0.82rem 0;
+}
+.rehearsal audio {
+  width: 100%;
+  margin-top: 1rem;
+}
+.rehearsal.open-answer [data-action="cueWord"],
+.rehearsal.open-answer .start-cue,
+.rehearsal:not(:has(audio)) .compare-mine,
+.rehearsal.open-answer input:placeholder-shown {
+  display: none;
+}
+.rehearsal.open-answer input {
+  color: var(--ink);
+}
+.rehearsal .start-cue {
+  font-size: 1.55rem;
+  color: var(--teal);
+}
+.rehearsal .matched {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--teal);
+}
+.answer-check:not(:empty) {
+  margin: 1.4rem 0 0;
+}
+.response-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--tint);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.response-line > div:not(.tools) {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.response-line .tools {
+  flex-direction: column;
+}
+.response-line .tool {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.response-line .hear {
+  background: var(--paper);
+}
+.response-line .hear.playing {
+  background: var(--solid);
+  color: white;
+}
+.response-line bdi,
+.arash-cue bdi,
+.try-feedback bdi {
+  font-size: 1.5rem;
+  color: var(--teal);
+}
+.response-line p {
+  line-height: 1.45;
+  margin: 0.44rem 0 0;
+  font-size: 1rem;
+}
+.response-line .sound-line {
+  color: var(--quiet);
+}
+.answer-tip {
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid #b27c43;
+  background: var(--sand);
+  margin: 1.1rem 0;
+  line-height: 1.6;
+}
+.answer-tip h3 {
+  margin-top: 0;
+}
+.answer-tip p + p {
+  margin-top: 0.7rem;
+}
+.ear-link {
+  margin: 1rem 0 0;
+}
+.daily .day-cover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 14px 14px 0 0;
+  display: flex;
+  align-items: center;
+  min-height: clamp(155px, 15vw, 206px);
+  padding: 1.8rem 5%;
+  background: var(--cover);
+  border: 1px solid #b78d47;
+}
+.day-cover h1 {
+  font-size: clamp(2.25rem, 4vw, 3.8rem);
+  margin: 0.6rem 0 0.9rem;
+}
+.day-cover .small-paint {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  width: 56%;
+  min-height: 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 44%);
+}
+.stitches i {
+  display: block;
+  width: 1.9rem;
+  height: 6px;
+  border-radius: 8px;
+  background: var(--line);
+}
+.stitches i.here {
+  background: #bc8748;
+}
+.stitches i.done {
+  background: var(--teal);
+}
+.daily-content.paper {
+  border-radius: 0 0 14px 14px;
+  padding: clamp(19px, 3.4vw, 47px);
+  margin: 0;
+  border-top: none;
+}
+.daily .daily-content h2 {
+  margin: 0 0 0.8rem;
+}
+.daily-content .eyebrow + h2 {
+  margin-top: 0.5rem;
+}
+.self-mark {
+  border-top: 1px solid var(--line);
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+}
+.self-mark .row {
+  margin-top: 0.7rem;
+}
+.daily-content .self-mark {
+  display: none;
+}
+.daily-content:has(.open-answer) .self-mark {
+  display: block;
+}
+.arash-cue {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  background: var(--tint);
+  border-radius: 8px;
+}
+.arash-cue details {
+  margin: 0;
+}
+.ear-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  color: var(--teal);
+}
+.ear-prompt .hear {
+  width: 64px;
+  height: 64px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.ear-prompt .hear svg {
+  width: 28px;
+  height: 28px;
+}
+.ear-compare .response-line {
+  margin: 0.55rem 0;
+  padding: 0.62rem;
+}
+.ear-compare .response-line .sound-line {
+  display: none;
+}
+.number-choice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0 0 1.4rem;
+}
+.number-choice button {
+  font: 600 2rem var(--display);
+  color: var(--teal);
+  padding: 1.1rem 0;
+  display: flex;
+  gap: 0.3rem;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.number-choice button:hover,
+.tone-choice > div:hover {
+  border-color: var(--teal);
+}
+.tone-choice > div {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  padding: 0.9rem;
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.tone-choice > div > button:not(.hear) {
+  flex: 1;
+  text-align: start;
+  flex-direction: column;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+.tone-choice button span {
+  text-align: center;
+}
+.tone-choice bdi {
+  font-size: 1.45rem;
+  color: var(--teal);
+}
+.tone-choice strong {
+  color: var(--teal);
+  flex-basis: 100%;
+  text-align: end;
+}
+:is(.number-choice, .tone-choice) :is(.wrong, .right) {
+  opacity: 1;
+}
+:is(.number-choice, .tone-choice) .right {
+  background: var(--tint);
+  border-color: var(--teal);
+}
+:is(.number-choice, .tone-choice) .wrong {
+  background: var(--sand);
+  color: var(--copper);
+  border-color: var(--copper);
+}
+.recap-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.recap-row > svg {
+  color: var(--teal);
+  flex-shrink: 0;
+}
+.recap-row .response-line {
+  flex: 1;
+  min-width: 0;
+  margin: 0.65rem 0;
+}
+@media (max-width: 980px) {
+  .beads {
+    display: none;
+  }
+  .daily-invitations > a {
+    padding: 1rem;
+    gap: 0.8rem;
+  }
+  .daily-invitations strong {
+    font-size: 1.27rem;
+  }
+  .tea-link .small-paint {
+    width: 66px;
+  }
+}
+@media (max-width: 820px) {
+  .tea-table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tea-side {
+    padding: 1.35rem;
+  }
+  .tea-side .small-paint {
+    float: right;
+    width: 34%;
+    margin: 0 0 1rem 1rem;
+  }
+  .tea-side h1 {
+    font-size: 2rem;
+  }
+  .tea-side p:not(.eyebrow) {
+    font-size: 0.96rem;
+  }
+  .tea-pick {
+    clear: both;
+    margin: 0.6rem -0.45rem;
+  }
+  .tea-side .eyebrow {
+    font-size: 0.68rem;
+  }
+  .tea-main h2 {
+    margin-top: 1.1rem;
+  }
+  .tea-steps button {
+    font-size: 0.88rem;
+  }
+  .tea-foot {
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+}
+@media (max-width: 700px) {
+  .daily-invitations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .daily-home .daily-invitations {
+    margin: 1.4rem 0 -0.3rem;
+  }
+  .daily-invitations > a {
+    padding: 0.95rem 1.1rem;
+    gap: 0.8rem;
+  }
+  .daily-invitations .petal-seal {
+    margin: 0 0.35rem;
+  }
+  .day-cover .small-paint {
+    width: 51%;
+    mask-image: linear-gradient(90deg, transparent, #000 58%);
+  }
+  .day-cover > div:first-child {
+    max-width: 66%;
+  }
+  .daily .day-cover h1 {
+    font-size: 2.1rem;
+  }
+  .daily .day-cover .eyebrow {
+    font-size: 0.7rem;
+  }
+  .daily .day-cover {
+    min-height: 138px;
+    padding-block: 1.2rem;
+  }
+  .daily-content.paper,
+  #activity .rehearsal {
+    padding: 1rem;
+  }
+  .rehearsal .input {
+    min-height: 46px;
+    padding-inline: 0.65rem;
+  }
+  .response-line {
+    gap: 0.39rem;
+    padding: 0.72rem 0.42rem;
+  }
+  .recap-row {
+    gap: 0.4rem;
+  }
+  .response-line bdi {
+    font-size: 1.4rem;
+  }
+  .tea-main {
+    padding: 0.92rem;
+  }
+  .tea-steps button span {
+    width: 1.23rem;
+    height: 1.23rem;
+  }
+  .tea-steps button {
+    gap: 0.22rem;
+  }
+  .exchange .exchange-nav,
+  .daily .exchange-nav {
+    padding: 0.9rem 0;
+  }
+  .exchange-nav .row {
+    gap: 0.6rem;
+  }
+  .exchange-nav .text {
+    font-size: 0.91rem;
+  }
+  .tea-foot {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 425px) {
+  .tea-steps button span,
+  .daily-invitations .small-paint,
+  .daily-invitations .petal-seal {
+    display: none;
+  }
+  .exchange-nav .row {
+    gap: 0.25rem;
+  }
+  .exchange-nav .text {
+    font-size: 0.82rem;
+  }
+  .exchange-nav .speed-guide {
+    padding: 0.5rem 0.6rem;
+  }
+  .tea-side .small-paint {
+    width: 41%;
+  }
+  .tea-side .eyebrow {
+    font-size: 0.6rem;
+  }
+  .daily-invitations a {
+    padding: 0.8rem 0.95rem;
+  }
+  .beads {
+    display: flex;
+    gap: 5px;
+  }
+  .beads i {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+@media (max-width: 460px) {
+  .tea-side {
+    padding: 1.1rem;
+  }
+  .tea-side h1 {
+    font-size: 1.7rem;
+    margin: 0.55rem 0 0.8rem;
+  }
+  .tea-side p:not(.eyebrow) {
+    font-size: 0.94rem;
+    line-height: 1.36;
+  }
+  .rehearsal .rehearse-actions {
+    gap: 0.6rem 0.9rem;
+  }
+  .rehearsal .rehearse-actions .secondary {
+    font-size: 0.9rem;
+    padding: 0.56rem 0.65rem;
+  }
+  .rehearsal .rehearse-actions .primary {
+    width: 100%;
+  }
+  .rehearsal .rehearse-actions .text {
+    font-size: 0.92rem;
+  }
+}

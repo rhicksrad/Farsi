@@ -13,6 +13,19 @@ Ryan’s English-to-Persian companion to *English with Mina*. The chapters revis
 - On GitHub Pages, progress, preferences and notes live in local storage. Select the R monogram to export or import a JSON backup across browsers. No account or server key is required. Do not publish personal backups.
 - A hidden chapter is waiting behind a search for **بازی**, **bâzi** or **game**. The original game is a separate Vite entry at `arcade.html`. Its top-left title returns to the book.
 
+## On your phone
+
+Open the book and choose **Add to Home Screen** in the browser. Look for the gold Simurgh on teal. The companion English book has a maple leaf on burgundy. Both use separate home-screen and Android maskable [artwork](docs/icons/). The app needs an internet connection. On supported Android launchers, hold the Farsi icon for shortcuts to a daily session, conversation or number drill.
+
+If you change addresses or switch from a browser to a saved app, export a backup from **R** before switching and import it in the new window. Local notes, bookmarks and practice history are specific to that browser and address. Keep the backup private.
+
+## What to try today
+
+- [Today’s five](https://rhicksrad.github.io/Farsi/#five) combines a number by ear, a recall prompt, a choice of register, a reply to Arash and a new situation from the current lesson. Recall draws first from mistakes and due lines, then saved phrases and earlier lessons. The round resumes after a refresh. Only finished textbook lessons count toward the shared race.
+- [Tea with Hossein](https://rhicksrad.github.io/Farsi/#tea) opens the same conversation number as **چای با رایان** in the other book’s contents. There are 24 conversations, one per chapter. Each day starts at midnight in Vancouver. For a different topic, choose the same card number on both screens. Speak to each other in person or over a call. The books do not send messages, recordings, or answers to each other.
+- In Speak, try the changed situation aloud or type a reply. Reveal one word at a time or compare with a complete example and a short explanation. The text comparison accepts either script and the printed sound guides. It points to possible omissions. It cannot judge pronunciation or rule out another valid wording. Make a local take with the microphone, reveal the answer and choose **Model, then my voice** to hear both back to back. Only the separate private correction editor and album save recordings to your account.
+- [Test my ear](https://rhicksrad.github.io/Farsi/#ear) mixes up similar numbers from zero to 100. After a guess, replay the alternatives and compare their written forms.
+
 ## Conversation practice
 
 - [Numbers 0–100](https://rhicksrad.github.io/Farsi/#numbers) shows the digits, spelling and reading. Tap any card to hear or repeat the number, or play the range in order. The speed button works for numbers and letter examples.

@@ -1,3 +1,5 @@
+import { replies } from "./spoken.js";
+import { rehearsal } from "./rehearsal.js";
 import { scene } from "./illumination.js";
 import { racePanel, syncRace } from "./race.js";
 import { align } from "./readings.js";
@@ -124,11 +126,10 @@ function build(l, d) {
 function speakPage(l) {
   return `<h3>Take your part</h3><p>Listen to your partner and say each reply aloud before checking the model.</p>
   ${transcript(l, true)}
-  <div class="note"><h4>${icon("MessageCircle")} Change the scene</h4>${annotated(l.challenge)}</div>
-  <div class="row"><button class="secondary" data-action="record">${icon("Mic")} Record yourself</button>
-    <button class="secondary" data-action="duet/0">${icon("Languages")} Study together</button><button class="secondary" data-action="voice">Practise in ChatGPT ${icon("ArrowUpRight")}</button></div>
-  <div id="replay"></div><p class="help">Optional recording stays on this page for playback only, up to one minute. Compare your voice with the model.</p>
-  <div class="end">${primary("finish", "Finish lesson")}</div>`;
+  ${rehearsal(replies[l.id], l.challenge, "Change the scene")}
+  <div class="row"><button class="secondary" data-action="duet/0">${icon("Languages")} Study together</button>
+  <button class="secondary" data-action="voice">Practise in ChatGPT ${icon("ArrowUpRight")}</button></div>
+    <div class="end">${primary("finish", "Finish lesson")}</div>`;
 }
 export function reader(id) {
   const l = lessons[id],
@@ -178,7 +179,9 @@ function finish(id) {
   save();
   syncRace();
   const done = s.done.filter((n) => Math.floor(n / 5) === l.c).length;
-  const next = lessons[id + 1] ?? lessons.find((x) => !s.done.includes(x.id));
+  const next =
+    lessons.slice(id + 1).find((x) => !s.done.includes(x.id)) ??
+    lessons.find((x) => !s.done.includes(x.id));
   reader(id);
   window.scrollTo(0, 0);
   openDialog(
@@ -187,7 +190,7 @@ function finish(id) {
     <h2>${fa("آفرین!")} &nbsp; Well done.</h2>
     <p>${done} of 5 lessons finished in ${esc(l.chapter.title)}. Both replies are in your review schedule.</p>
     ${racePanel()}<div class="row">${next ? `<a class="primary" href="#lesson/${next.id + 1}">${esc(next.title)} ${arrow}</a>` : ""}
-    <a class="secondary" href="#practice">Practice</a></div>`,
+    <a class="secondary" href="#tea/${l.c + 1}">Tea with Hossein</a><a class="text" href="#practice">Practice</a></div>`,
   );
 }
 export function voicePrompt(id) {
@@ -207,6 +210,12 @@ function printChapter(l) {
   const [name, chunks, explanation, task, choices, roman, answer] =
     patterns[l.c];
   el.innerHTML += `<article><h3>${esc(name)}</h3><p>${chunks.map(([p, r, e]) => fa(p, r) + " (" + esc(r) + ") · " + esc(e)).join(" / ")}</p><p>${esc(explanation)}</p><strong>${esc(task)}</strong><p>${fa(choices[answer], roman[answer])} · ${esc(roman[answer])}</p></article>`;
+  el.innerHTML += `<article><h3>Change the scene · Possible answers</h3>${l.chapter.lessons
+    .map((_, i) => {
+      const w = replies[l.c * 5 + i];
+      return `<p>${i + 1}. ${fa(w.fa, w.say)} · ${esc(w.say)}<br>${esc(w.en)}</p>`;
+    })
+    .join("")}</article>`;
   document.body.append(el);
   window.print();
   el.remove();
