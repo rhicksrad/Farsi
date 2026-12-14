@@ -18,6 +18,9 @@
     "vite": "^7.1.2"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "lucide": "^1.91.0",
     "matter-js": "^0.20.0"
   }
 }

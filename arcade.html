@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Learn Farsi by intercepting Persian word-shells across a destructible artillery battlefield."
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/textures/sky/partly-cloudy.jpg"
+      type="image/jpeg"
+    />
+    <title>واژه‌باران — Learn Farsi</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Back to textbook">
+          <strong lang="fa" dir="rtl">واژه‌باران</strong>
+          <span>← Textbook</span>
+        </a>
+
+        <div class="topbar-actions">
+          <div class="top-stats" aria-label="Current score and streak">
+            <span class="top-stat">
+              <small>Score</small>
+              <strong data-score>0</strong>
+            </span>
+            <span class="top-stat streak-stat">
+              <small>Streak</small>
+              <strong data-streak>0</strong>
+              <em data-multiplier>×1</em>
+            </span>
+          </div>
+
+          <button class="leaderboard-trigger" type="button" data-leaderboard-open>
+            <span aria-hidden="true">★</span>
+            <strong>TOP 10</strong>
+          </button>
+
+          <button
+            class="direction-toggle"
+            type="button"
+            data-direction-toggle
+            aria-pressed="false"
+            aria-label="Switch to English inbound and Persian word bank"
+          >
+            <span aria-hidden="true">↔</span>
+            <strong data-direction-label>FA→EN</strong>
+          </button>
+
+          <label class="text-size-control">
+            <span>Text size</span>
+            <select data-text-size aria-label="Text size">
+              <option value="small">Small</option>
+              <option value="medium" selected>Medium</option>
+              <option value="large">Large</option>
+              <option value="huge">Huge</option>
+              <option value="ancient">I'm ancient</option>
+            </select>
+          </label>
+
+          <label class="difficulty-control">
+            <span>Difficulty</span>
+            <select data-difficulty>
+              <option value="beginner">Beginner · 4 words</option>
+              <option value="medium">Medium · 8 words</option>
+              <option value="hard">Hard · 20 words</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="game-panel" aria-label="Wordfall battlefield">
+          <div class="arena" data-arena>
+            <img
+              class="sky-layer"
+              src="./assets/textures/sky/partly-cloudy.jpg"
+              alt=""
+              aria-hidden="true"
+              fetchpriority="high"
+            />
+
+            <svg class="trajectory-layer" data-trajectories aria-hidden="true"></svg>
+
+            <article class="incoming-word" data-target aria-live="polite">
+              <span class="word-phonetic" data-phonetic></span>
+              <span class="word-latin" data-latin></span>
+              <strong class="word-english" data-english hidden></strong>
+              <strong class="word-persian" data-persian lang="fa" dir="rtl"></strong>
+            </article>
+
+            <div class="impact-message" data-message role="status"></div>
+
+            <canvas class="terrain-canvas" data-ground aria-hidden="true"></canvas>
+
+            <aside class="answer-panel" data-answer-panel aria-labelledby="bank-title">
+              <div class="bank-heading">
+                <h2 id="bank-title">Word bank</h2>
+                <strong class="bank-status" data-lives aria-label="Word bank shielded">SHIELDED</strong>
+                <span class="bank-count" data-bank-count>4 words</span>
+              </div>
+              <div class="word-bank" data-word-bank></div>
+              <p class="source-note" data-dictionary-status hidden>Loading dictionary status…</p>
+              <details class="asset-credits" hidden>
+                <summary>Texture credits</summary>
+                <p>
+                  <a href="https://polyhaven.com/a/rock_ground">Rock Ground</a>
+                  by Rob Tuytel via Poly Haven, CC0.
+                  Sky: Kloofendal 38d Partly Cloudy by Greg Zaal and Jarod Guest,
+                  via Poly Haven, CC0.
+                </p>
+              </details>
+            </aside>
+
+            <div class="game-data" hidden>
+              <span data-best>0</span>
+              <span data-instructions></span>
+            </div>
+
+            <div class="game-overlay" data-overlay hidden>
+              <div class="game-over-card">
+                <div class="game-over-copy">
+                  <p class="eyebrow">Word bank hit</p>
+                  <h2>Rebuild and try again.</h2>
+                  <p>You scored <strong data-final-score>0</strong> points.</p>
+                  <form class="initials-form" data-score-form>
+                    <label for="player-initials">Enter your initials</label>
+                    <div>
+                      <input id="player-initials" data-player-initials maxlength="3" inputmode="text" autocomplete="off" pattern="[A-Za-z0-9]{3}" aria-describedby="initials-help" required />
+                      <button class="score-submit" type="submit">SAVE SCORE</button>
+                    </div>
+                    <small id="initials-help" data-score-status>Exactly 3 letters or numbers</small>
+                  </form>
+                  <button class="primary-button" type="button" data-restart>Play again</button>
+                </div>
+                <section class="arcade-board" aria-labelledby="leaderboard-title">
+                  <p class="arcade-kicker">Hall of fire</p>
+                  <h2 id="leaderboard-title">TOP 10</h2>
+                  <ol data-leaderboard-list aria-live="polite"></ol>
+                </section>
+              </div>
+            </div>
+
+            <div class="leaderboard-dialog" data-leaderboard-dialog hidden>
+              <section class="arcade-board" role="dialog" aria-modal="true" aria-labelledby="leaderboard-dialog-title">
+                <button class="leaderboard-close" type="button" data-leaderboard-close aria-label="Close leaderboard">×</button>
+                <p class="arcade-kicker">Hall of fire</p>
+                <h2 id="leaderboard-dialog-title">TOP 10</h2>
+                <ol data-leaderboard-dialog-list aria-live="polite"></ol>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

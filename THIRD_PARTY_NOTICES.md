@@ -21,3 +21,11 @@ Included maps: diffuse, OpenGL normal, roughness, and displacement. The game use
 ## Poly Haven sky
 
 `public/assets/textures/sky/partly-cloudy.webp` is a web-optimized derivative of [Kloofendal 38d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky) by Greg Zaal and Jarod Guest, distributed through Poly Haven under CC0 1.0 Universal. The original tone-mapped panorama was resized and converted to WebP for browser delivery.
+
+## Everyday Farsi
+
+The cover is an original AI-generated illustration for Ketâb. The 24 chapter illustrations are the general chapter plates from the companion English textbook. No private portraits or family album materials are included.
+
+Persian speech was synthesized locally using Piper with the [Amir](https://huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/amir/medium) and [Ganji](https://huggingface.co/rhasspy/piper-voices/tree/main/fa/fa_IR/ganji/medium) medium models. The model cards identify their training datasets as CC0. The models are not bundled. The audio for reference vocabulary (IDs 480–894) and the corresponding reference readings are shared under the curriculum's CC BY-SA 4.0 terms above.
+
+The reader uses DM Sans, Source Serif 4, Noto Naskh Arabic and Vazirmatn under the SIL Open Font License. See the license files under public/book/fonts. Lucide icons are distributed with the notice in public/book/LUCIDE.txt.

@@ -1,4 +1,26 @@
-# Farsi learning game
+# Ketâb · Everyday Farsi
+
+[Open the book](https://rhicksrad.github.io/Farsi/) · [First conversation](https://rhicksrad.github.io/Farsi/#lesson/1) · [Alphabet and sounds](https://rhicksrad.github.io/Farsi/#guide)
+
+Ryan’s English-to-Persian companion to *English with Mina*. The chapters revisit its situations from the other side of the conversation. The dialogues, explanations, exercises and sound guides teach spoken Iranian Persian. The book uses the shared chapter illustrations and a new cover.
+
+- Each of the 24 chapters contains five dialogues and a sentence pattern. Choose any chapter or resume the last unfinished lesson. Read the bilingual exchange, identify three clips, build a Persian reply, then play both sides with a partner or practise solo.
+- The speaker plays one line. Listen plays the whole exchange. Use the speed button for 0.75× playback and the eye to hide romanization. These are synthetic voices and the readings are approximate. Variations in speech and other valid translations are possible.
+- On Speak, choose Study together to take turns translating in opposite directions and swap roles. Optional microphone practice is for local playback only. The ChatGPT option prepares a prompt to copy manually. It never includes personal notes, progress or audio.
+- Use the printer in the lesson toolbar to print the full chapter. Save individual lines with the bookmark. The notebook stores lesson notes. The magnifying glass or / searches across the book.
+- Completing a lesson schedules its two replies for the following day. Practice accepts an optional typed attempt in either script and shows a model for comparison. Ratings are self-reported. “Again” schedules the next day and “Got it” increases the interval to 2, 4, 8, 16 and 32 days.
+- Progress, preferences and notes live in local storage. Select the R monogram to export or import a JSON backup across browsers. No account or server key is required. Do not publish personal backups.
+- A hidden chapter is waiting behind a search for **بازی**, **bâzi** or **game**. The original game is a separate Vite entry at `arcade.html`. Its top-left title returns to the book.
+
+## Maintaining the book
+
+Use Node 22.12+ or 24, `npm ci`, then `npm run dev`. Run `npm run check` before release. Vite builds both pages with relative asset URLs for GitHub Pages.
+
+The three volumes in `src/volume*.js` each contain eight chapters. Lesson order and the order of the vocabulary list determine stable IDs for audio, bookmarks and progress. Keep these IDs stable or migrate saved state. The chapter patterns live in `src/patterns.js`.
+
+Audio is checked in. To regenerate changed readings, install FFmpeg and piper-tts 1.9.1 in a Python environment, download the medium Persian Amir and Ganji ONNX models with their JSON configs and name them `amir.onnx`, `amir.onnx.json`, `ganji.onnx` and `ganji.onnx.json` in a separate directory. Run `python scripts/book-audio.py /path/to/models` from the repo root. The script uses the authored romanizations to supply vowels. The tests check the resulting manifest against every line, reference word and alphabet example. See [notices](THIRD_PARTY_NOTICES.md) for sources.
+
+## Original game
 
 A web-based Persian (Farsi) learning game with top-down word-missile interception and fully destructible Scorched Earth-style terrain. Match incoming Persian missiles with English words from your ammunition bank before they excavate the ground.
 

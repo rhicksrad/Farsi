@@ -1,0 +1,3710 @@
+{
+ "0": [
+  "سلام! چی میل دارین؟",
+  "Salâm! Chi meyl dârin?"
+ ],
+ "1": [
+  "سلام! دو تا چای، لطفاً.",
+  "Salâm! Do tâ chây, lotfan."
+ ],
+ "2": [
+  "با شکر؟",
+  "Bâ shekar?"
+ ],
+ "3": [
+  "نه، ممنون. بدون شکر.",
+  "Na, mamnun. Bedun-e shekar."
+ ],
+ "4": [
+  "سلام، من مینام.",
+  "Salâm, man Minâm."
+ ],
+ "5": [
+  "سلام، من رایانم.",
+  "Salâm, man Râyânam."
+ ],
+ "6": [
+  "اولین باره میاین اینجا؟",
+  "Avvalin bâre miâyin injâ?"
+ ],
+ "7": [
+  "آره، اینجا تازه‌واردم.",
+  "Âre, injâ tâze-vârdam."
+ ],
+ "8": [
+  "کجا دوست دارین بشینین؟",
+  "Kojâ dust dârin beshinin?"
+ ],
+ "9": [
+  "کنار پنجره، لطفاً.",
+  "Kenâr-e panjere, lotfan."
+ ],
+ "10": [
+  "این میز چطوره؟",
+  "In miz chetore?"
+ ],
+ "11": [
+  "عالیه! این صندلی خالیه؟",
+  "Âliye! In sandali khâliye?"
+ ],
+ "12": [
+  "تنهایی اومدین؟",
+  "Tanhâyi umadin?"
+ ],
+ "13": [
+  "بله. می‌تونم پیشتون بشینم؟",
+  "Bale. Mitunam pishetun beshinam?"
+ ],
+ "14": [
+  "حتماً! چای می‌خواین؟",
+  "Hatman! Chây mikhâyin?"
+ ],
+ "15": [
+  "ممنون، چای دارم.",
+  "Mamnun, chây dâram."
+ ],
+ "16": [
+  "شطرنج بازی می‌کنین؟",
+  "Shatranj bâzi mikonin?"
+ ],
+ "17": [
+  "یه کم. شما چطور؟",
+  "Ye kam. Shomâ chetor?"
+ ],
+ "18": [
+  "هر روز! یه دست بازی کنیم؟",
+  "Har ruz! Ye dast bâzi konim?"
+ ],
+ "19": [
+  "حتماً! شما شروع کنین.",
+  "Hatman! Shomâ shoru konin."
+ ],
+ "20": [
+  "کدوم سیب‌ها رو می‌خواین؟",
+  "Kodum sib-hâ ro mikhâyin?"
+ ],
+ "21": [
+  "قرمزها رو، لطفاً.",
+  "Ghermez-hâ ro, lotfan."
+ ],
+ "22": [
+  "چند تا؟",
+  "Chand tâ?"
+ ],
+ "23": [
+  "سه تا از اینا.",
+  "Se tâ az inâ."
+ ],
+ "24": [
+  "برنج هم لازم دارین؟",
+  "Berenj ham lâzem dârin?"
+ ],
+ "25": [
+  "بله، یه کیلو برنج.",
+  "Bale, ye kilo berenj."
+ ],
+ "26": [
+  "چیز دیگه‌ای؟",
+  "Chiz-e dige-i?"
+ ],
+ "27": [
+  "یه کم زعفرون هم لطفاً.",
+  "Ye kam za’ferun ham lotfan."
+ ],
+ "28": [
+  "این انارها رو امتحان کردین؟",
+  "In anâr-hâ ro emtehân kardin?"
+ ],
+ "29": [
+  "نه، مال کجان؟",
+  "Na, mâl-e kojân?"
+ ],
+ "30": [
+  "مال ساوه‌ان.",
+  "Mâl-e Sâve-an."
+ ],
+ "31": [
+  "نیم کیلو می‌خوام.",
+  "Nim kilo mikhâm."
+ ],
+ "32": [
+  "گل‌ها برای کیه؟",
+  "Gol-hâ barâ-ye kiye?"
+ ],
+ "33": [
+  "برای مامانمه.",
+  "Barâ-ye mâmânam-e."
+ ],
+ "34": [
+  "گل رز دوست داره؟",
+  "Gol-e roz dust dâre?"
+ ],
+ "35": [
+  "آره، شش تا رز زرد می‌برم.",
+  "Âre, shesh tâ roz-e zard mibaram."
+ ],
+ "36": [
+  "همین کافیه؟",
+  "Hamin kâfiye?"
+ ],
+ "37": [
+  "بله، روی هم چقدر می‌شه؟",
+  "Bale, ru-ye ham cheghadr mishe?"
+ ],
+ "38": [
+  "بیست دلار.",
+  "Bist dolâr."
+ ],
+ "39": [
+  "می‌تونم کارت بکشم؟",
+  "Mitunam kârt bekesham?"
+ ],
+ "40": [
+  "کجا می‌رین؟",
+  "Kojâ mirin?"
+ ],
+ "41": [
+  "می‌رم بازار.",
+  "Miram bâzâr."
+ ],
+ "42": [
+  "این اتوبوس می‌ره مرکز شهر.",
+  "In otobus mire markaz-e shahr."
+ ],
+ "43": [
+  "بازار هم می‌ره؟",
+  "Bâzâr ham mire?"
+ ],
+ "44": [
+  "اینجا پیاده می‌شین؟",
+  "Injâ piyâde mishin?"
+ ],
+ "45": [
+  "نه، ایستگاه بعدی.",
+  "Na, istgâh-e ba’di."
+ ],
+ "46": [
+  "دنبال بازار می‌گردین؟",
+  "Donbâl-e bâzâr migardin?"
+ ],
+ "47": [
+  "آره، از اینجا دوره؟",
+  "Âre, az injâ dure?"
+ ],
+ "48": [
+  "بانک رو می‌بینین؟",
+  "Bânk ro mibinin?"
+ ],
+ "49": [
+  "آره، سمت چپ.",
+  "Âre, samt-e chap."
+ ],
+ "50": [
+  "کتاب‌فروشی روبه‌روشه.",
+  "Ketâbforushi ruberush-e."
+ ],
+ "51": [
+  "روبه‌روی بانک، درسته؟",
+  "Ruberu-ye bânk, doroste?"
+ ],
+ "52": [
+  "اینجا نگه دارم؟",
+  "Injâ negah dâram?"
+ ],
+ "53": [
+  "یه کم جلوتر، لطفاً.",
+  "Ye kam jolotar, lotfan."
+ ],
+ "54": [
+  "کنار در آبی؟",
+  "Kenâr-e dar-e âbi?"
+ ],
+ "55": [
+  "بله، همون‌جا نگه دارین لطفاً.",
+  "Bale, hamun-jâ negah dârin lotfan."
+ ],
+ "56": [
+  "چه جور کتابی می‌خواین؟",
+  "Che jur ketâbi mikhâyin?"
+ ],
+ "57": [
+  "کتاب‌های فارسی کجان؟",
+  "Ketâb-hâ-ye fârsi kojân?"
+ ],
+ "58": [
+  "بالا، آخر راهرو.",
+  "Bâlâ, âkhar-e râhro."
+ ],
+ "59": [
+  "کتاب شطرنج هم دارین؟",
+  "Ketâb-e shatranj ham dârin?"
+ ],
+ "60": [
+  "کی می‌خواین بیاین؟",
+  "Key mikhâyin biâyin?"
+ ],
+ "61": [
+  "شنبه‌ها بازین؟",
+  "Shanbe-hâ bâzin?"
+ ],
+ "62": [
+  "بله، از نه تا پنج.",
+  "Bale, az noh tâ panj."
+ ],
+ "63": [
+  "عالیه، صبح میام.",
+  "Âliye, sobh miâm."
+ ],
+ "64": [
+  "فردا آزادی؟",
+  "Fardâ âzâdi?"
+ ],
+ "65": [
+  "آره، بعد از ناهار.",
+  "Âre, ba’d az nâhâr."
+ ],
+ "66": [
+  "چی کار کنیم؟",
+  "Chi kâr konim?"
+ ],
+ "67": [
+  "بریم قدم بزنیم.",
+  "Berim ghadam bezanim."
+ ],
+ "68": [
+  "ساعت چند همدیگه رو ببینیم؟",
+  "Sâ’at chand hamdige ro bebinim?"
+ ],
+ "69": [
+  "ده و نیم چطوره؟",
+  "Dah-o nim chetore?"
+ ],
+ "70": [
+  "می‌شه یه کم دیرتر؟",
+  "Mishe ye kam dirtar?"
+ ],
+ "71": [
+  "پس ساعت یازده.",
+  "Pas sâ’at yâzdah."
+ ],
+ "72": [
+  "جمعه عصر چی کار می‌کنی؟",
+  "Jom’e asr chi kâr mikoni?"
+ ],
+ "73": [
+  "خونه‌ام. بیا چای بخوریم!",
+  "Khune-am. Biâ chây bokhorim!"
+ ],
+ "74": [
+  "با کمال میل! خواهرم رو هم بیارم؟",
+  "Bâ kamâl-e meyl! Khâharam ro ham biâram?"
+ ],
+ "75": [
+  "حتماً، با هم بیاین.",
+  "Hatman, bâ ham biâyin."
+ ],
+ "76": [
+  "تور ساعت چهار شروع می‌شه.",
+  "Tur sâ’at chahâr shoru mishe."
+ ],
+ "77": [
+  "یه ربع به چهار همدیگه رو ببینیم.",
+  "Ye rob’ be chahâr hamdige ro bebinim."
+ ],
+ "78": [
+  "کجا منتظر بمونم؟",
+  "Kojâ montazer bemunam?"
+ ],
+ "79": [
+  "کنار ورودی موزه.",
+  "Kenâr-e vorudi-ye muze."
+ ],
+ "80": [
+  "این عکس خانواده‌مه.",
+  "In aks-e khânevâde-me."
+ ],
+ "81": [
+  "اون سمت راستی کیه؟",
+  "Un samt-e râsti kiye?"
+ ],
+ "82": [
+  "اونی که سبز پوشیده؟",
+  "Uni ke sabz pushide?"
+ ],
+ "83": [
+  "آره، برادرته؟",
+  "Âre, barâdarete?"
+ ],
+ "84": [
+  "برادرم پیانو می‌زنه.",
+  "Barâdaram piyâno mizane."
+ ],
+ "85": [
+  "این که تو رادیوئه خودشه؟",
+  "In ke tu râdio-e khodeshe?"
+ ],
+ "86": [
+  "آره، داره می‌زنه.",
+  "Âre, dâre mizane."
+ ],
+ "87": [
+  "پس کی داره می‌خونه؟",
+  "Pas ki dâre mikhune?"
+ ],
+ "88": [
+  "تو چی بازی می‌کنی؟",
+  "To chi bâzi mikoni?"
+ ],
+ "89": [
+  "شطرنج. بازی هم می‌سازم.",
+  "Shatranj. Bâzi ham misâzam."
+ ],
+ "90": [
+  "چه جور بازی‌هایی؟",
+  "Che jur bâzi-hâyi?"
+ ],
+ "91": [
+  "بازی‌های کامپیوتری. می‌خوای یکی رو امتحان کنی؟",
+  "Bâzi-hâ-ye kâmpiyuteri. Mikhây yeki ro emtehân koni?"
+ ],
+ "92": [
+  "چه بوی خوبی!",
+  "Che bu-ye khubi!"
+ ],
+ "93": [
+  "نعناست. خودم می‌کارم.",
+  "Na’nâst. Khodam mikâram."
+ ],
+ "94": [
+  "کجا می‌کاری؟",
+  "Kojâ mikâri?"
+ ],
+ "95": [
+  "توی گلدون. تو چی می‌کاری؟",
+  "Tu-ye goldun. To chi mikâri?"
+ ],
+ "96": [
+  "فارسی هم می‌خونی؟",
+  "Fârsi ham mikhuni?"
+ ],
+ "97": [
+  "یه کم. داستان کوتاه دوست دارم.",
+  "Ye kam. Dâstân-e kutâh dust dâram."
+ ],
+ "98": [
+  "یه قفسه پر از داستان کوتاه دارم.",
+  "Ye ghafase-ye por az dâstân-e kutâh dâram."
+ ],
+ "99": [
+  "می‌تونی یه داستان ساده پیشنهاد بدی؟",
+  "Mituni ye dâstân-e sâde pishnehâd bedi?"
+ ],
+ "100": [
+  "الو، صدام رو می‌شنوین؟",
+  "Alo, sedâm ro mishnavin?"
+ ],
+ "101": [
+  "به‌زور. یه کم بلندتر، لطفاً.",
+  "Be zur. Ye kam bolandtar, lotfan."
+ ],
+ "102": [
+  "الان چطور؟",
+  "Alân chetor?"
+ ],
+ "103": [
+  "الان بهتره، ممنون.",
+  "Alân behtare, mamnun."
+ ],
+ "104": [
+  "روی کیک چی بنویسیم؟",
+  "Ru-ye keyk chi benevisim?"
+ ],
+ "105": [
+  "ببخشید، می‌شه قسمت آخر رو تکرار کنین؟",
+  "Bebakhshid, mishe ghesmat-e âkhar ro tekrâr konin?"
+ ],
+ "106": [
+  "آروم‌تر بگم؟",
+  "Ârumtar begam?"
+ ],
+ "107": [
+  "بله، یه کم آروم‌تر، لطفاً.",
+  "Bale, ye kam ârumtar, lotfan."
+ ],
+ "108": [
+  "اسم دختر خانم چیه؟",
+  "Esm-e dokhtar khânom chiye?"
+ ],
+ "109": [
+  "اسمش ساراست.",
+  "Esmesh Sârâst."
+ ],
+ "110": [
+  "با چه حرفی شروع می‌شه؟",
+  "Bâ che harfi shoru mishe?"
+ ],
+ "111": [
+  "با سین، مثل سیب.",
+  "Bâ sin, mesl-e sib."
+ ],
+ "112": [
+  "کیک پنجاه دلاره.",
+  "Keyk panjâh dolâre."
+ ],
+ "113": [
+  "گفتین پونزده؟",
+  "Goftin punzdah?"
+ ],
+ "114": [
+  "نه، پنجاه. پنج، صفر.",
+  "Na, panjâh. Panj, sefr."
+ ],
+ "115": [
+  "فهمیدم، پنجاه دلار.",
+  "Fahmidam, panjâh dolâr."
+ ],
+ "116": [
+  "شمارهٔ پلاک چنده؟",
+  "Shomâre-ye pelâk chande?"
+ ],
+ "117": [
+  "پلاک پونزده، با در قرمز.",
+  "Pelâk-e punzdah, bâ dar-e ghermez."
+ ],
+ "118": [
+  "کنار کافه؟",
+  "Kenâr-e kâfe?"
+ ],
+ "119": [
+  "نه، روبه‌روی کافه.",
+  "Na, ruberu-ye kâfe."
+ ],
+ "120": [
+  "کجا تشریف می‌برین؟",
+  "Kojâ tashrif mibarin?"
+ ],
+ "121": [
+  "یه بلیت برای ونکوور، لطفاً.",
+  "Ye belit barâ-ye Vankuver, lotfan."
+ ],
+ "122": [
+  "یه‌طرفه یا رفت و برگشت؟",
+  "Ye-tarafe yâ raft-o bargasht?"
+ ],
+ "123": [
+  "رفت و برگشت. یکشنبه برمی‌گردم.",
+  "Raft-o bargasht. Yekshanbe barmigardam."
+ ],
+ "124": [
+  "قطارتون تأخیر داره.",
+  "Ghatâretun ta’khir dâre."
+ ],
+ "125": [
+  "چقدر تأخیر داره؟",
+  "Cheghadr ta’khir dâre?"
+ ],
+ "126": [
+  "حدود یه ساعت.",
+  "Hodud-e ye sâ’at."
+ ],
+ "127": [
+  "می‌تونم با قطار بعدی برم؟",
+  "Mitunam bâ ghatâr-e ba’di beram?"
+ ],
+ "128": [
+  "ساعت دو یه قطار دیگه هست.",
+  "Sâ’at do ye ghatâr-e dige hast."
+ ],
+ "129": [
+  "با همین بلیت می‌تونم برم؟",
+  "Bâ hamin belit mitunam beram?"
+ ],
+ "130": [
+  "بله، ولی باید صندلی‌تون رو عوض کنین.",
+  "Bale, vali bâyad sandalitun ro avaz konin."
+ ],
+ "131": [
+  "هزینهٔ اضافی داره؟",
+  "Hazine-ye ezâfi dâre?"
+ ],
+ "132": [
+  "اینجا جای شماست؟",
+  "Injâ jâ-ye shomâst?"
+ ],
+ "133": [
+  "بله. می‌شه جاهامون رو عوض کنیم؟",
+  "Bale. Mishe jâhâmun ro avaz konim?"
+ ],
+ "134": [
+  "کنار راهرو رو ترجیح می‌دین؟",
+  "Kenâr-e râhro ro tarjih midin?"
+ ],
+ "135": [
+  "آره، زود پیاده می‌شم.",
+  "Âre, zud piyâde misham."
+ ],
+ "136": [
+  "از کشتی جا موندین؟",
+  "Az keshti jâ mundin?"
+ ],
+ "137": [
+  "بله. می‌تونیم یه شب دیگه بمونیم؟",
+  "Bale. Mitunim ye shab-e dige bemunim?"
+ ],
+ "138": [
+  "حتماً، توی همون اتاق.",
+  "Hatman, tu-ye hamun otâgh."
+ ],
+ "139": [
+  "ساعت چند باید اتاق رو تحویل بدیم؟",
+  "Sâ’at chand bâyad otâgh ro tahvil bedim?"
+ ],
+ "140": [
+  "دیروز چرا دیر رسیدی؟",
+  "Diruz cherâ dir residi?"
+ ],
+ "141": [
+  "سوار اتوبوس اشتباهی شدم.",
+  "Savâr-e otobus-e eshtebâhi shodam."
+ ],
+ "142": [
+  "کی فهمیدی؟",
+  "Key fahmidi?"
+ ],
+ "143": [
+  "وقتی دریا رو دیدم!",
+  "Vaghti daryâ ro didam!"
+ ],
+ "144": [
+  "بعدش چی کار کردی؟",
+  "Ba’desh chi kâr kardi?"
+ ],
+ "145": [
+  "اول ایستگاه بعدی پیاده شدم.",
+  "Avval istgâh-e ba’di piyâde shodam."
+ ],
+ "146": [
+  "بعد تاکسی گرفتی؟",
+  "Ba’d tâksi gerefti?"
+ ],
+ "147": [
+  "نه، تا ورزشگاه پیاده رفتم.",
+  "Na, tâ varzeshgâh piyâde raftam."
+ ],
+ "148": [
+  "گل اول رو دیدی؟",
+  "Gol-e avval ro didi?"
+ ],
+ "149": [
+  "نه، از دستش دادم.",
+  "Na, az dastesh dâdam."
+ ],
+ "150": [
+  "آخرش چند چند شد؟",
+  "Âkharesh chand chand shod?"
+ ],
+ "151": [
+  "دو یک بردیم!",
+  "Do yek bordim!"
+ ],
+ "152": [
+  "بعد از بازی چی شد؟",
+  "Ba’d az bâzi chi shod?"
+ ],
+ "153": [
+  "فهمیدم کیفم رو جا گذاشتم.",
+  "Fahmidam kifam ro jâ gozâshtam."
+ ],
+ "154": [
+  "توی اتوبوس؟",
+  "Tu-ye otobus?"
+ ],
+ "155": [
+  "نه، زیر صندلیم توی ورزشگاه.",
+  "Na, zir-e sandalim tu-ye varzeshgâh."
+ ],
+ "156": [
+  "کیفت رو پیدا کردی؟",
+  "Kifet ro peydâ kardi?"
+ ],
+ "157": [
+  "آره، یه دوست قدیمی پیداش کرد.",
+  "Âre, ye dust-e ghadimi peydâsh kard."
+ ],
+ "158": [
+  "چه تصادفی! بعدش چی شد؟",
+  "Che tasâdofi! Ba’desh chi shod?"
+ ],
+ "159": [
+  "آخرش با هم شام خوردیم.",
+  "Âkharesh bâ ham shâm khordim."
+ ],
+ "160": [
+  "سلام! منو می‌بینی؟",
+  "Salâm! Mano mibini?"
+ ],
+ "161": [
+  "صداتو می‌شنوم، ولی تصویر ندارم.",
+  "Sedâto mishnavam, vali tasvir nadâram."
+ ],
+ "162": [
+  "الان درست شد؟",
+  "Alân dorost shod?"
+ ],
+ "163": [
+  "آره، الان می‌بینمت.",
+  "Âre, alân mibinamet."
+ ],
+ "164": [
+  "چی می‌بینی؟",
+  "Chi mibini?"
+ ],
+ "165": [
+  "فقط سقف رو می‌بینم.",
+  "Faghat saghf ro mibinam."
+ ],
+ "166": [
+  "کدوم دکمه رو بزنم؟",
+  "Kodum dokme ro bezanam?"
+ ],
+ "167": [
+  "اونی رو بزن که سمت راسته.",
+  "Uni ro bezan ke samt-e râste."
+ ],
+ "168": [
+  "کل تابلو رو می‌بینی؟",
+  "Kol-e tâblo ro mibini?"
+ ],
+ "169": [
+  "بالاش بیرون کادره.",
+  "Bâlâsh birun-e kâdre."
+ ],
+ "170": [
+  "بیام جلوتر؟",
+  "Biyâm jolotar?"
+ ],
+ "171": [
+  "نه، یه کم برو عقب.",
+  "Na, ye kam boro aghab."
+ ],
+ "172": [
+  "پرنده رو دیدی؟",
+  "Parande ro didi?"
+ ],
+ "173": [
+  "نه، تصویر دوباره گیر کرد.",
+  "Na, tasvir dobâre gir kard."
+ ],
+ "174": [
+  "دوباره زنگ بزنم؟",
+  "Dobâre zang bezanam?"
+ ],
+ "175": [
+  "یه لحظه صبر کن. من چی کار کنم؟",
+  "Ye lahze sabr kon. Man chi kâr konam?"
+ ],
+ "176": [
+  "برات عکس بفرستم؟",
+  "Barât aks beferestam?"
+ ],
+ "177": [
+  "آره، لطفاً از نزدیک بگیر.",
+  "Âre, lotfan az nazdik begir."
+ ],
+ "178": [
+  "به دستت رسید؟",
+  "Be dastet resid?"
+ ],
+ "179": [
+  "آره! حالا پرنده رو می‌بینم.",
+  "Âre! Hâlâ parande ro mibinam."
+ ],
+ "180": [
+  "نوروز چیه؟",
+  "Nowruz chiye?"
+ ],
+ "181": [
+  "شروع سال نوی ماست.",
+  "Shoru-e sâl-e now-e mâst."
+ ],
+ "182": [
+  "سال کی شروع می‌شه؟",
+  "Sâl key shoru mishe?"
+ ],
+ "183": [
+  "روز اول بهار.",
+  "Ruz-e avval-e bahâr."
+ ],
+ "184": [
+  "کجا بشینیم؟",
+  "Kojâ beshinim?"
+ ],
+ "185": [
+  "کنار پنجره بشینیم.",
+  "Kenâr-e panjere beshinim."
+ ],
+ "186": [
+  "چی انقدر بوی خوبی می‌ده؟",
+  "Chi inghadr bu-ye khubi mide?"
+ ],
+ "187": [
+  "سبزی‌پلو با ماهیه.",
+  "Sabzi polo bâ mâhiye."
+ ],
+ "188": [
+  "این تیکهٔ طلایی چیه؟",
+  "In tikke-ye talâyi chiye?"
+ ],
+ "189": [
+  "بهش می‌گن ته‌دیگ.",
+  "Behesh migan tahdig."
+ ],
+ "190": [
+  "نونه؟",
+  "Nune?"
+ ],
+ "191": [
+  "این یکی برنجه. یه تیکه امتحان کن.",
+  "In yeki berenje. Ye tikke emtehân kon."
+ ],
+ "192": [
+  "بدون ماهی هم دارین؟",
+  "Bedun-e mâhi ham dârin?"
+ ],
+ "193": [
+  "حتماً. سبزی دوست دارین؟",
+  "Hatman. Sabzi dust dârin?"
+ ],
+ "194": [
+  "آره، خیلی.",
+  "Âre, kheyli."
+ ],
+ "195": [
+  "پس یه کم کوکوسبزی بردارین.",
+  "Pas ye kam kuku sabzi bardârin."
+ ],
+ "196": [
+  "بعد از ناهار معمولاً چی کار می‌کنین؟",
+  "Ba’d az nâhâr ma’mulan chi kâr mikonin?"
+ ],
+ "197": [
+  "می‌ریم دیدن فامیل.",
+  "Mirim didan-e fâmil."
+ ],
+ "198": [
+  "وقتی رسیدیم چی بگم؟",
+  "Vaghti residim chi begam?"
+ ],
+ "199": [
+  "فقط بگین «سال نو مبارک!»",
+  "Faghat begin «Sâl-e now mobârak!»"
+ ],
+ "200": [
+  "شنبه وقت داری؟",
+  "Shanbe vaght dâri?"
+ ],
+ "201": [
+  "شنبه کار دارم. یکشنبه چطوره؟",
+  "Shanbe kâr dâram. Yekshanbe chetore?"
+ ],
+ "202": [
+  "صبح یا عصر؟",
+  "Sobh yâ asr?"
+ ],
+ "203": [
+  "یکشنبه عصر برام خوبه.",
+  "Yekshanbe asr barâm khube."
+ ],
+ "204": [
+  "ساعت شش همدیگه رو ببینیم؟",
+  "Sâ’at-e shesh hamdige ro bebinim?"
+ ],
+ "205": [
+  "شش یه کم زوده.",
+  "Shesh ye kam zude."
+ ],
+ "206": [
+  "ساعت چند می‌رسی؟",
+  "Sâ’at chand miresi?"
+ ],
+ "207": [
+  "شش و نیم می‌رسم.",
+  "Shesh o nim miresam."
+ ],
+ "208": [
+  "کجا قرار بذاریم؟",
+  "Kojâ gharâr bezârim?"
+ ],
+ "209": [
+  "نزدیک پل، لب رودخونه.",
+  "Nazdik-e pol, lab-e rudkhune."
+ ],
+ "210": [
+  "منظورت پل قدیمیه؟",
+  "Manzuret pol-e ghadimiye?"
+ ],
+ "211": [
+  "آره، همون‌جا منتظرت می‌مونم.",
+  "Âre, hamunjâ montazeret mimunam."
+ ],
+ "212": [
+  "اگه بارون بگیره چی؟",
+  "Age bârun begire chi?"
+ ],
+ "213": [
+  "می‌ریم کافهٔ روبه‌روی پارک.",
+  "Mirim kâfe-ye rube-ru-ye pârk."
+ ],
+ "214": [
+  "اگه پر باشه چی؟",
+  "Age por bâshe chi?"
+ ],
+ "215": [
+  "اون وقت میایم خونهٔ من.",
+  "Un vaght miyâyim khune-ye man."
+ ],
+ "216": [
+  "چیزی بیارم؟",
+  "Chizi biyâram?"
+ ],
+ "217": [
+  "اگه می‌تونی، تخته‌نرد رو هم بیار.",
+  "Age mituni, takhte nard ro ham biyâr."
+ ],
+ "218": [
+  "قرارمون هنوز کنار پله؟",
+  "Gharâremun hanuz kenâr-e pole?"
+ ],
+ "219": [
+  "آره، یکشنبه ساعت شش و نیم.",
+  "Âre, yekshanbe sâ’at-e shesh o nim."
+ ],
+ "220": [
+  "سلام، یه بسته دارم.",
+  "Salâm, ye baste dâram."
+ ],
+ "221": [
+  "سلام. برای کیه؟",
+  "Salâm. Barâ-ye kiye?"
+ ],
+ "222": [
+  "اینجا پلاک بیسته؟",
+  "Injâ pelâk-e biste?"
+ ],
+ "223": [
+  "بله، دنبال کدوم واحد می‌گردین؟",
+  "Bale, donbâl-e kodum vâhed migardin?"
+ ],
+ "224": [
+  "دنبال واحد دوازده می‌گردم.",
+  "Donbâl-e vâhed-e davâzdah migardam."
+ ],
+ "225": [
+  "ببخشید، گفتین دو یا دوازده؟",
+  "Bebakhshid, goftin do yâ davâzdah?"
+ ],
+ "226": [
+  "دوازده، طبقهٔ دوم.",
+  "Davâzdah, tabaghe-ye dovvom."
+ ],
+ "227": [
+  "فهمیدم. من دو شنیدم.",
+  "Fahmidam. Man do shenidam."
+ ],
+ "228": [
+  "زنگ رو اشتباهی زدم؟",
+  "Zang ro eshtebâhi zadam?"
+ ],
+ "229": [
+  "فکر کنم آره. اینجا واحد دهه.",
+  "Fekr konam âre. Injâ vâhed-e dahe."
+ ],
+ "230": [
+  "کدوم رو بزنم؟",
+  "Kodum ro bezanam?"
+ ],
+ "231": [
+  "لطفاً پایینی رو بزنین.",
+  "Lotfan pâyini ro bezanin."
+ ],
+ "232": [
+  "پله‌ها سمت راسته، درسته؟",
+  "Pellehâ samt-e râste, doroste?"
+ ],
+ "233": [
+  "راستش سمت چپه.",
+  "Râstesh samt-e chape."
+ ],
+ "234": [
+  "آسانسور چی؟",
+  "Âsânsor chi?"
+ ],
+ "235": [
+  "اون سمت راسته، کنار در.",
+  "Un samt-e râste, kenâr-e dar."
+ ],
+ "236": [
+  "کسی جواب نمی‌ده. می‌شه اینجا بذارمش؟",
+  "Kasi javâb nemide. Mishe injâ bezâramesh?"
+ ],
+ "237": [
+  "بله، پیش من بذارین.",
+  "Bale, pish-e man bezârin."
+ ],
+ "238": [
+  "بهشون خبر می‌دین؟",
+  "Beheshun khabar midin?"
+ ],
+ "239": [
+  "حتماً، الان بهشون زنگ می‌زنم.",
+  "Hatman, alân beheshun zang mizanam."
+ ],
+ "240": [
+  "چی پیدا کردی؟",
+  "Chi peydâ kardi?"
+ ],
+ "241": [
+  "یه بلیت قدیمی از لای کتاب افتاد.",
+  "Ye belit-e ghadimi az lâ-ye ketâb oftâd."
+ ],
+ "242": [
+  "همون آبی کوچیکه؟",
+  "Hamun âbi-ye kuchike?"
+ ],
+ "243": [
+  "آره، اون شب یادمه.",
+  "Âre, un shab yâdame."
+ ],
+ "244": [
+  "سینما کجا بود؟",
+  "Sinemâ kojâ bud?"
+ ],
+ "245": [
+  "نبش خیابون بود، روبه‌روی نونوایی.",
+  "Nabsh-e khiyâbun bud, rube-ru-ye nunvâyi."
+ ],
+ "246": [
+  "هنوز همون‌جاست؟",
+  "Hanuz hamunjâst?"
+ ],
+ "247": [
+  "نه، الان مغازه‌ست.",
+  "Na, alân maghâze-st."
+ ],
+ "248": [
+  "اون موقع با کی می‌رفتی؟",
+  "Un moghe’ bâ ki mirafti?"
+ ],
+ "249": [
+  "هر جمعه با برادرم می‌رفتم.",
+  "Har jom’e bâ barâdaram miraftam."
+ ],
+ "250": [
+  "پیاده می‌رفتین؟",
+  "Piyâde miraftin?"
+ ],
+ "251": [
+  "آره، همیشه با هم مسابقه می‌دادیم.",
+  "Âre, hamishe bâ ham mosâbeghe midâdim."
+ ],
+ "252": [
+  "فیلم یادت میاد؟",
+  "Film yâdet miyâd?"
+ ],
+ "253": [
+  "نه، ولی موسیقی یادمه.",
+  "Na, vali musighi yâdame."
+ ],
+ "254": [
+  "کی پخشش می‌کردن؟",
+  "Key pakhshesh mikardan?"
+ ],
+ "255": [
+  "قبل از اینکه چراغ‌ها خاموش بشن.",
+  "Ghabl az inke cherâghâ khâmush beshan."
+ ],
+ "256": [
+  "چرا بلیت رو نگه داشتی؟",
+  "Cherâ belit ro negah dâshti?"
+ ],
+ "257": [
+  "منو یاد برادرم می‌ندازه.",
+  "Mano yâd-e barâdaram mindâze."
+ ],
+ "258": [
+  "اونم آهنگ یادشه؟",
+  "Unam âhang yâdeshe?"
+ ],
+ "259": [
+  "آره، دیروز برام زدش.",
+  "Âre, diruz barâm zadesh."
+ ],
+ "260": [
+  "این صندلی‌ها مال شماست؟",
+  "In sandalihâ mâl-e shomâst?"
+ ],
+ "261": [
+  "فکر کنم آره. دو تا بلیت داریم.",
+  "Fekr konam âre. Do tâ belit dârim."
+ ],
+ "262": [
+  "نوشته ردیف چند؟",
+  "Neveshte radif-e chand?"
+ ],
+ "263": [
+  "ردیف آخر، صندلی پنج و شش.",
+  "Radif-e âkhar, sandali-ye panj o shesh."
+ ],
+ "264": [
+  "می‌شه بلیت‌هاتون رو ببینم؟",
+  "Mishe belithâtun ro bebinam?"
+ ],
+ "265": [
+  "بفرمایین. مشکلی هست؟",
+  "Befarmâyin. Moshkeli hast?"
+ ],
+ "266": [
+  "این‌ها مال فردا شبه.",
+  "Inhâ mâl-e fardâ shabe."
+ ],
+ "267": [
+  "وای، تاریخ رو اشتباه کردم.",
+  "Vây, târikh ro eshtebâh kardam."
+ ],
+ "268": [
+  "ردیف اول جا هست.",
+  "Radif-e avval jâ hast."
+ ],
+ "269": [
+  "می‌شه بلیت‌هامون رو عوض کنیم؟",
+  "Mishe belithâmun ro avaz konim?"
+ ],
+ "270": [
+  "می‌خواین کنار هم بشینین؟",
+  "Mikhâyn kenâr-e ham beshinin?"
+ ],
+ "271": [
+  "بله، اگه می‌شه.",
+  "Bale, age mishe."
+ ],
+ "272": [
+  "چیزی جا گذاشتین؟",
+  "Chizi jâ gozâshtin?"
+ ],
+ "273": [
+  "بله، پالتوم رو روی صندلی جا گذاشتم.",
+  "Bale, pâltom ro ru-ye sandali jâ gozâshtam."
+ ],
+ "274": [
+  "چه رنگی بود؟",
+  "Che rangi bud?"
+ ],
+ "275": [
+  "سرمه‌ای بود، با یه دکمهٔ قرمز.",
+  "Sorme’i bud, bâ ye dokme-ye ghermez."
+ ],
+ "276": [
+  "این یکی مال شماست؟",
+  "In yeki mâl-e shomâst?"
+ ],
+ "277": [
+  "شاید. توی جیبش یه کلید هست.",
+  "Shâyad. Tu-ye jibesh ye kelid hast."
+ ],
+ "278": [
+  "یه کلید نقره‌ای کوچیک؟",
+  "Ye kelid-e noghre’i-ye kuchik?"
+ ],
+ "279": [
+  "دقیقاً! ممنون که پیداش کردین.",
+  "Daghighan! Mamnun ke peydâsh kardin."
+ ],
+ "280": [
+  "یه کم زود اومدم؟",
+  "Ye kam zud umadam?"
+ ],
+ "281": [
+  "درست به‌موقع رسیدین. بفرمایین تو!",
+  "Dorost be-moghe’ residin. Befarmâyin tu!"
+ ],
+ "282": [
+  "میوه رو کجا بذارم؟",
+  "Mive ro kojâ bezâram?"
+ ],
+ "283": [
+  "همین‌جا کنار انارها خوبه.",
+  "Haminjâ kenâr-e anârhâ khube."
+ ],
+ "284": [
+  "امشب چی رو جشن می‌گیریم؟",
+  "Emshab chi ro jashn migirim?"
+ ],
+ "285": [
+  "شب یلداست، طولانی‌ترین شب سال.",
+  "Shab-e Yaldâst, tulânitarin shab-e sâl."
+ ],
+ "286": [
+  "خانوادهٔ شما چی کار می‌کنن؟",
+  "Khânevâde-ye shomâ chi kâr mikonan?"
+ ],
+ "287": [
+  "دور هم جمع می‌شیم و شعر می‌خونیم.",
+  "Dowr-e ham jam mishim o she’r mikhunim."
+ ],
+ "288": [
+  "چای پررنگه؟",
+  "Chây porrange?"
+ ],
+ "289": [
+  "یه کم. کم‌رنگ‌تر می‌خواین؟",
+  "Ye kam. Kamrangtar mikhâyn?"
+ ],
+ "290": [
+  "بله، فقط یه استکان کوچیک، لطفاً.",
+  "Bale, faghat ye estekân-e kuchik, lotfan."
+ ],
+ "291": [
+  "حتماً. میوه هم بردارین.",
+  "Hatman. Mive ham bardârin."
+ ],
+ "292": [
+  "اون چه کتابیه؟",
+  "Un che ketâbiye?"
+ ],
+ "293": [
+  "دیوان حافظه. فال بگیریم؟",
+  "Divân-e Hâfeze. Fâl begirim?"
+ ],
+ "294": [
+  "باید چی کار کنم؟",
+  "Bâyad chi kâr konam?"
+ ],
+ "295": [
+  "نیت کنین، بعد کتاب رو باز کنین.",
+  "Niyyat konin, ba’d ketâb ro bâz konin."
+ ],
+ "296": [
+  "چه جوری بازی می‌کنیم؟",
+  "Che juri bâzi mikonim?"
+ ],
+ "297": [
+  "با حرف آخر بیت من شروع کنین.",
+  "Bâ harf-e âkhar-e beyt-e man shoru konin."
+ ],
+ "298": [
+  "اگه بیتی یادم نیاد چی؟",
+  "Age beyti yâdam nayâd chi?"
+ ],
+ "299": [
+  "اشکالی نداره. با هم بازی کنیم.",
+  "Eshkâli nadâre. Bâ ham bâzi konim."
+ ],
+ "300": [
+  "اون که کنار پنجره‌ست کیه؟",
+  "Un ke kenâr-e panjere-st kiye?"
+ ],
+ "301": [
+  "یکی از دوستامه. اسمش ساراست.",
+  "Yeki az dustâme. Esmesh Sârâst."
+ ],
+ "302": [
+  "اونم شطرنج بازی می‌کنه؟",
+  "Unam shatranj bâzi mikone?"
+ ],
+ "303": [
+  "آره، بذار معرفیت کنم.",
+  "Âre, bezâr mo’arrefit konam."
+ ],
+ "304": [
+  "دربارهٔ چی حرف بزنیم؟",
+  "Darbâre-ye chi harf bezanim?"
+ ],
+ "305": [
+  "هر دوتون بازی ساختن رو دوست دارین.",
+  "Har dotun bâzi sâkhtan ro dust dârin."
+ ],
+ "306": [
+  "سارا هم کد می‌نویسه؟",
+  "Sârâ ham kod minevise?"
+ ],
+ "307": [
+  "اون شخصیت‌ها رو می‌کشه.",
+  "Un shakhsiyathâ ro mikeshe."
+ ],
+ "308": [
+  "چی ساختی؟",
+  "Chi sâkhti?"
+ ],
+ "309": [
+  "یه بازی برای یاد گرفتن فارسی ساختم.",
+  "Ye bâzi barâ-ye yâd gereftan-e fârsi sâkhtam."
+ ],
+ "310": [
+  "می‌تونم امتحانش کنم؟",
+  "Mitunam emtehânesh konam?"
+ ],
+ "311": [
+  "حتماً. کلمهٔ درست رو انتخاب کن.",
+  "Hatman. Kalame-ye dorost ro entekhâb kon."
+ ],
+ "312": [
+  "نظرم رو می‌خوای؟",
+  "Nazaram ro mikhây?"
+ ],
+ "313": [
+  "آره، کدوم قسمت سخت بود؟",
+  "Âre, kodum ghesmat sakht bud?"
+ ],
+ "314": [
+  "کلمه‌ها خیلی زود ناپدید می‌شن.",
+  "Kalamehâ kheyli zud nâpadid mishan."
+ ],
+ "315": [
+  "باشه، وقت بیشتری بهت می‌دم.",
+  "Bâshe, vaght-e bishtari behet midam."
+ ],
+ "316": [
+  "هفتهٔ دیگه کی لپ‌تاپ میاره؟",
+  "Hafte-ye dige ki lap-tâp miyâre?"
+ ],
+ "317": [
+  "من میارمش. تو می‌تونی سارا رو دعوت کنی؟",
+  "Man miyâramesh. To mituni Sârâ ro da’vat koni?"
+ ],
+ "318": [
+  "حتماً. صفحه‌های شطرنج چی؟",
+  "Hatman. Safhehâ-ye shatranj chi?"
+ ],
+ "319": [
+  "اون‌ها هم با من.",
+  "Unhâ ham bâ man."
+ ],
+ "320": [
+  "چرا نمی‌تونیم رد شیم؟",
+  "Cherâ nemitunim rad shim?"
+ ],
+ "321": [
+  "وسط زمین خیلی شلوغه.",
+  "Vasat-e zamin kheyli sholughe."
+ ],
+ "322": [
+  "کجا جا هست؟",
+  "Kojâ jâ hast?"
+ ],
+ "323": [
+  "سمت راست کاملاً خالیه.",
+  "Samt-e râst kâmelan khâliye."
+ ],
+ "324": [
+  "چی رو عوض کنیم؟",
+  "Chi ro avaz konim?"
+ ],
+ "325": [
+  "من باشم، رضا رو می‌برم سمت راست.",
+  "Man bâsham, Rezâ ro mibaram samt-e râst."
+ ],
+ "326": [
+  "چرا رضا؟",
+  "Cherâ Rezâ?"
+ ],
+ "327": [
+  "از مدافعشون سریع‌تره.",
+  "Az modâfe’eshun sari'tare."
+ ],
+ "328": [
+  "از کجا می‌دونی؟",
+  "Az kojâ miduni?"
+ ],
+ "329": [
+  "دو بار ازش رد شد.",
+  "Do bâr azash rad shod."
+ ],
+ "330": [
+  "نیمهٔ اول؟",
+  "Nime-ye avval?"
+ ],
+ "331": [
+  "آره، هر دو بار از راست.",
+  "Âre, har do bâr az râst."
+ ],
+ "332": [
+  "ولی رضا خسته به نظر میاد.",
+  "Vali Rezâ khaste be nazar miyâd."
+ ],
+ "333": [
+  "راست می‌گی، از اول بازی داره می‌دوه.",
+  "Râst migi, az avval-e bâzi dâre midave."
+ ],
+ "334": [
+  "تعویضش کنیم؟",
+  "Ta'vizesh konim?"
+ ],
+ "335": [
+  "پنج دقیقهٔ دیگه بهش وقت بدیم.",
+  "Panj daghighe-ye dige behesh vaght bedim."
+ ],
+ "336": [
+  "اون پاس رو دیدی؟",
+  "Un pâs ro didi?"
+ ],
+ "337": [
+  "آره، با همون پاس گل زدیم!",
+  "Âre, bâ hamun pâs gol zadim!"
+ ],
+ "338": [
+  "هنوزم می‌خوای جاش رو عوض کنی؟",
+  "Hanuzam mikhây jâsh ro avaz koni?"
+ ],
+ "339": [
+  "نه، همون‌جا بهتره.",
+  "Na, hamun jâ behtare."
+ ],
+ "340": [
+  "کدوم میوه رو می‌خوای؟",
+  "Kodum mive ro mikhây?"
+ ],
+ "341": [
+  "گلابی‌ها کیلویی چندن؟",
+  "Golâbihâ kiluyi chandan?"
+ ],
+ "342": [
+  "چهار دلار. یه کیلو می‌خوای؟",
+  "Chahâr dolâr. Ye kilu mikhây?"
+ ],
+ "343": [
+  "کل جعبه چند می‌شه؟",
+  "Kolle ja'be chand mishe?"
+ ],
+ "344": [
+  "جعبه‌اش دوازده دلاره.",
+  "Ja'be'ash davâzdah dolâre."
+ ],
+ "345": [
+  "چند کیلو توشه؟",
+  "Chand kilu tushe?"
+ ],
+ "346": [
+  "کم‌وبیش چهار کیلو.",
+  "Kamobish chahâr kilu."
+ ],
+ "347": [
+  "پس کیلویی سه دلار درمیاد.",
+  "Pas kiluyi se dolâr darmiyâd."
+ ],
+ "348": [
+  "انگار می‌صرفه.",
+  "Engâr misarfe."
+ ],
+ "349": [
+  "صبر کن، پایینی‌ها رو ببین.",
+  "Sabr kon, pâyinihâ ro bebin."
+ ],
+ "350": [
+  "چشونه؟",
+  "Cheshune?"
+ ],
+ "351": [
+  "نصفشون ضرب‌دیده‌ان.",
+  "Nesfeshun zarb-dide-an."
+ ],
+ "352": [
+  "می‌تونیم مربا درست کنیم.",
+  "Mitunim morabbâ dorost konim."
+ ],
+ "353": [
+  "فقط اگه امشب وقت داشته باشیم.",
+  "Faghat age emshab vaght dâshte bâshim."
+ ],
+ "354": [
+  "اگه نداشته باشیم چی؟",
+  "Age nadâshte bâshim chi?"
+ ],
+ "355": [
+  "مجبور می‌شیم یه مقدارش رو دور بریزیم.",
+  "Majbur mishim ye meghdâresh ro dur berizim."
+ ],
+ "356": [
+  "کدوم برات مهم‌تره؟",
+  "Kodum barât mohemtare?"
+ ],
+ "357": [
+  "ترجیح می‌دم کمتر بگیریم ولی تازه باشه.",
+  "Tarjih midam kamtar begirim vali tâze bâshe."
+ ],
+ "358": [
+  "پس یه کیلو؟",
+  "Pas ye kilu?"
+ ],
+ "359": [
+  "آره، برای همه‌مون کافیه.",
+  "Âre, barâye hamemun kâfiye."
+ ],
+ "360": [
+  "مدرسهٔ قدیمی رو می‌بینی؟",
+  "Madrese-ye ghadimi ro mibini?"
+ ],
+ "361": [
+  "آره، ولی صدا هی قطع و وصل می‌شه.",
+  "Âre, vali sedâ hey ghat' o vasl mishe."
+ ],
+ "362": [
+  "حتی روی تبلت جدید؟",
+  "Hattâ ru-ye tablet-e jadid?"
+ ],
+ "363": [
+  "فقط وقتی فیلم رو پخش می‌کنم.",
+  "Faghat vaghti film ro pakhsh mikonam."
+ ],
+ "364": [
+  "هر دفعه این‌طوری می‌شه؟",
+  "Har daf'e intori mishe?"
+ ],
+ "365": [
+  "آره، تا به صفحه دست می‌زنم.",
+  "Âre, tâ be safhe dast mizanam."
+ ],
+ "366": [
+  "اگه بهش دست نزنی چی؟",
+  "Age behesh dast nazani chi?"
+ ],
+ "367": [
+  "اون‌وقت درست کار می‌کنه.",
+  "Un vaght dorost kâr mikone."
+ ],
+ "368": [
+  "کجا بزنم؟",
+  "Kojâ bezanam?"
+ ],
+ "369": [
+  "یه بار روی علامت بلندگو بزن.",
+  "Ye bâr ru-ye alâmat-e bolandgu bezan."
+ ],
+ "370": [
+  "همونی که پایینه؟",
+  "Hamuni ke pâyine?"
+ ],
+ "371": [
+  "آره، حالا صدا رو زیاد کن.",
+  "Âre, hâlâ sedâ ro ziyâd kon."
+ ],
+ "372": [
+  "چرا دوباره صدا قطع شد؟",
+  "Cherâ dobâre sedâ ghat' shod?"
+ ],
+ "373": [
+  "انگشتت خورد به دکمه.",
+  "Angoshtet khord be dokme."
+ ],
+ "374": [
+  "بد گرفته بودمش؟",
+  "Bad gerefte budamesh?"
+ ],
+ "375": [
+  "نه، دکمه زیادی به لبه نزدیکه.",
+  "Na, dokme ziyâdi be labe nazdike."
+ ],
+ "376": [
+  "چه‌طوری درستش می‌کردی؟",
+  "Chetori dorostesh mikardi?"
+ ],
+ "377": [
+  "دکمه رو یه کم بالاتر می‌بردم.",
+  "Dokme ro ye kam bâlâtar mibordam."
+ ],
+ "378": [
+  "مثل بازی خودت؟",
+  "Mesl-e bâzi-ye khodet?"
+ ],
+ "379": [
+  "دقیقاً، که اشتباهی روش نزنی.",
+  "Daghighan, ke eshtebâhi rush nazani."
+ ],
+ "380": [
+  "کجا بهش برخوردی؟",
+  "Kojâ behesh barkhordi?"
+ ],
+ "381": [
+  "داشتم توی بازار گل می‌خریدم.",
+  "Dâshtam tu-ye bâzâr gol mikharidam."
+ ],
+ "382": [
+  "شلوغ بود؟",
+  "Sholugh bud?"
+ ],
+ "383": [
+  "آره، یکی هم داشت تار می‌زد.",
+  "Âre, yeki ham dâsht târ mizad."
+ ],
+ "384": [
+  "بعد چی شد؟",
+  "Ba'd chi shod?"
+ ],
+ "385": [
+  "یهو یکی اسمم رو صدا زد.",
+  "Yeho yeki esmam ro sedâ zad."
+ ],
+ "386": [
+  "صدا رو شناختی؟",
+  "Sedâ ro shenâkhti?"
+ ],
+ "387": [
+  "آشنا بود، ولی مطمئن نبودم.",
+  "Âshenâ bud, vali motma'en nabudam."
+ ],
+ "388": [
+  "قبلاً همدیگه رو دیده بودین؟",
+  "Ghablan hamdige ro dide budin?"
+ ],
+ "389": [
+  "سال‌ها پیش همسایه بودیم.",
+  "Sâlhâ pish hamsâye budim."
+ ],
+ "390": [
+  "با هم در تماس بودین؟",
+  "Bâ ham dar tamâs budin?"
+ ],
+ "391": [
+  "نه، شماره‌ش رو گم کرده بودم.",
+  "Na, shomâresh ro gom karde budam."
+ ],
+ "392": [
+  "از کجا شناختیش؟",
+  "Az kojâ shenâkhtish?"
+ ],
+ "393": [
+  "از بازی‌ای گفت که خودمون ساخته بودیم.",
+  "Az bâzi-i goft ke khodemun sâkhte budim."
+ ],
+ "394": [
+  "همونی که قایق کاغذی داشت؟",
+  "Hamuni ke ghâyegh-e kâghazi dâsht?"
+ ],
+ "395": [
+  "آره، هر جمعه بازی می‌کردیم.",
+  "Âre, har jom'e bâzi mikardim."
+ ],
+ "396": [
+  "اونم داشت گل می‌خرید؟",
+  "Unam dâsht gol mikharid?"
+ ],
+ "397": [
+  "نه، حدس بزن چی می‌فروخت.",
+  "Na, hads bezan chi miforukht."
+ ],
+ "398": [
+  "قایق کاغذی؟",
+  "Ghâyegh-e kâghazi?"
+ ],
+ "399": [
+  "بازی خودمون رو! یه نسخهٔ واقعی ازش ساخته بود.",
+  "Bâzi-ye khodemun ro! Ye noskhe-ye vâghe'i azash sâkhte bud."
+ ],
+ "400": [
+  "شنیدی کتابخونه داره تعطیل می‌شه؟",
+  "Shenidi ketâbkhune dâre ta'til mishe?"
+ ],
+ "401": [
+  "نه، کی بهت گفت؟",
+  "Na, ki behet goft?"
+ ],
+ "402": [
+  "یکی توی گروه.",
+  "Yeki tu-ye goruh."
+ ],
+ "403": [
+  "گفت از کجا شنیده؟",
+  "Goft az kojâ shenide?"
+ ],
+ "404": [
+  "دم در یه تابلو هست.",
+  "Dam-e dar ye tâblo hast."
+ ],
+ "405": [
+  "دقیقاً چی نوشته؟",
+  "Daghighan chi neveshte?"
+ ],
+ "406": [
+  "به‌علت تعمیرات تعطیل است.",
+  "Be ellat-e ta'mirât ta'til ast."
+ ],
+ "407": [
+  "تاریخ هم زده؟",
+  "Târikh ham zade?"
+ ],
+ "408": [
+  "نوشته از دوشنبه.",
+  "Neveshte az doshanbe."
+ ],
+ "409": [
+  "تا کی؟ خط بعدی رو بخون.",
+  "Tâ key? Khatt-e ba'di ro bekhun."
+ ],
+ "410": [
+  "تا چهارشنبه، فقط اتاق طبقهٔ بالا.",
+  "Tâ chahârshanbe, faghat otâgh-e tabaghe-ye bâlâ."
+ ],
+ "411": [
+  "پس بقیه‌ش بازه.",
+  "Pas baghiyesh bâze."
+ ],
+ "412": [
+  "هنوز می‌تونیم اونجا همدیگه رو ببینیم؟",
+  "Hanuz mitunim unjâ hamdige ro bebinim?"
+ ],
+ "413": [
+  "بذار سایتشون رو ببینم.",
+  "Bezâr sâyteshun ro bebinam."
+ ],
+ "414": [
+  "همون رو نوشته؟",
+  "Hamun ro neveshte?"
+ ],
+ "415": [
+  "آره، اتاق طبقهٔ پایین بازه.",
+  "Âre, otâgh-e tabaghe-ye pâyin bâze."
+ ],
+ "416": [
+  "به گروه بگم؟",
+  "Be goruh begam?"
+ ],
+ "417": [
+  "آره، بگو فقط یه اتاقه.",
+  "Âre, begu faghat ye otâghe."
+ ],
+ "418": [
+  "عکس هم بفرستم؟",
+  "Aks ham beferestam?"
+ ],
+ "419": [
+  "فکر خوبیه. لینک رو هم بفرست.",
+  "Fekr-e khubiye. Link ro ham beferest."
+ ],
+ "420": [
+  "چی توی ذهنتونه؟",
+  "Chi tu-ye zehnetune?"
+ ],
+ "421": [
+  "می‌خوایم یه شب بازی راه بندازیم.",
+  "Mikhâym ye shab-e bâzi râh bendâzim."
+ ],
+ "422": [
+  "همین‌جا توی کافه؟",
+  "Haminjâ tu-ye kâfe?"
+ ],
+ "423": [
+  "بله، سر اون میز گوشه.",
+  "Bale, sar-e un miz-e gushe."
+ ],
+ "424": [
+  "چه‌طوریه؟",
+  "Chetoriye?"
+ ],
+ "425": [
+  "یه نفر نقاشی می‌کشه.",
+  "Ye nafar naghâshi mikeshe."
+ ],
+ "426": [
+  "بقیه چی؟",
+  "Baghiye chi?"
+ ],
+ "427": [
+  "باید کلمه رو به فارسی حدس بزنن.",
+  "Bâyad kalame ro be fârsi hads bezanan."
+ ],
+ "428": [
+  "نگران سر و صدام.",
+  "Negarân-e sar o sedâm."
+ ],
+ "429": [
+  "می‌فهمم. کی سرتون از همه شلوغ‌تره؟",
+  "Mifahmam. Key saretun az hame sholughtare?"
+ ],
+ "430": [
+  "عصرهای جمعه.",
+  "Asrhâ-ye jom'e."
+ ],
+ "431": [
+  "اگه سه‌شنبه بیایم چطور؟",
+  "Age seshanbe biyâim chetor?"
+ ],
+ "432": [
+  "چند نفر میان؟",
+  "Chand nafar miyân?"
+ ],
+ "433": [
+  "شب اول فقط چهار نفر.",
+  "Shab-e avval faghat chahâr nafar."
+ ],
+ "434": [
+  "چقدر طول می‌کشه؟",
+  "Cheghadr tul mikeshe?"
+ ],
+ "435": [
+  "حداکثر یه ساعت. بازی رو خودمون میاریم.",
+  "Hadd-e aksar ye sâ'at. Bâzi ro khodemun miyârim."
+ ],
+ "436": [
+  "باشه، یه بار امتحان کنیم.",
+  "Bâshe, ye bâr emtehân konim."
+ ],
+ "437": [
+  "عالیه! ساعت شش براتون خوبه؟",
+  "Âliye! Sâ'at-e shesh barâtun khube?"
+ ],
+ "438": [
+  "می‌شه هفت بیاین؟",
+  "Mishe haft biâyin?"
+ ],
+ "439": [
+  "حتماً. سه‌شنبه ساعت هفت می‌بینیمتون.",
+  "Hatman. Seshanbe sâ'at-e haft mibinimetun."
+ ],
+ "440": [
+  "بفرمایید تو، یه چای بخوریم!",
+  "Befarmâyid tu, ye chây bokhorim!"
+ ],
+ "441": [
+  "ممنون. مزاحم نیستم؟",
+  "Mamnun. Mozâhem nistam?"
+ ],
+ "442": [
+  "نه بابا، دارم چای دم می‌کنم.",
+  "Na bâbâ, dâram chây dam mikonam."
+ ],
+ "443": [
+  "پس چند دقیقه می‌مونم.",
+  "Pas chand daghighe mimunam."
+ ],
+ "444": [
+  "فقط تعارف بود؟",
+  "Faghat ta'ârof bud?"
+ ],
+ "445": [
+  "نمی‌دونم. به ساعت نگاه کردن.",
+  "Nemidunam. Be sâ'at negâh kardan."
+ ],
+ "446": [
+  "شاید جایی کار داشتن.",
+  "Shâyad jâyi kâr dâshtan."
+ ],
+ "447": [
+  "شاید. باید می‌پرسیدم.",
+  "Shâyad. Bâyad miporsidam."
+ ],
+ "448": [
+  "شام هم می‌مونید؟",
+  "Shâm ham mimunid?"
+ ],
+ "449": [
+  "فقط اگه براتون زحمتی نیست.",
+  "Faghat age barâtun zahmati nist."
+ ],
+ "450": [
+  "غذا زیاده.",
+  "Ghazâ ziyâde."
+ ],
+ "451": [
+  "دستتون درد نکنه. کمک کنم؟",
+  "Dastetun dard nakone. Komak konam?"
+ ],
+ "452": [
+  "یه کم دیگه برنج بکشید.",
+  "Ye kam dige berenj bekeshid."
+ ],
+ "453": [
+  "خیلی خوشمزه بود، ولی سیرم.",
+  "Kheyli khoshmaze bud, vali siram."
+ ],
+ "454": [
+  "مطمئنید؟",
+  "Motma'enid?"
+ ],
+ "455": [
+  "بله، ولی چای با کمال میل.",
+  "Bale, vali chây bâ kamâl-e meyl."
+ ],
+ "456": [
+  "دفعهٔ بعد شما بیاین خونهٔ ما.",
+  "Daf'e-ye ba'd shomâ biâyin khune-ye mâ."
+ ],
+ "457": [
+  "با کمال میل. چه روزی براتون خوبه؟",
+  "Bâ kamâl-e meyl. Che ruzi barâtun khube?"
+ ],
+ "458": [
+  "شنبه ساعت شش چطوره؟",
+  "Shanbe sâ'at-e shesh chetore?"
+ ],
+ "459": [
+  "عالیه، دسر با ما.",
+  "Âliye, deser bâ mâ."
+ ],
+ "460": [
+  "درست اومدیم؟",
+  "Dorost umadim?"
+ ],
+ "461": [
+  "بله، خوش اومدید! بیاین کنار فواره.",
+  "Bale, khosh umadid! Biâyin kenâr-e favvâre."
+ ],
+ "462": [
+  "امشب چه برنامه‌ای دارید؟",
+  "Emshab che barnâme'i dârid?"
+ ],
+ "463": [
+  "با یه قصه از ایران شروع می‌کنیم.",
+  "Bâ ye ghesse az Irân shoru' mikonim."
+ ],
+ "464": [
+  "چرا این عکس رو انتخاب کردی؟",
+  "Cherâ in aks ro entekhâb kardi?"
+ ],
+ "465": [
+  "منو یاد دورهمی‌های خانوادگی‌مون می‌ندازه.",
+  "Mano yâd-e dowrehamihâ-ye khânevâdegimun mindâze."
+ ],
+ "466": [
+  "بیشتر از همه چی یادت میاد؟",
+  "Bishtar az hame chi yâdet miyâd?"
+ ],
+ "467": [
+  "صدای قاشق‌های کوچیک توی استکان‌ها.",
+  "Sedâ-ye ghâshogh-hâ-ye kuchik tu-ye estekânhâ."
+ ],
+ "468": [
+  "اینجا عقب صداتون رو نمی‌شنویم.",
+  "Injâ aghab sedâtun ro nemishnavim."
+ ],
+ "469": [
+  "به‌خاطر صدای فواره‌ست؟",
+  "Be khâter-e sedâ-ye favvâre-st?"
+ ],
+ "470": [
+  "بله، می‌شه بریم تو؟",
+  "Bale, mishe berim tu?"
+ ],
+ "471": [
+  "حتماً. من صندلی‌ها رو میارم.",
+  "Hatman. Man sandalihâ ro miyâram."
+ ],
+ "472": [
+  "می‌تونم یه کلمه به همه یاد بدم؟",
+  "Mitunam ye kalame be hame yâd bedam?"
+ ],
+ "473": [
+  "چه فکر خوبی! چه کلمه‌ای؟",
+  "Che fekr-e khubi! Che kalame'i?"
+ ],
+ "474": [
+  "دلتنگی. تو چه‌طوری توضیحش می‌دی؟",
+  "Deltangi. To chetori tozihesh midi?"
+ ],
+ "475": [
+  "یعنی وقتی دلت برای یکی خیلی تنگ می‌شه.",
+  "Ya'ni vaghti delet barâye yeki kheyli tang mishe."
+ ],
+ "476": [
+  "شب رو چه‌طوری تموم کنیم؟",
+  "Shab ro chetori tamum konim?"
+ ],
+ "477": [
+  "بیاین هر کدوم یه خاطرهٔ کوتاه تعریف کنیم.",
+  "Biâyin har kodum ye khâtere-ye kutâh ta'rif konim."
+ ],
+ "478": [
+  "کی اول شروع می‌کنه؟",
+  "Ki avval shoru' mikone?"
+ ],
+ "479": [
+  "من شروع می‌کنم. همه‌چی با دو تا چای شروع شد.",
+  "Man shoru' mikonam. Hamechi bâ do tâ chây shoru' shod."
+ ],
+ "480": [
+  "سلام",
+  "salâm"
+ ],
+ "481": [
+  "خداحافظ",
+  "khodâhâfez"
+ ],
+ "482": [
+  "بله",
+  "bale"
+ ],
+ "483": [
+  "نه",
+  "na"
+ ],
+ "484": [
+  "لطفا",
+  "lotfan"
+ ],
+ "485": [
+  "ممنون",
+  "mamnun"
+ ],
+ "486": [
+  "آب",
+  "âb"
+ ],
+ "487": [
+  "نان",
+  "nân"
+ ],
+ "488": [
+  "چای",
+  "chây"
+ ],
+ "489": [
+  "کتاب",
+  "ketâb"
+ ],
+ "490": [
+  "خانه",
+  "khâne"
+ ],
+ "491": [
+  "مدرسه",
+  "madrese"
+ ],
+ "492": [
+  "معلم",
+  "mo'allem"
+ ],
+ "493": [
+  "دانش‌آموز",
+  "dânesh-âmuz"
+ ],
+ "494": [
+  "دوست",
+  "dust"
+ ],
+ "495": [
+  "خانواده",
+  "khânevâde"
+ ],
+ "496": [
+  "مادر",
+  "mâdar"
+ ],
+ "497": [
+  "پدر",
+  "pedar"
+ ],
+ "498": [
+  "خواهر",
+  "khâhar"
+ ],
+ "499": [
+  "برادر",
+  "barâdar"
+ ],
+ "500": [
+  "گربه",
+  "gorbe"
+ ],
+ "501": [
+  "سگ",
+  "sag"
+ ],
+ "502": [
+  "پرنده",
+  "parande"
+ ],
+ "503": [
+  "خورشید",
+  "khorshid"
+ ],
+ "504": [
+  "ماه",
+  "mâh"
+ ],
+ "505": [
+  "روز",
+  "ruz"
+ ],
+ "506": [
+  "شب",
+  "shab"
+ ],
+ "507": [
+  "قرمز",
+  "ghermez"
+ ],
+ "508": [
+  "آبی",
+  "âbi"
+ ],
+ "509": [
+  "سبز",
+  "sabz"
+ ],
+ "510": [
+  "سفید",
+  "sefid"
+ ],
+ "511": [
+  "سیاه",
+  "siyâh"
+ ],
+ "512": [
+  "یک",
+  "yek"
+ ],
+ "513": [
+  "دو",
+  "do"
+ ],
+ "514": [
+  "سه",
+  "se"
+ ],
+ "515": [
+  "چهار",
+  "chahâr"
+ ],
+ "516": [
+  "پنج",
+  "panj"
+ ],
+ "517": [
+  "خوردن",
+  "khordan"
+ ],
+ "518": [
+  "نوشیدن",
+  "nushidan"
+ ],
+ "519": [
+  "رفتن",
+  "raftan"
+ ],
+ "520": [
+  "آمدن",
+  "âmadan"
+ ],
+ "521": [
+  "دیدن",
+  "didan"
+ ],
+ "522": [
+  "خوشحال",
+  "khoshhâl"
+ ],
+ "523": [
+  "کوچک",
+  "kuchek"
+ ],
+ "524": [
+  "بزرگ",
+  "bozorg"
+ ],
+ "525": [
+  "سریع",
+  "sari'"
+ ],
+ "526": [
+  "آهسته",
+  "âheste"
+ ],
+ "527": [
+  "و",
+  "vâv"
+ ],
+ "528": [
+  "بودن",
+  "budan"
+ ],
+ "529": [
+  "از",
+  "az"
+ ],
+ "530": [
+  "به",
+  "be"
+ ],
+ "531": [
+  "کدام",
+  "kodâm"
+ ],
+ "532": [
+  "این",
+  "in"
+ ],
+ "533": [
+  "در",
+  "dar"
+ ],
+ "534": [
+  "با",
+  "bâ"
+ ],
+ "535": [
+  "شدن",
+  "shodan"
+ ],
+ "536": [
+  "برای",
+  "barâye"
+ ],
+ "537": [
+  "خود",
+  "khod"
+ ],
+ "538": [
+  "آن",
+  "ân"
+ ],
+ "539": [
+  "خواستن",
+  "khâstan"
+ ],
+ "540": [
+  "تا",
+  "tâ"
+ ],
+ "541": [
+  "داشتن",
+  "dâshtan"
+ ],
+ "542": [
+  "کردن",
+  "kardan"
+ ],
+ "543": [
+  "باید",
+  "bâyad"
+ ],
+ "544": [
+  "اول",
+  "avval"
+ ],
+ "545": [
+  "بر",
+  "bar"
+ ],
+ "546": [
+  "سال",
+  "sâl"
+ ],
+ "547": [
+  "رسیدن",
+  "residan"
+ ],
+ "548": [
+  "پس",
+  "pas"
+ ],
+ "549": [
+  "کار",
+  "kâr"
+ ],
+ "550": [
+  "بیش",
+  "bish"
+ ],
+ "551": [
+  "دیگر",
+  "digar"
+ ],
+ "552": [
+  "اما",
+  "ammâ"
+ ],
+ "553": [
+  "ما",
+  "mâ"
+ ],
+ "554": [
+  "کشور",
+  "keshvar"
+ ],
+ "555": [
+  "گرفتن",
+  "gereftan"
+ ],
+ "556": [
+  "پیش",
+  "pish"
+ ],
+ "557": [
+  "گفتن",
+  "goftan"
+ ],
+ "558": [
+  "شهر",
+  "shahr"
+ ],
+ "559": [
+  "یا",
+  "yâ"
+ ],
+ "560": [
+  "دادن",
+  "dâdan"
+ ],
+ "561": [
+  "نیز",
+  "niz"
+ ],
+ "562": [
+  "میان",
+  "miyân"
+ ],
+ "563": [
+  "صورت",
+  "surat"
+ ],
+ "564": [
+  "خیلی",
+  "kheyli"
+ ],
+ "565": [
+  "نظر",
+  "nazar"
+ ],
+ "566": [
+  "مردم",
+  "mardom"
+ ],
+ "567": [
+  "فقط",
+  "faghat"
+ ],
+ "568": [
+  "همه",
+  "hame"
+ ],
+ "569": [
+  "مهم",
+  "mohem"
+ ],
+ "570": [
+  "نزدیک",
+  "nazdik"
+ ],
+ "571": [
+  "دست",
+  "dast"
+ ],
+ "572": [
+  "چند",
+  "chand"
+ ],
+ "573": [
+  "گروه",
+  "goruh"
+ ],
+ "574": [
+  "اگر",
+  "agar"
+ ],
+ "575": [
+  "گذشته",
+  "gozashte"
+ ],
+ "576": [
+  "زمان",
+  "zamân"
+ ],
+ "577": [
+  "مسئله",
+  "mas'ale"
+ ],
+ "578": [
+  "دانستن",
+  "dânestan"
+ ],
+ "579": [
+  "بهتر",
+  "behtar"
+ ],
+ "580": [
+  "نتیجه",
+  "natije"
+ ],
+ "581": [
+  "شخص",
+  "shakhs"
+ ],
+ "582": [
+  "یافتن",
+  "yâftan"
+ ],
+ "583": [
+  "مختلف",
+  "mokhtalef"
+ ],
+ "584": [
+  "من",
+  "man"
+ ],
+ "585": [
+  "جهان",
+  "jahân"
+ ],
+ "586": [
+  "جدید",
+  "jadid"
+ ],
+ "587": [
+  "چه",
+  "che"
+ ],
+ "588": [
+  "آوردن",
+  "âvardan"
+ ],
+ "589": [
+  "جوان",
+  "javân"
+ ],
+ "590": [
+  "دوم",
+  "dovvom"
+ ],
+ "591": [
+  "دلیل",
+  "dalil"
+ ],
+ "592": [
+  "نام",
+  "nâm"
+ ],
+ "593": [
+  "بعضی",
+  "ba'zi"
+ ],
+ "594": [
+  "هزار",
+  "hezâr"
+ ],
+ "595": [
+  "حتی",
+  "hattâ"
+ ],
+ "596": [
+  "پایان",
+  "pâyân"
+ ],
+ "597": [
+  "جا",
+  "jâ"
+ ],
+ "598": [
+  "ممکن",
+  "momken"
+ ],
+ "599": [
+  "حق",
+  "hagh"
+ ],
+ "600": [
+  "آینده",
+  "âyande"
+ ],
+ "601": [
+  "نوع",
+  "now'"
+ ],
+ "602": [
+  "اصلی",
+  "asli"
+ ],
+ "603": [
+  "عمل",
+  "amal"
+ ],
+ "604": [
+  "زندگی",
+  "zendegi"
+ ],
+ "605": [
+  "شکل",
+  "shekl"
+ ],
+ "606": [
+  "همراه",
+  "hamrâh"
+ ],
+ "607": [
+  "امروز",
+  "emruz"
+ ],
+ "608": [
+  "ویژه",
+  "vizhe"
+ ],
+ "609": [
+  "داخل",
+  "dâkhel"
+ ],
+ "610": [
+  "زن",
+  "zan"
+ ],
+ "611": [
+  "هنوز",
+  "hanuz"
+ ],
+ "612": [
+  "تغییر",
+  "taghyir"
+ ],
+ "613": [
+  "تعداد",
+  "te'dâd"
+ ],
+ "614": [
+  "میلیون",
+  "milyun"
+ ],
+ "615": [
+  "سوم",
+  "sevvom"
+ ],
+ "616": [
+  "خدمت",
+  "khedmat"
+ ],
+ "617": [
+  "خبر",
+  "khabar"
+ ],
+ "618": [
+  "کامل",
+  "kâmel"
+ ],
+ "619": [
+  "آزاد",
+  "âzâd"
+ ],
+ "620": [
+  "منبع",
+  "manba'"
+ ],
+ "621": [
+  "خط",
+  "khatt"
+ ],
+ "622": [
+  "قدرت",
+  "ghodrat"
+ ],
+ "623": [
+  "نیاز",
+  "niyâz"
+ ],
+ "624": [
+  "مسئول",
+  "mas'ul"
+ ],
+ "625": [
+  "میزان",
+  "mizân"
+ ],
+ "626": [
+  "رشد",
+  "roshd"
+ ],
+ "627": [
+  "گفتگو",
+  "goftogu"
+ ],
+ "628": [
+  "موفق",
+  "movaffagh"
+ ],
+ "629": [
+  "روزنامه",
+  "ruznâme"
+ ],
+ "630": [
+  "گذشتن",
+  "gozashtan"
+ ],
+ "631": [
+  "طی",
+  "tey"
+ ],
+ "632": [
+  "جنگ",
+  "jang"
+ ],
+ "633": [
+  "راه",
+  "râh"
+ ],
+ "634": [
+  "کاهش",
+  "kâhesh"
+ ],
+ "635": [
+  "اخیر",
+  "akhir"
+ ],
+ "636": [
+  "هفته",
+  "hafte"
+ ],
+ "637": [
+  "آغاز",
+  "âghâz"
+ ],
+ "638": [
+  "مرحله",
+  "marhale"
+ ],
+ "639": [
+  "صنعت",
+  "san'at"
+ ],
+ "640": [
+  "همکاری",
+  "hamkâri"
+ ],
+ "641": [
+  "افزودن",
+  "afzudan"
+ ],
+ "642": [
+  "خواندن",
+  "khândan"
+ ],
+ "643": [
+  "نقطه",
+  "noghte"
+ ],
+ "644": [
+  "تولید",
+  "towlid"
+ ],
+ "645": [
+  "کمک",
+  "komak"
+ ],
+ "646": [
+  "اکنون",
+  "aknun"
+ ],
+ "647": [
+  "اهمیت",
+  "âhammiyyat"
+ ],
+ "648": [
+  "اندیشه",
+  "andishe"
+ ],
+ "649": [
+  "استان",
+  "ostân"
+ ],
+ "650": [
+  "دفاع",
+  "defâ'"
+ ],
+ "651": [
+  "نامه",
+  "nâme"
+ ],
+ "652": [
+  "انسان",
+  "ensân"
+ ],
+ "653": [
+  "عمومی",
+  "omumi"
+ ],
+ "654": [
+  "جدی",
+  "jeddi"
+ ],
+ "655": [
+  "دیدار",
+  "didâr"
+ ],
+ "656": [
+  "فرصت",
+  "forsat"
+ ],
+ "657": [
+  "دانشگاه",
+  "dâneshgâh"
+ ],
+ "658": [
+  "تأکید",
+  "ta'kid"
+ ],
+ "659": [
+  "نوشتن",
+  "neveshtan"
+ ],
+ "660": [
+  "ساختن",
+  "sâkhtan"
+ ],
+ "661": [
+  "ترتیب",
+  "tartib"
+ ],
+ "662": [
+  "آزادی",
+  "âzâdi"
+ ],
+ "663": [
+  "وضعیت",
+  "vaz'iyyat"
+ ],
+ "664": [
+  "آیا",
+  "âyâ"
+ ],
+ "665": [
+  "جریان",
+  "jarayân"
+ ],
+ "666": [
+  "تلاش",
+  "talâsh"
+ ],
+ "667": [
+  "لازم",
+  "lâzem"
+ ],
+ "668": [
+  "حمایت",
+  "hemâyat"
+ ],
+ "669": [
+  "چیز",
+  "chiz"
+ ],
+ "670": [
+  "ادامه",
+  "edâme"
+ ],
+ "671": [
+  "تاریخ",
+  "târikh"
+ ],
+ "672": [
+  "علمی",
+  "elmi"
+ ],
+ "673": [
+  "سطح",
+  "sath"
+ ],
+ "674": [
+  "اجتماعی",
+  "ejtemâ'i"
+ ],
+ "675": [
+  "استاد",
+  "ostâd"
+ ],
+ "676": [
+  "تصویر",
+  "tasvir"
+ ],
+ "677": [
+  "خاص",
+  "khâss"
+ ],
+ "678": [
+  "مقابل",
+  "moghâbel"
+ ],
+ "679": [
+  "سفر",
+  "safar"
+ ],
+ "680": [
+  "فرهنگ",
+  "farhang"
+ ],
+ "681": [
+  "پیشنهاد",
+  "pishnehâd"
+ ],
+ "682": [
+  "معنا",
+  "ma'nâ"
+ ],
+ "683": [
+  "کنار",
+  "kenâr"
+ ],
+ "684": [
+  "رأی",
+  "ra’y"
+ ],
+ "685": [
+  "امنیت",
+  "amniyat"
+ ],
+ "686": [
+  "جمعیت",
+  "jam'iyyat"
+ ],
+ "687": [
+  "دین",
+  "din"
+ ],
+ "688": [
+  "امکان",
+  "emkân"
+ ],
+ "689": [
+  "علم",
+  "elm"
+ ],
+ "690": [
+  "انتظار",
+  "entezâr"
+ ],
+ "691": [
+  "کوتاه",
+  "kutâh"
+ ],
+ "692": [
+  "بازار",
+  "bâzâr"
+ ],
+ "693": [
+  "جلسه",
+  "jalase"
+ ],
+ "694": [
+  "دکتر",
+  "doktor"
+ ],
+ "695": [
+  "سؤال",
+  "so'âl"
+ ],
+ "696": [
+  "فضا",
+  "fazâ"
+ ],
+ "697": [
+  "فیلم",
+  "film"
+ ],
+ "698": [
+  "دفتر",
+  "daftar"
+ ],
+ "699": [
+  "مسابقه",
+  "mosâbeghe"
+ ],
+ "700": [
+  "دقیقه",
+  "daghighe"
+ ],
+ "701": [
+  "بیان",
+  "bayân"
+ ],
+ "702": [
+  "واحد",
+  "vâhed"
+ ],
+ "703": [
+  "مرگ",
+  "marg"
+ ],
+ "704": [
+  "سخن",
+  "sokhan"
+ ],
+ "705": [
+  "امید",
+  "omid"
+ ],
+ "706": [
+  "روش",
+  "ravesh"
+ ],
+ "707": [
+  "نفت",
+  "naft"
+ ],
+ "708": [
+  "چاپ",
+  "châp"
+ ],
+ "709": [
+  "شبکه",
+  "shabake"
+ ],
+ "710": [
+  "وقتی",
+  "vaghti"
+ ],
+ "711": [
+  "مانع",
+  "mâne'"
+ ],
+ "712": [
+  "نشان",
+  "neshân"
+ ],
+ "713": [
+  "مناسب",
+  "monâseb"
+ ],
+ "714": [
+  "روند",
+  "ravand"
+ ],
+ "715": [
+  "آماده",
+  "âmâde"
+ ],
+ "716": [
+  "پول",
+  "pul"
+ ],
+ "717": [
+  "پاسخ",
+  "pâsokh"
+ ],
+ "718": [
+  "مسیر",
+  "masir"
+ ],
+ "719": [
+  "واقعیت",
+  "vâghe'iyyat"
+ ],
+ "720": [
+  "فشار",
+  "feshâr"
+ ],
+ "721": [
+  "اصلاح",
+  "eslâh"
+ ],
+ "722": [
+  "طولانی",
+  "tulâni"
+ ],
+ "723": [
+  "سعی",
+  "sa'y"
+ ],
+ "724": [
+  "شروع",
+  "shoru'"
+ ],
+ "725": [
+  "طول",
+  "tul"
+ ],
+ "726": [
+  "تازه",
+  "tâze"
+ ],
+ "727": [
+  "مقاله",
+  "maghâle"
+ ],
+ "728": [
+  "مرد",
+  "mard"
+ ],
+ "729": [
+  "واقعی",
+  "vâghe'i"
+ ],
+ "730": [
+  "کودک",
+  "kudak"
+ ],
+ "731": [
+  "هزینه",
+  "hazine"
+ ],
+ "732": [
+  "هوا",
+  "havâ"
+ ],
+ "733": [
+  "انتقال",
+  "enteghâl"
+ ],
+ "734": [
+  "تحقیق",
+  "tahghigh"
+ ],
+ "735": [
+  "سنگین",
+  "sangin"
+ ],
+ "736": [
+  "خطر",
+  "khatar"
+ ],
+ "737": [
+  "شدید",
+  "shadid"
+ ],
+ "738": [
+  "مربوط",
+  "marbut"
+ ],
+ "739": [
+  "فوتبال",
+  "futbâl"
+ ],
+ "740": [
+  "کافی",
+  "kâfi"
+ ],
+ "741": [
+  "آموزش",
+  "âmuzesh"
+ ],
+ "742": [
+  "کنترل",
+  "kontrol"
+ ],
+ "743": [
+  "نگاه",
+  "negâh"
+ ],
+ "744": [
+  "ماندن",
+  "mândan"
+ ],
+ "745": [
+  "مبارزه",
+  "mobâreze"
+ ],
+ "746": [
+  "نمونه",
+  "nemune"
+ ],
+ "747": [
+  "خوب",
+  "khub"
+ ],
+ "748": [
+  "همیشه",
+  "hamishe"
+ ],
+ "749": [
+  "موفقیت",
+  "movaffaghiyat"
+ ],
+ "750": [
+  "مصرف",
+  "masraf"
+ ],
+ "751": [
+  "آمار",
+  "âmâr"
+ ],
+ "752": [
+  "تصمیم",
+  "tasmim"
+ ],
+ "753": [
+  "تجربه",
+  "tajrobe"
+ ],
+ "754": [
+  "قیمت",
+  "gheymat"
+ ],
+ "755": [
+  "حمله",
+  "hamle"
+ ],
+ "756": [
+  "فاصله",
+  "fâsele"
+ ],
+ "757": [
+  "اقتصاد",
+  "eghtesâd"
+ ],
+ "758": [
+  "گسترش",
+  "gostaresh"
+ ],
+ "759": [
+  "حل",
+  "hall"
+ ],
+ "760": [
+  "گام",
+  "gâm"
+ ],
+ "761": [
+  "احساس",
+  "ehsâs"
+ ],
+ "762": [
+  "قرارداد",
+  "gharârdâd"
+ ],
+ "763": [
+  "مرز",
+  "marz"
+ ],
+ "764": [
+  "سرانجام",
+  "saranjâm"
+ ],
+ "765": [
+  "معرفی",
+  "moarrefi"
+ ],
+ "766": [
+  "زیرا",
+  "zirâ"
+ ],
+ "767": [
+  "صدا",
+  "sedâ"
+ ],
+ "768": [
+  "خون",
+  "khun"
+ ],
+ "769": [
+  "سخت",
+  "sakht"
+ ],
+ "770": [
+  "دسته",
+  "daste"
+ ],
+ "771": [
+  "آتش",
+  "âtash"
+ ],
+ "772": [
+  "سرعت",
+  "sor'at"
+ ],
+ "773": [
+  "وظیفه",
+  "vazife"
+ ],
+ "774": [
+  "فعال",
+  "fa'âl"
+ ],
+ "775": [
+  "نیمه",
+  "nime"
+ ],
+ "776": [
+  "شمال",
+  "shomâl"
+ ],
+ "777": [
+  "یاد",
+  "yâd"
+ ],
+ "778": [
+  "محصول",
+  "mahsul"
+ ],
+ "779": [
+  "چشم",
+  "cheshm"
+ ],
+ "780": [
+  "بیست",
+  "bist"
+ ],
+ "781": [
+  "پلیس",
+  "polis"
+ ],
+ "782": [
+  "فروش",
+  "forush"
+ ],
+ "783": [
+  "جنوب",
+  "jonub"
+ ],
+ "784": [
+  "بیماری",
+  "bimâri"
+ ],
+ "785": [
+  "مجموعه",
+  "majmu'e"
+ ],
+ "786": [
+  "اساسی",
+  "asâsi"
+ ],
+ "787": [
+  "قبلی",
+  "ghabli"
+ ],
+ "788": [
+  "پایه",
+  "pâye"
+ ],
+ "789": [
+  "جایگاه",
+  "jâygâh"
+ ],
+ "790": [
+  "اعتقاد",
+  "e'teghâd"
+ ],
+ "791": [
+  "شعر",
+  "she'r"
+ ],
+ "792": [
+  "احترام",
+  "ehterâm"
+ ],
+ "793": [
+  "اختلاف",
+  "ekhtelâf"
+ ],
+ "794": [
+  "دریا",
+  "daryâ"
+ ],
+ "795": [
+  "ساختمان",
+  "sâkhtemân"
+ ],
+ "796": [
+  "خبرنگار",
+  "khabarnegâr"
+ ],
+ "797": [
+  "ورود",
+  "vorud"
+ ],
+ "798": [
+  "علیه",
+  "aleyh"
+ ],
+ "799": [
+  "پیشرفت",
+  "pishraft"
+ ],
+ "800": [
+  "توان",
+  "tavân"
+ ],
+ "801": [
+  "موجود",
+  "mowjud"
+ ],
+ "802": [
+  "رفتار",
+  "raftâr"
+ ],
+ "803": [
+  "جلوگیری",
+  "jelowgiri"
+ ],
+ "804": [
+  "سابق",
+  "sâbegh"
+ ],
+ "805": [
+  "قانونی",
+  "ghânuni"
+ ],
+ "806": [
+  "موضوع",
+  "mowzu'"
+ ],
+ "807": [
+  "درآمد",
+  "darâmad"
+ ],
+ "808": [
+  "کارشناس",
+  "kârshenâs"
+ ],
+ "809": [
+  "هنر",
+  "honar"
+ ],
+ "810": [
+  "روستا",
+  "rustâ"
+ ],
+ "811": [
+  "طبیعی",
+  "tabi'i"
+ ],
+ "812": [
+  "مثبت",
+  "mosbat"
+ ],
+ "813": [
+  "پروژه",
+  "porozhe"
+ ],
+ "814": [
+  "سن",
+  "senn"
+ ],
+ "815": [
+  "سرزمین",
+  "sarzamin"
+ ],
+ "816": [
+  "پذیرفتن",
+  "paziroftan"
+ ],
+ "817": [
+  "پیام",
+  "payâm"
+ ],
+ "818": [
+  "خصوصی",
+  "khosusi"
+ ],
+ "819": [
+  "دعوت",
+  "da'vat"
+ ],
+ "820": [
+  "بسته",
+  "baste"
+ ],
+ "821": [
+  "ریشه",
+  "rishe"
+ ],
+ "822": [
+  "سرنوشت",
+  "sarnevesht"
+ ],
+ "823": [
+  "حساب",
+  "hesâb"
+ ],
+ "824": [
+  "فراوان",
+  "farâvân"
+ ],
+ "825": [
+  "پیچیده",
+  "pichide"
+ ],
+ "826": [
+  "نجات",
+  "nejât"
+ ],
+ "827": [
+  "گاز",
+  "gâz"
+ ],
+ "828": [
+  "بعدی",
+  "ba'di"
+ ],
+ "829": [
+  "زندان",
+  "zendân"
+ ],
+ "830": [
+  "دادگاه",
+  "dâdgâh"
+ ],
+ "831": [
+  "عکس",
+  "aks"
+ ],
+ "832": [
+  "بهبود",
+  "behbud"
+ ],
+ "833": [
+  "درخواست",
+  "darkhâst"
+ ],
+ "834": [
+  "پرونده",
+  "parvande"
+ ],
+ "835": [
+  "حاضر",
+  "hâzer"
+ ],
+ "836": [
+  "وزن",
+  "vazn"
+ ],
+ "837": [
+  "عدم",
+  "adam"
+ ],
+ "838": [
+  "آنجا",
+  "ânjâ"
+ ],
+ "839": [
+  "دانش",
+  "dânesh"
+ ],
+ "840": [
+  "انرژی",
+  "enerzhi"
+ ],
+ "841": [
+  "دشمن",
+  "doshman"
+ ],
+ "842": [
+  "خیابان",
+  "khiyâbân"
+ ],
+ "843": [
+  "دوباره",
+  "dobâre"
+ ],
+ "844": [
+  "جاده",
+  "jâdde"
+ ],
+ "845": [
+  "اشتباه",
+  "eshtebâh"
+ ],
+ "846": [
+  "چگونه",
+  "chegune"
+ ],
+ "847": [
+  "اینجا",
+  "injâ"
+ ],
+ "848": [
+  "کشاورزی",
+  "keshâvarzi"
+ ],
+ "849": [
+  "بازیکن",
+  "bâzikon"
+ ],
+ "850": [
+  "درمان",
+  "darmân"
+ ],
+ "851": [
+  "شرق",
+  "shargh"
+ ],
+ "852": [
+  "داستان",
+  "dâstân"
+ ],
+ "853": [
+  "زیبا",
+  "zibâ"
+ ],
+ "854": [
+  "مشغول",
+  "mashghul"
+ ],
+ "855": [
+  "اتفاق",
+  "ettefâgh"
+ ],
+ "856": [
+  "اندازه",
+  "andâze"
+ ],
+ "857": [
+  "اجازه",
+  "ejâze"
+ ],
+ "858": [
+  "مطالعه",
+  "motâle'e"
+ ],
+ "859": [
+  "ارتش",
+  "artesh"
+ ],
+ "860": [
+  "ضعف",
+  "za'f"
+ ],
+ "861": [
+  "افتخار",
+  "eftekhâr"
+ ],
+ "862": [
+  "تلویزیون",
+  "televiziyon"
+ ],
+ "863": [
+  "کارخانه",
+  "kârkhâne"
+ ],
+ "864": [
+  "جمع",
+  "jam'"
+ ],
+ "865": [
+  "کشتن",
+  "koshtan"
+ ],
+ "866": [
+  "محلی",
+  "mahalli"
+ ],
+ "867": [
+  "عادی",
+  "âdi"
+ ],
+ "868": [
+  "دل",
+  "del"
+ ],
+ "869": [
+  "سنت",
+  "sonnat"
+ ],
+ "870": [
+  "عدالت",
+  "edâlat"
+ ],
+ "871": [
+  "صبح",
+  "sobh"
+ ],
+ "872": [
+  "منفعت",
+  "manfa'at"
+ ],
+ "873": [
+  "ساده",
+  "sâde"
+ ],
+ "874": [
+  "قادر",
+  "ghâder"
+ ],
+ "875": [
+  "فرار",
+  "farâr"
+ ],
+ "876": [
+  "سالم",
+  "sâlem"
+ ],
+ "877": [
+  "صلح",
+  "solh"
+ ],
+ "878": [
+  "طلا",
+  "talâ"
+ ],
+ "879": [
+  "دیروز",
+  "diruz"
+ ],
+ "880": [
+  "هویت",
+  "hoviyyat"
+ ],
+ "881": [
+  "بدن",
+  "badan"
+ ],
+ "882": [
+  "رنگ",
+  "rang"
+ ],
+ "883": [
+  "کیفیت",
+  "keyfiyyat"
+ ],
+ "884": [
+  "پشت",
+  "posht"
+ ],
+ "885": [
+  "ورزش",
+  "varzesh"
+ ],
+ "886": [
+  "اعتماد",
+  "e'temâd"
+ ],
+ "887": [
+  "نگرانی",
+  "negarâni"
+ ],
+ "888": [
+  "مؤثر",
+  "mo'asser"
+ ],
+ "889": [
+  "مشابه",
+  "moshâbeh"
+ ],
+ "890": [
+  "فارسی",
+  "fârsi"
+ ],
+ "891": [
+  "رضایت",
+  "rezâyat"
+ ],
+ "892": [
+  "قرن",
+  "gharn"
+ ],
+ "893": [
+  "خودرو",
+  "khodrow"
+ ],
+ "894": [
+  "مقدار",
+  "meghdâr"
+ ],
+ "895": [
+  "آب",
+  "âb"
+ ],
+ "896": [
+  "بابا",
+  "bâbâ"
+ ],
+ "897": [
+  "پل",
+  "pol"
+ ],
+ "898": [
+  "تو",
+  "to"
+ ],
+ "899": [
+  "ثانیه",
+  "sâniye"
+ ],
+ "900": [
+  "جای",
+  "jây"
+ ],
+ "901": [
+  "چای",
+  "chây"
+ ],
+ "902": [
+  "حال",
+  "hâl"
+ ],
+ "903": [
+  "خانه",
+  "khâne"
+ ],
+ "904": [
+  "در",
+  "dar"
+ ],
+ "905": [
+  "ذرت",
+  "zorrat"
+ ],
+ "906": [
+  "روز",
+  "ruz"
+ ],
+ "907": [
+  "زبان",
+  "zabân"
+ ],
+ "908": [
+  "ژاله",
+  "zhâle"
+ ],
+ "909": [
+  "سلام",
+  "salâm"
+ ],
+ "910": [
+  "شب",
+  "shab"
+ ],
+ "911": [
+  "صبح",
+  "sobh"
+ ],
+ "912": [
+  "ضبط",
+  "zabt"
+ ],
+ "913": [
+  "طلا",
+  "talâ"
+ ],
+ "914": [
+  "ظهر",
+  "zohr"
+ ],
+ "915": [
+  "عکس",
+  "aks"
+ ],
+ "916": [
+  "غذا",
+  "ghazâ"
+ ],
+ "917": [
+  "فردا",
+  "fardâ"
+ ],
+ "918": [
+  "قند",
+  "ghand"
+ ],
+ "919": [
+  "کتاب",
+  "ketâb"
+ ],
+ "920": [
+  "گل",
+  "gol"
+ ],
+ "921": [
+  "لب",
+  "lab"
+ ],
+ "922": [
+  "من",
+  "man"
+ ],
+ "923": [
+  "نان",
+  "nân"
+ ],
+ "924": [
+  "وقت",
+  "vaght"
+ ],
+ "925": [
+  "هوا",
+  "havâ"
+ ],
+ "926": [
+  "یک",
+  "yek"
+ ]
+}
