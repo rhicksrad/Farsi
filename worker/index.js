@@ -156,11 +156,15 @@ async function finishList(bucket, path, submitted) {
   }
   throw Error("Retry later");
 }
-async function relay(env, ryan) {
-  const url = new URL(env.BOOK_RACE_URL);
+async function relay(env, ryan, endpoint) {
+  const url = new URL(endpoint);
   if (
     url.protocol !== "https:" ||
     url.pathname !== "/api/race/sync" ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash ||
     !/^[a-f0-9]{64}$/.test(env.BOOK_RACE_KEY)
   )
     throw Error("Race unavailable");
@@ -180,16 +184,21 @@ async function relay(env, ryan) {
   ).join("");
   const r = await fetch(url.href, {
     method: "POST",
-    redirect: "error",
+    // The deployed Worker supports manual redirects. Reject 3xx below
+    // without sending a signature or score to a Location target.
+    redirect: "manual",
     headers: {
       "Content-Type": "application/json",
       "X-Race-Time": time,
       "X-Race-Signature": signature,
     },
     body,
-    signal: AbortSignal.timeout(9000),
+    signal: AbortSignal.timeout(5500),
   });
-  if (!r.ok) throw Error("Sync unavailable");
+  if (!r.ok) {
+    await r.body?.cancel();
+    throw Error("Sync status " + r.status);
+  }
   const data = await r.json();
   if (
     ![data.ryan, data.hossein].every(
@@ -232,11 +241,27 @@ async function race(request, env, prefix) {
     "progress/" + prefix + "complete.json",
     submission.done,
   );
-  let scores;
-  try {
-    scores = await relay(env, done.length);
-  } catch {
-    scores = { ryan: done.length, hossein: null, total: 120 };
+  let scores = { ryan: done.length, hossein: null, total: 120 };
+  // Both addresses belong to the same book. Its highest-count update is
+  // idempotent if the first request succeeded but the response was lost.
+  const routes = [env.BOOK_RACE_URL, env.BOOK_RACE_ALTERNATE];
+  for (const [index, endpoint] of routes.entries()) {
+    if (!endpoint || (index && endpoint === routes[0])) continue;
+    try {
+      scores = await relay(env, done.length, endpoint);
+      break;
+    } catch (error) {
+      // Never log a URL, authorization, request body, user or score.
+      const reason =
+        /^Sync status \d{3}$|^Invalid scoreboard$|^Race unavailable$/.test(
+          error?.message,
+        )
+          ? error.message
+          : error?.name === "TypeError"
+            ? "request failed"
+            : "unreachable";
+      console.warn("Standings route", index + 1, reason);
+    }
   }
   return reply(200, JSON.stringify({ ...scores, done }), {
     "Content-Type": "application/json",

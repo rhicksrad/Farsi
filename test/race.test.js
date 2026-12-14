@@ -71,7 +71,7 @@ test("only a signed aggregate crosses to the other book, never individual IDs or
   });
   assert.equal(sent.length, 1);
   assert.equal(sent[0].opts.body, '{"ryan":2}');
-  assert.equal(sent[0].opts.redirect, "error");
+  assert.equal(sent[0].opts.redirect, "manual");
   assert.ok(sent[0].signed);
 });
 test("finished lessons merge across devices even if concurrent, and stay separate per account", async (t) => {
@@ -115,4 +115,44 @@ test("when the other book is offline, completions persist without inventing a sc
   assert.equal(sent.length, 0);
   env.BOOK_RACE_KEY = key;
   assert.equal((await (await post({ done: [] })).json()).ryan, 1);
+});
+
+test("a second signed route recovers from a failed edge request without forwarding lesson IDs", async (t) => {
+  const { env, post, sent } = setup(t);
+  env.BOOK_RACE_ALTERNATE = "https://alias.example/api/race/sync";
+  const log = t.mock.method(console, "warn", () => {});
+  globalThis.fetch.mock.mockImplementationOnce(
+    async () => new Response("unavailable", { status: 502 }),
+  );
+  assert.deepEqual(await (await post({ done: [45, 47] })).json(), {
+    done: [45, 47],
+    ryan: 2,
+    hossein: 17,
+    total: 120,
+  });
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].url, env.BOOK_RACE_ALTERNATE);
+  assert.equal(sent[0].opts.body, '{"ryan":2}');
+  assert.ok(sent[0].signed);
+  assert.deepEqual(log.mock.calls[0].arguments, [
+    "Standings route",
+    1,
+    "Sync status 502",
+  ]);
+  await post({ done: [] });
+  assert.equal(sent.length, 2);
+  assert.equal(sent[1].url, env.BOOK_RACE_URL);
+});
+
+test("redirects cannot forward a signed score or invent standings", async (t) => {
+  const { post } = setup(t);
+  t.mock.method(console, "warn", () => {});
+  globalThis.fetch.mock.mockImplementationOnce(async () =>
+    Response.redirect("https://redirect.example/other", 307),
+  );
+  const data = await (await post({ done: [0, 1] })).json();
+  assert.equal(data.hossein, null);
+  assert.equal(data.ryan, 2);
+  assert.equal(globalThis.fetch.mock.calls.length, 1);
+  assert.equal(globalThis.fetch.mock.calls[0].arguments[1].redirect, "manual");
 });
