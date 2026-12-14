@@ -72,14 +72,76 @@ export function parse(data) {
       };
   return state;
 }
+let snapshot = null;
 function load() {
   try {
-    return parse(JSON.parse(localStorage.getItem(key)));
+    snapshot = localStorage.getItem(key);
+    if (snapshot) return parse(JSON.parse(snapshot));
+  } catch {
+    // Keep studying when storage isn't available.
+  }
+  return empty();
+}
+export const state = load();
+
+// Tabs share a single storage key. Apply just this tab's edits to the latest
+// saved copy so e.g. changing speed can't erase a note or a completed card.
+export function mergeEdits(base, local, latest) {
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const merged = { ...latest };
+  for (const field of Object.keys(local)) {
+    const before = base[field],
+      after = local[field];
+    if (same(before, after)) continue;
+    if (Array.isArray(after)) {
+      const removed = new Set(before.filter((id) => !after.includes(id)));
+      merged[field] = [
+        ...new Set([
+          ...latest[field].filter((id) => !removed.has(id)),
+          ...after.filter((id) => !before.includes(id)),
+        ]),
+      ];
+    } else if (["focus", "schedule", "notes", "drafts"].includes(field)) {
+      const map = (merged[field] = { ...latest[field] });
+      for (const id of Object.keys(before)) if (!(id in after)) delete map[id];
+      for (const [id, value] of Object.entries(after))
+        if (!same(before[id], value)) map[id] = value;
+    } else if (
+      field === "daily" &&
+      latest.daily &&
+      after &&
+      (latest.daily.day > after.day ||
+        (latest.daily.day === after.day &&
+          latest.daily.marks.length > after.marks.length))
+    ) {
+      continue;
+    } else merged[field] = after;
+  }
+  return merged;
+}
+
+function fromSnapshot(text) {
+  try {
+    return parse(JSON.parse(text));
   } catch {
     return empty();
   }
 }
-export const state = load();
+
+export function pullChanges() {
+  try {
+    const latest = localStorage.getItem(key);
+    if (!latest || latest === snapshot) return false;
+    Object.assign(
+      state,
+      mergeEdits(fromSnapshot(snapshot), state, parse(JSON.parse(latest))),
+    );
+    snapshot = latest;
+    return true;
+  } catch {
+    return false;
+  }
+}
 let timer;
 export function toast(message) {
   const el = document.querySelector("#toast");
@@ -88,11 +150,16 @@ export function toast(message) {
   clearTimeout(timer);
   timer = setTimeout(() => el.classList.remove("show"), 2600);
 }
-export function save() {
+export function save({ replace = false } = {}) {
   try {
-    localStorage.setItem(key, JSON.stringify(state));
+    if (!replace) pullChanges();
+    const next = JSON.stringify(state);
+    localStorage.setItem(key, next);
+    snapshot = next;
+    return true;
   } catch {
     toast("Browser storage unavailable. Export your progress before leaving.");
+    return false;
   }
 }
 export function today() {

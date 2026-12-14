@@ -1,3 +1,5 @@
+import { numbers } from "./numbers.js";
+
 // Each override concerns written word boundaries, not pauses in the dialogue.
 const grouped = {
   "ده و نیم چطوره؟": "dah o nim chetore",
@@ -21,6 +23,16 @@ const grouped = {
   "یه وقت به زحمت نیفتیا!": "ye vaght be zahmat nayofti-â",
   "به‌به، چه عجب از این ورا!": "bah-bah che ajab az in varâ",
 };
+
+// Give each number the same word-by-word cues in listening, search and
+// practice. The recorded link after si has a y glide. Never override نه
+// in a dialogue, where it can mean "no" (na) rather than "nine" (noh).
+for (const { fa, say } of numbers) {
+  const reading = say
+    .replace(/^si o /, "si yo ")
+    .replace(/\b(do|se)$/, "$1h");
+  if (reading !== say) grouped[fa] = reading;
+}
 export const fixed = {
   "در کافه": "dar kâfe",
   "در بازار": "dar bâzâr",

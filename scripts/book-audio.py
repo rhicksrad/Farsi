@@ -40,6 +40,9 @@ def phone(word, guess):
         return "tʃɑːjˈiː"
     if word == "chây":
         return "tʃˈɑːj"
+    if word == "ahammiyyat":
+        # Keep the first short a audible in isolation and stress the final syllable.
+        return "ʔˌahammijˈat"
     raw = re.sub("sh|ch|kh|gh|zh|.",lambda m:symbols.get(m[0],m[0]),word)
     if raw == re.sub("[ˈˌː]", "", guess):
         return guess

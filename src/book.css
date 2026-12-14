@@ -1293,6 +1293,7 @@ label.secondary:focus-within {
     width: 91%;
   }
   .hero:before {
+    background-image: url("/book/compact/isfahan.webp");
     background-size: auto 100%;
   }
   .hero:after {

@@ -1,6 +1,6 @@
 import { newLines } from "./spoken.js";
 import { teaToday } from "./tea-cards.js";
-import { tea, teaAction } from "./tea.js";
+import { tea, teaAction, refreshTeaProgress } from "./tea.js";
 import { invitations, startRound, roundAction } from "./today.js";
 import { feedback, rehearseAction } from "./rehearsal.js";
 import { numbers } from "./numbers.js";
@@ -16,10 +16,11 @@ import "./endpapers.css";
 import { tape, exitTape } from "./tape.js";
 import { tapeLines, tracks } from "./tracks.js";
 import { arash, ask, toneQuiz, tuneUp, portrait } from "./arash.js";
-import { soundGuide } from "./readings.js";
+import { matchesQuery, contextLink } from "./lookup.js";
 import { coachLines, expressions } from "./expressions.js";
 import { album, albumAction, closeAlbum, privateSite } from "./album.js";
-import { rememberMiss, focusQueue } from "./store.js";
+import { focusQueue, pullChanges } from "./store.js";
+import { rememberTurn } from "./routine.js";
 import { openDialog, bookmark } from "./shared.js";
 import {
   chapters,
@@ -27,12 +28,10 @@ import {
   phrases,
   alphabet,
   normalize,
-  vocabulary,
-  rate,
   shuffled,
 } from "./course.js";
 import { state as s, save, today, toast, parse } from "./store.js";
-import { icon, esc, fa, num, button, play, plate, arrow } from "./ui.js";
+import { icon, esc, fa, num, button, play, arrow } from "./ui.js";
 import { speak, silence, record, release, prepareWord } from "./media.js";
 import { reader, lessonAction, resetLesson, voicePrompt } from "./reader.js";
 
@@ -44,15 +43,10 @@ alphabet.forEach((word) => (rows[word.id] = word));
 [...tapeLines, ...coachLines, ...numbers, ...newLines].forEach(
   (w) => (rows[w.id] = w),
 );
-const words = fetch("./data/curriculum.json")
-  .then((r) => r.json())
-  .then((data) => {
-    vocabulary(data).forEach((w) => (rows[w.id] = w));
-    if (page === "phrases" || page === "search") results();
-  })
-  .catch(() =>
-    toast("Word list unavailable. The conversations are still here."),
-  );
+__KETAB_WORDS__.forEach(([en, fa, say], i) => {
+  const id = i + 480;
+  rows[id] = { id, en, fa, say };
+});
 const nav = [
   ["home", "BookOpen", "Textbook"],
   ["arash", "MessageCircle", "Arash"],
@@ -76,6 +70,7 @@ let page,
   query = "",
   noteTimer;
 const link = (i) => "#lesson/" + (i + 1);
+const thumbnail = (c) => `./book/compact/folio/${c + 1}.webp`;
 function nextLesson() {
   const i = s.last ?? 0;
   if (!s.done.includes(i)) return i;
@@ -154,7 +149,7 @@ function home() {
             group.find((l) => !s.done.includes(l.id)) ??
             group[0];
           return `<a class="chapter" href="${link(dest.id)}">
-          <img src="${plate(c)}" alt="" ${c >= 8 ? 'loading="lazy"' : ""}>
+          <img src="${thumbnail(c)}" alt="" loading="lazy" decoding="async">
           <div class="chaptercopy"><div class="meta"><span class="eyebrow">Chapter ${num(c + 1)}</span><span>${complete === 5 ? icon("CircleCheck", 17) + " Complete" : (complete ? complete + " / " : "") + "5 lessons"}</span></div>
           <h3>${esc(chapter.title)}</h3>
           <div class="cardfoot">${fa(chapter.fa)} ${arrow}</div>
@@ -167,21 +162,14 @@ function home() {
     home();
   };
 }
-const destination = (w) =>
-  w.tea !== undefined
-    ? "#tea/" + (w.tea + 1)
-    : w.id >= 1366
-      ? link(w.lesson) + "/speak"
-      : w.track !== undefined
-        ? "#tape/" + (w.track + 1)
-        : w.id >= 975
-          ? "#arash/" + ((w.lesson ?? 0) + 1)
-          : link(w.lesson);
-const item = (word) => `<article class="entry">
+const item = (word) => {
+  const destination = contextLink(word);
+  return `<article class="entry">
   ${play(word.id)}
   <div><strong>${esc(word.en)}</strong>${s.roman ? `<small>${esc(word.say)}</small>` : ""}</div>
   ${fa(word.fa, word.say)}
-  <div class="tools">${word.lesson !== undefined || word.track !== undefined || word.tea !== undefined ? `<a class="tool" title="Open in context" aria-label="Open in context" href="${destination(word)}">${icon("ArrowUpRight")}</a>` : ""}${correction(word.id)}${bookmark(word.id)}</div></article>`;
+  <div class="tools">${destination ? `<a class="tool" title="Open in context" aria-label="Open in context" href="${destination}">${icon("ArrowUpRight")}</a>` : ""}${correction(word.id)}${bookmark(word.id)}</div></article>`;
+};
 function heading(title, sub) {
   return `<div class="pagehead"><div class="eyebrow">Everyday Farsi</div><h1>${title}</h1><p>${sub}</p></div>`;
 }
@@ -201,33 +189,18 @@ function library() {
 }
 function results() {
   const q = normalize(query);
-  const hits = rows.filter((row) =>
-    [
-      row.en,
-      row.fa,
-      row.say,
-      soundGuide(row),
-      ...(row.n === undefined
-        ? []
-        : [
-            String(row.n),
-            String(row.n).replace(/\d/g, (n) => "۰۱۲۳۴۵۶۷۸۹"[n]),
-          ]),
-    ].some((field) => normalize(field).includes(q)),
-  );
+  const match = matchesQuery(query);
+  const hits = rows.filter(match);
+  const bookmarks = new Set(s.saved);
   const groups = [
-    hits.filter((w) => s.saved.includes(w.id)),
+    hits.filter((w) => bookmarks.has(w.id)),
     hits.filter(
       (w) =>
         w.lesson !== undefined || w.track !== undefined || w.tea !== undefined,
     ),
     hits.filter((w) => w.id >= 480 && w.id < 895),
   ];
-  const matches = lessons.filter((l) =>
-    [l.title, l.chapter.fa, l.chapter.title, l.note, l.challenge].some((x) =>
-      normalize(x).includes(q),
-    ),
-  );
+  const matches = lessons.filter(match);
   const labels = ["Saved", "Conversations", "Words", "Lessons"];
   if (page === "search") labels.unshift("All");
   let entries = groups[filter];
@@ -247,7 +220,7 @@ function results() {
            .slice(0, filter === 3 ? 120 : 3)
            .map(
              (l) =>
-               `<a class="match" href="${link(l.id)}"><img alt="" src="${plate(l.c)}"> <span>${esc(l.title)}<small>Chapter ${l.c + 1} · ${esc(l.chapter.title)}</small></span>${arrow}</a>`,
+               `<a class="match" href="${link(l.id)}"><img alt="" loading="lazy" src="${thumbnail(l.c)}"> <span>${esc(l.title)}<small>Chapter ${l.c + 1} · ${esc(l.chapter.title)}</small></span>${arrow}</a>`,
            )
            .join("")
        : ""
@@ -293,7 +266,7 @@ function guide() {
     <div class="paper" id="letter"></div>
     ${counting()}
     <a class="primary" href="${link(nextLesson())}">Open lesson ${arrow}</a></section>`;
-  letter(0);
+  letter(Number.isInteger(id) && alphabet[id] ? id : 0);
 }
 function letter(i) {
   const word = alphabet[i];
@@ -341,27 +314,16 @@ function practice() {
       .join("")}</div>
     <p class="help">Rate each answer yourself. “Again” brings it back tomorrow. Successful reviews gradually increase the interval up to 32 days.</p></section>`;
 }
-async function startReview(kind) {
+function startReview(kind) {
   const c = +$("#practiceChapter")?.value;
-  const start = location.hash;
-  await words;
-  if (location.hash !== start) return;
+  const match = matchesQuery(query);
   const ids =
     kind === "focus"
       ? focusQueue().slice(0, 10)
       : kind === "due"
         ? due().slice(0, 10)
         : kind === "saved"
-          ? shuffled(
-              s.saved.filter(
-                (id) =>
-                  !normalize(query) ||
-                  [rows[id]?.en, rows[id]?.fa, rows[id]?.say].some(
-                    (field) =>
-                      field && normalize(field).includes(normalize(query)),
-                  ),
-              ),
-            )
+          ? shuffled(s.saved.filter((id) => match(rows[id])))
           : kind === "chapter"
             ? shuffled(
                 phrases
@@ -438,6 +400,7 @@ function refresh() {
   else home();
 }
 function route() {
+  pullChanges();
   silence();
   release();
   dialog.close();
@@ -461,7 +424,7 @@ function route() {
     : "home";
   if (privateSite && ["album", "race"].includes(path)) page = path;
   if (path === "arash" || path === "tape") page = path;
-  id = page === "numbers" ? Number(n || 0) : Number(n) - 1;
+  id = page === "numbers" || page === "guide" ? Number(n || 0) : Number(n) - 1;
   if (page === "tea" && !(Number.isInteger(id) && id >= 0 && id < 24))
     id = teaToday();
   if (page === "arash" && !expressions[id]) id = s.street;
@@ -501,6 +464,10 @@ function route() {
   if (page !== "search") main.focus({ preventScroll: true });
 }
 window.addEventListener("hashchange", route);
+window.addEventListener("storage", (event) => {
+  if (page === "tea" && event.key === "ketab-v1" && pullChanges())
+    refreshTeaProgress(id);
+});
 dialog.onclose = () => {
   silence();
   if (review) {
@@ -542,10 +509,10 @@ document.addEventListener("change", async (e) => {
       ) {
         if (privateSite) next.done = [...new Set([...s.done, ...next.done])];
         Object.assign(s, next);
+        const stored = save({ replace: true });
         syncRace();
-        save();
         route();
-        toast("Progress restored");
+        if (stored) toast("Progress restored");
       }
     } catch {
       toast("Choose a valid Ketâb progress file.");
@@ -556,8 +523,12 @@ document.addEventListener("change", async (e) => {
 document.addEventListener("input", (e) => {
   if (e.target.id === "note") {
     s.notes[id] = e.target.value;
-    save();
+    const stored = save();
     clearTimeout(noteTimer);
+    if (!stored) {
+      $("#saved").textContent = "Not saved · Export a copy";
+      return;
+    }
     $("#saved").textContent = "Saving…";
     noteTimer = setTimeout(() => {
       if ($("#saved")) $("#saved").textContent = "Saved locally";
@@ -667,10 +638,10 @@ document.addEventListener("click", async (ev) => {
     case "save":
       if (s.saved.includes(n)) s.saved = s.saved.filter((i) => i !== n);
       else s.saved.push(n);
-      save();
+      const stored = save();
       if (!dialog.open && ["search", "phrases"].includes(page)) results();
       else btn.outerHTML = bookmark(n);
-      if (!dialog.open)
+      if (!dialog.open && stored)
         toast(
           s.saved.includes(n)
             ? "Saved to phrasebook"
@@ -695,11 +666,10 @@ document.addEventListener("click", async (ev) => {
     case "rated": {
       const index = review.deck[review.at++];
       const known = arg === "known";
-      if (known) {
-        review.known++;
-        delete s.focus[index];
-      } else rememberMiss(index);
-      s.schedule[index] = rate(s.schedule[index], known, today());
+      if (known) review.known++;
+      const day = today();
+      rememberTurn(s, index, known, day);
+      if (!known) s.schedule[index].due = day + 1;
       save();
       card();
       break;
@@ -717,6 +687,7 @@ document.addEventListener("click", async (ev) => {
       );
       break;
     case "export": {
+      pullChanges();
       const a = document.createElement("a");
       a.download = "ketab-progress.json";
       a.href = URL.createObjectURL(

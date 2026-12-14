@@ -1,4 +1,5 @@
 import { register, suggestion } from "./register.js";
+import { contextLink } from "./lookup.js";
 import { soundGuide } from "./readings.js";
 import { correction, compare } from "./corrections.js";
 import { expressions, intro, asides } from "./expressions.js";
@@ -8,7 +9,7 @@ import { esc, fa, icon, num, play } from "./ui.js";
 import { openDialog, bookmark } from "./shared.js";
 
 export const portrait =
-  '<img class="portrait" src="./book/arash.webp" alt="Arash">';
+  '<img class="portrait" src="./book/compact/arash.webp" alt="Arash">';
 function example(w, label) {
   return `<section class="tone"><div class="between"><span class="eyebrow">${label}</span><span>${compare(w.id)}${correction(w.id)}${bookmark(w.id)}</span></div>
     ${fa(w.fa, w.say)}${s.roman ? `<p class="saying">${esc(w.say)}</p>` : ""}
@@ -142,5 +143,5 @@ export function tuneUp(rows) {
   if (!queue.length) return "";
   const w = rows[queue[0]];
   return `<div class="tune"><div class="row">${portrait}<div><span class="eyebrow">Arash’s picks · ${queue.length} to revisit</span><h3>Let’s try that one again.</h3></div></div>
-  <p>${esc(w.en)}</p><div class="row"><button class="primary" data-action="review/focus">Review my misses</button>${w.lesson !== undefined ? `<a class="text" href="#${w.id >= 975 ? "arash" : "lesson"}/${w.lesson + 1}">See it in context</a>` : ""}</div></div>`;
+  <p>${esc(w.en)}</p><div class="row"><button class="primary" data-action="review/focus">Review my misses</button>${contextLink(w) ? `<a class="text" href="${contextLink(w)}">See it in context</a>` : ""}</div></div>`;
 }

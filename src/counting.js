@@ -6,8 +6,6 @@ import { preparePack } from "./speech-cache.js";
 import "./counting.css";
 
 const persian = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
-// Distinguish the short vowels in 2 and 3 from English "do" and "see".
-const guide = (w) => w.say.replace(/\bse$/, "seh").replace(/\bdo$/, "doh");
 const range = (d) => numbers.slice(d * 10, d === 9 ? 101 : d * 10 + 10);
 const label = (d) => d * 10 + "–" + (d === 9 ? 100 : d * 10 + 9);
 let group = 0;
@@ -55,7 +53,7 @@ function cards() {
          w,
        ) => `<button class="number-card" data-action="count/${w.n}" data-example="${w.id}" aria-label="Play ${w.n}, ${esc(w.say)}">
      <span class="number-symbol"><strong>${w.n}</strong><span lang="fa" dir="rtl">${persian(w.n)}</span></span>
-     <span class="number-name">${fa(w.fa, guide(w))}${state.roman && w.say.includes(" o ") ? `<small>${esc(w.say.replace("si o ", "si-yo ").replace(" o ", "-o "))}</small>` : ""}</span>
+     <span class="number-name">${fa(w.fa, w.say)}${state.roman && w.say.includes(" o ") ? `<small>${esc(w.say.replace("si o ", "si-yo ").replace(" o ", "-o "))}</small>` : ""}</span>
      <span class="listen-icon">${icon("Volume2", 18)}</span>
    </button>`,
      )

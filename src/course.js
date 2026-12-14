@@ -22,14 +22,33 @@ export const phrases = lessons.flatMap(({ id, lines }) =>
   })),
 );
 
+// The arcade uses short English targets. In a flashcard without context,
+// distinguish meanings such as a right (حق) from the direction (راست).
+const textbookMeanings = new Map([
+  ["من", "I"],
+  ["فارسی", "Persian (Farsi)"],
+  ["همه", "all, everyone"],
+  ["نزدیک", "close by, near"],
+  ["حق", "a right, an entitlement"],
+  ["آزاد", "free, at liberty"],
+  ["نامه", "letter (a written message)"],
+  ["آیا", "whether (introduces a yes-or-no question)"],
+  ["اجازه", "permission"],
+]);
+const textbookReadings = new Map([
+  ["و", "va"], // As a standalone headword, distinct from the spoken link -o.
+  ["اهمیت", "ahammiyyat"], // Initial short a. See https://vajehyab.com/?q=اهمیت
+]);
+
 export function vocabulary(data) {
   return data.map(({ english, persian, phonetic, latin, source }, index) => ({
     id: index + 480,
-    en: english === "i" ? "I" : english,
+    en: textbookMeanings.get(persian) ?? english,
     fa: persian,
-    say: persian === "و" && english === "and" ? "va" : (source === "project-reviewed" ? phonetic : latin)
-      .replaceAll("ɡ", "g")
-      .replaceAll("Ɂ", "’"),
+    say: textbookReadings.get(persian) ??
+      (source === "project-reviewed" ? phonetic : latin)
+        .replaceAll("ɡ", "g")
+        .replaceAll("Ɂ", "’"),
   }));
 }
 

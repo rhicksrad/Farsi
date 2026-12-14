@@ -244,6 +244,12 @@ export function lessonAction(action, n, id) {
     return pattern(l.c, action === "answer" ? n : -1);
   if (action === "duet" || action === "duetcheck")
     return duet(l, n, action === "duetcheck");
+  if (action === "slow") {
+    s.slow = !s.slow;
+    save();
+    document.querySelector(".rate").textContent = s.slow ? "0.75×" : "1×";
+    return;
+  }
   release();
   switch (action) {
     case "step":
@@ -251,11 +257,6 @@ export function lessonAction(action, n, id) {
       save();
       reader(id);
       document.querySelector(".page").scrollIntoView({ block: "start" });
-      return;
-    case "slow":
-      s.slow = !s.slow;
-      save();
-      reader(id);
       return;
     case "roman":
       s.roman = !s.roman;

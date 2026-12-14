@@ -20,7 +20,7 @@
   color: #fff6dd;
   background:
     linear-gradient(105deg, #0b4446e8, #063738f7 65%),
-    url("/book/gol-o-morgh.webp") 40% 50%/360px;
+    url("/book/compact/gol-o-morgh.webp") 40% 50%/360px;
 }
 .daily-invitations a:hover {
   filter: brightness(1.12);
@@ -28,7 +28,7 @@
 .daily-invitations a.tea-link {
   background:
     linear-gradient(110deg, #532434ea, #421725f5 65%),
-    url("/book/gol-o-morgh.webp") 70% 50%/360px;
+    url("/book/compact/gol-o-morgh.webp") 70% 50%/360px;
 }
 .daily-invitations a > div:not(.small-paint, .beads) {
   flex: 1;
@@ -115,7 +115,7 @@
 .tea-side {
   background:
     linear-gradient(#02272cdf, #063337eb),
-    url("/book/gol-o-morgh.webp") center/480px;
+    url("/book/compact/gol-o-morgh.webp") center/480px;
   color: #fff8e8;
   padding: clamp(20px, 2.6vw, 42px);
 }

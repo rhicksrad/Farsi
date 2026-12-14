@@ -1,7 +1,7 @@
 /* An illuminated paper page over a painted or geometric endpaper. */
 @media screen {
   .illustrated body {
-    --garden: url("/book/gol-o-morgh.webp");
+    --garden: url("/book/compact/gol-o-morgh.webp");
     --gilt: #bf9243;
     --ivory: #fcf7ec;
     --leaf: color-mix(in srgb, var(--bg), var(--ivory) 55%);
