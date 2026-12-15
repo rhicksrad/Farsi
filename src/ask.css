@@ -736,3 +736,15 @@ html:has(.ask-sheet[open]) {
   background: var(--tint);
   box-shadow: inset 0 0 0 1px var(--teal);
 }
+.ask-example > div:has(.hear) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ask-example .hear {
+  background: var(--paper);
+}
+.ask-example .hear:is(:hover, .playing) {
+  background: var(--solid);
+}

@@ -215,7 +215,7 @@ export function questionPayload(subject, history, question) {
 
 // Send the *specific* analysis for this line, so an ending like -e has its
 // actual function here and isn't guessed from another sentence.
-export function guided(subject, map) {
+export function guided(subject, map, links) {
   const { focus: w } = subject;
   if (!map || !w) return subject;
   const order = align(w.fa, w.say)
@@ -227,9 +227,26 @@ export function guided(subject, map) {
         (map.parts[i] ? " (" + map.parts[i] + ")" : ""),
     )
     .join(" | ");
+  const english = w.en.trim().split(/\s+/);
+  const related =
+    links && subject.word
+      ? links.flatMap((group, i) =>
+          group.includes(subject.index) ? [english[i]] : [],
+        )
+      : [];
+  const meaning = related.length
+    ? " In the natural English translation, the selected word contributes to: " +
+      related.join(" ") +
+      ". Explain how this works, including any shared meaning."
+    : "";
+  const register = Object.values(map.parts).some((s) =>
+    /-[y]?een\b.*\byou\b/i.test(s),
+  )
+    ? " In these spoken verbs the polite or plural you ending is -een (written ین), as in this line. The formal equivalent -eed (ید) belongs to the formal form only. Keep the spoken sound when explaining the line."
+    : "";
   const note =
     w.id === 6
-      ? " Here baare expands to baar ast. The final -e is the spoken copula 'is'. There is no ezafe on baar. Polite you is in the verb ending, so English 'your' has no separate equivalent."
+      ? " Here baare expands to baar ast. The final -e is the spoken copula 'is'. There is no ezafe on baar. Polite you is in the verb ending, so English 'your' has no separate equivalent. Meeaayeen = mee- + aa + y (glide) + -een. The singular friendly form is meeaay."
       : "";
   return {
     ...subject,
@@ -237,6 +254,8 @@ export function guided(subject, map) {
       "Textbook grammar for the focus line. Use this analysis in your explanation. " +
       map.why +
       note +
+      register +
+      meaning +
       "\n" +
       order +
       "\n" +

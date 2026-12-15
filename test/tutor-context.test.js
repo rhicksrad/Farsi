@@ -360,3 +360,15 @@ test("all English words point to valid Persian words or are explicitly implicit"
   assert.match(html, /aria-pressed="true">time</);
   assert.match(html, /aria-pressed="false">your</);
 });
+
+test("spoken endings stay distinct from the formal forms in live word questions", async () => {
+  const line = topicFor({ page: "lesson", id: 1, selected: 6 });
+  const { context } = guided(
+    aboutWord(line, 2),
+    await explanation(6),
+    await connections(6),
+  );
+  assert.match(context, /y \(glide\) \+ -een/);
+  assert.match(context, /formal equivalent -eed/);
+  assert.match(context, /contributes to: your/);
+});

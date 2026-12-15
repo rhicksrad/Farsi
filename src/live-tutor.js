@@ -1,7 +1,7 @@
 import { esc, icon, play } from "./ui.js";
 import { portrait } from "./arash.js";
 import { silence } from "./media.js";
-import { tokens, explanation, teaching } from "./word-map.js";
+import { tokens, explanation, teaching, connections } from "./word-map.js";
 import {
   topicFor,
   aboutWord,
@@ -224,7 +224,6 @@ export function openTutor(args) {
               " Whole line</button>"
             : "<small>Tap a word to focus on it</small>");
         if (map) {
-          subject = guided(subject, map);
           $(".ask-analysis").innerHTML = subject.word
             ? teaching(w, word, map, true)
             : '<div class="why-line"><h4>Why it works</h4><p>' +
@@ -281,16 +280,14 @@ export function openTutor(args) {
     scroll.scrollTop = scroll.scrollHeight;
     timer = setTimeout(() => task.abort(), 58000);
     try {
+      let requestTopic = subject;
       if (subject.focus?.id < 480) {
-        const map = await explanation(subject.focus.id).catch(() => null);
+        const [map, links] = await Promise.all([
+          explanation(subject.focus.id),
+          connections(subject.focus.id),
+        ]).catch(() => []);
         if (task !== busy || !sheet.open) return;
-        subject = guided(
-          aboutWord(
-            topicFor({ ...options, selected: subject.focus.id }),
-            subject.index,
-          ),
-          map,
-        );
+        requestTopic = guided(subject, map, links);
       }
       const res = await fetch("/api/ask", {
         method: "POST",
@@ -298,7 +295,7 @@ export function openTutor(args) {
         redirect: "error",
         headers: { "Content-Type": "application/json" },
         signal: task.signal,
-        body: JSON.stringify(questionPayload(subject, thread, question)),
+        body: JSON.stringify(questionPayload(requestTopic, thread, question)),
       });
       const reply = await res.json().catch(() => null);
       if (task !== busy || !sheet.open) return;

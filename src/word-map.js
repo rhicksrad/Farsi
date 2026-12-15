@@ -42,7 +42,7 @@ export function wordToggle(w) {
 function contrast(i) {
   if (i === 2)
     return (
-      "With one close friend, change just the verb to " +
+      "The formal ending -eed often becomes -een in conversation. With a close friend, try " +
       fa("میای؟", "miây") +
       " The question stays the same. Only the relationship changes."
     );
