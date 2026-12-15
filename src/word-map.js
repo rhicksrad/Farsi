@@ -1,6 +1,7 @@
 import { align, phonetic } from "./readings.js";
 import { icon, esc, fa } from "./ui.js";
 import { phrases } from "./course.js";
+import { state as progress } from "./store.js";
 import { links as first } from "./links-1.js";
 import { links as second } from "./links-2.js";
 import { links as third } from "./links-3.js";
@@ -83,6 +84,8 @@ export function teaching(w, i, map, chat = false) {
   const { why, glosses, parts } = map;
   const split = parts[i];
   const [word, sound] = align(w.fa, w.say)[i];
+  const key = w.id * 100 + i;
+  const kept = !!progress.wordReview[key];
   const bits = split
     ?.split(/\s+\+\s+/)
     .map((bit) => "<span>" + esc(bit) + "</span>")
@@ -95,6 +98,9 @@ export function teaching(w, i, map, chat = false) {
     "</p>" +
     (w.id === 6 ? '<p class="try-change">' + contrast(i) + "</p>" : "") +
     "</div>" +
+    (!chat && phrases[w.id]
+      ? `<button class="bank-toggle" type="button" data-action="keepWord/${key}" aria-pressed="${kept}">${icon(kept ? "CircleCheck" : "Bookmark", 16)} ${kept ? "In review" : "Keep for review"}</button>`
+      : "") +
     (!chat && __KETAB_CLOUD__
       ? `<button class="ask-word" data-action="askArash/${w.id}-${i}" aria-haspopup="dialog">${icon("MessageCircle", 17)} Ask Arash about ${fa(word, sound)}</button>`
       : "")

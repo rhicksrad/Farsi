@@ -1,3 +1,4 @@
+import { missions } from "./mission-data.js";
 import { exchanges } from "./spoken.js";
 import { teaToday } from "./tea-cards.js";
 import { state as s, save, toast } from "./store.js";
@@ -82,6 +83,8 @@ export function tea(index, turn = 0) {
  <div class="end">${turn < 2 ? `<button class="primary" data-action="teaTurn/${turn + 1}">${turn === 0 ? "Hossein’s turn" : "Ask a follow-up"} ${arrow}</button>` : endAction(index)}</div>
  </div>
  </section>
+ <details class="learn-panel for-two"><summary>One more round · Keep your answers secret</summary>
+ <p>Ryan speaks Persian. Hossein speaks English.</p><p>${esc(missions[index].together)}</p></details>
  <div class="between tea-foot"><span>${count(index)}</span><a href="#lesson/${index * 5 + 1}">Chapter ${num(index + 1)} ${arrow}</a></div>
  </div>`;
   document.querySelector("#tea-card").onchange = (e) => {

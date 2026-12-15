@@ -1,0 +1,179 @@
+.chapter-check summary {
+  color: var(--teal);
+  font-weight: 630;
+  cursor: pointer;
+  padding-block: 12px;
+  min-height: 44px;
+}
+.check-listen,
+.check-actions,
+.check-choices > div,
+.check-practice > div:first-child,
+.chapter-check fieldset label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.check-listen,
+.check-actions {
+  flex-wrap: wrap;
+  margin-top: 16px;
+  gap: 10px 18px;
+}
+.check-transcript[open] {
+  width: 100%;
+}
+.check-choices {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.chapter-check [data-pick] {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  text-align: left;
+  align-items: center;
+  gap: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 12px;
+  min-width: 0;
+  background: var(--bg);
+  line-height: 1.42;
+  font-weight: 550;
+}
+.chapter-check [data-pick]:disabled {
+  cursor: default;
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+}
+.chapter-check [data-pick] > span:first-child {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  width: 1.95rem;
+  height: 1.95rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+}
+.chapter-check [data-pick]:enabled:hover,
+.chapter-check .check-right[data-pick] {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--tint);
+}
+.chapter-check .check-miss[data-pick] {
+  border-color: var(--copper);
+  background: var(--sand);
+  color: var(--copper);
+}
+.chapter-check [data-pick] bdi,
+.check-dictation bdi {
+  font-size: 1.45rem;
+}
+.chapter-check [data-pick] bdi {
+  display: block;
+  text-align: right;
+}
+.chapter-check [data-pick] span small {
+  display: block;
+  font-size: 0.93rem;
+  color: var(--quiet);
+  margin-top: 4px;
+  font-weight: 450;
+}
+.chapter-check [data-pick] > small,
+.check-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  font-weight: 630;
+}
+.check-stat {
+  margin-right: 0.5rem;
+  white-space: nowrap;
+}
+.check-feedback:not(:empty),
+.check-extra,
+.chapter-check fieldset {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 18px 0;
+  padding: 14px 0 0;
+  min-width: 0;
+}
+.check-feedback:not(:empty) {
+  margin-bottom: 0;
+}
+.check-feedback > .primary {
+  margin-top: 15px;
+}
+.check-extra > p {
+  margin-bottom: 0;
+}
+.check-practice form {
+  display: grid;
+  gap: 12px;
+}
+.check-practice {
+  display: grid;
+  gap: 12px;
+  background: var(--bg);
+  padding: 15px;
+  border-radius: 12px;
+}
+.check-dictation input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: max(1rem, 16px);
+  min-height: 46px;
+}
+.check-dictation [role="status"]:empty {
+  display: none;
+}
+.chapter-check fieldset legend {
+  font-weight: 630;
+  padding-right: 12px;
+}
+.chapter-check fieldset label {
+  cursor: pointer;
+  min-height: 46px;
+  line-height: 1.5;
+  padding-block: 6px;
+}
+.chapter-check fieldset input {
+  accent-color: var(--solid);
+  width: 1.3rem;
+  height: 1.3rem;
+  flex: none;
+}
+@media (max-width: 580px) {
+  .check-choices > div {
+    gap: 6px;
+  }
+  .chapter-check [data-pick] {
+    padding: 10px;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 8px;
+  }
+  .chapter-check [data-pick] > small {
+    grid-column: 2;
+  }
+  .chapter-check [data-pick] bdi {
+    font-size: 1.3rem;
+  }
+  .check-actions > * {
+    flex: 1 0 auto;
+  }
+  .check-listen {
+    gap: 0 12px;
+  }
+}

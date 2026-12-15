@@ -4,6 +4,13 @@
 
 Ryan’s English-to-Persian companion to *English with Mina*. The chapters revisit its situations from the other side of the conversation. The dialogues, explanations, exercises and sound guides teach spoken Iranian Persian. The book uses the shared chapter illustrations and a new cover.
 
+See [how the course works and the university textbooks behind it](docs/university-curriculum.md).
+
+- Follow the [study path](https://rhicksrad.github.io/Farsi/#path/1) for chapter goals, a grammar index, playable sentence diagrams, and a comparison of spoken and written forms. Each Read lesson previews three words, connects two recorded examples and offers a short reading exercise.
+- Keep individual words from a map in the [word bank](https://rhicksrad.github.io/Farsi/#words/1). Filter by chapter, completed lessons or review date. Examples keep their original meanings and recordings.
+- After the second reply in Speak, choose **You start** to ask the question yourself. Change the situation and try a new line. Your ratings, word reviews and chapter results are part of your local backup.
+- In a [chapter check](https://rhicksrad.github.io/Farsi/#check/1), listen to a message, try dictation and answer four questions. Rate your own speaking against three goals. Each chapter also has a two-person challenge with Hossein. Only completed lessons earn race points.
+
 - Each of the 24 chapters contains five dialogues and a sentence pattern. Choose any chapter or resume the last unfinished lesson. Read the bilingual exchange, identify three clips, build a Persian reply, then play both sides with a partner or practise solo.
 - Each lesson has its own [Persian miniature and geometric tile](docs/scenes/README.md). Use the expand button beside Print to see the whole painting and replay its opening line. Toggle **Persian backgrounds** from the R menu.
 - **Word maps** open by default in Read. Tap a Persian word, its phonetic spelling or the meaning underneath it to hear just that word. Tap again to replay it. The speaker beside the sentence plays the full line. Selecting an English word highlights its Persian equivalents and plays the audio when there is a single match. Highlights connect the English translation to the Persian even when one ending carries two meanings or multiple words form a single verb. Each map includes pronunciation, literal glosses and a “Why it works” note. Turn off **Always show maps** to open them individually. [Try lesson 2](https://rhicksrad.github.io/Farsi/#lesson/2/map-3-2) and compare *baare* with *meeaayeen*. The maps load by volume and require no AI call.

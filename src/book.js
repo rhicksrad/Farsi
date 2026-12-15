@@ -40,11 +40,16 @@ import {
   prepareWord,
   isRecording,
 } from "./media.js";
-import { reader, lessonAction, resetLesson, voicePrompt } from "./reader.js";
+import { reader, lessonAction, resetLesson, voicePrompt, pattern } from "./reader.js";
 import { showMap, askableLine, openMaps } from "./word-map.js";
 import { wordClip } from "./word-audio.js";
 import "./ask.css";
 import "./duo.css";
+import "./study.css";
+import "./letter-steps.css";
+import { pathPage, studyLinks, refreshDue } from "./study.js";
+import { wordBank } from "./word-bank.js";
+import { keepWord } from "./study-cards.js";
 
 const $ = (selector) => document.querySelector(selector);
 const main = $("main");
@@ -127,7 +132,7 @@ function chrome() {
   document.documentElement.classList.toggle("large", s.large);
   $("header").innerHTML = `<div class="wrap bar">
     <a class="brand" href="#home"><img src="./book/seal.svg" alt="">Ketâb</a>
-    <nav>${nav.map(([path, symbol, name]) => `<a href="#${path}${path === "arash" && page === "lesson" ? "/" + (id + 1) : ""}" ${page === path || (path === "home" && ["lesson", "guide", "numbers"].includes(page)) ? 'aria-current="page"' : ""}>${icon(symbol)}<span class="long-name">${name}</span><span class="short-name">${{ home: "Book", phrases: "Phrases" }[path] ?? name}</span>${path === "practice" && due().length ? '<i class="due"></i>' : ""}</a>`).join("")}</nav>
+    <nav>${nav.map(([path, symbol, name]) => `<a href="#${path}${path === "arash" && page === "lesson" ? "/" + (id + 1) : ""}" ${page === path || (path === "home" && ["lesson", "guide", "numbers", "path", "words", "check"].includes(page)) ? 'aria-current="page"' : ""}>${icon(symbol)}<span class="long-name">${name}</span><span class="short-name">${{ home: "Book", phrases: "Phrases" }[path] ?? name}</span>${path === "practice" && due().length ? '<i class="due"></i>' : ""}</a>`).join("")}</nav>
     <div class="actions">${privateSite ? `<button class="ask-arash" data-action="askArash" aria-label="Ask Arash" aria-haspopup="dialog">${portrait}<span>Ask<span class="ask-name"> Arash</span></span></button><a class="tool" title="Private album" aria-label="Private album" href="#album">${icon("Camera")}</a>` : ""}${button("search", "Search", "Search textbook (/)")}${button("night", s.night ? "Sun" : "Moon", s.night ? "Light mode" : "Dark mode")}<i></i><button class="profile" data-action="profile" aria-label="Ryan’s settings and progress" title="Ryan’s settings and progress">R</button></div>
     </div>`;
   $("footer").innerHTML =
@@ -148,6 +153,7 @@ function home() {
       ${started ? `<a class="resume" href="${link(lesson.id)}">Chapter ${num(lesson.c + 1)} &nbsp;·&nbsp; ${esc(lesson.title)}</a>` : ""}
     </div></div></section>
     <div class="wrap daily-home">${invitations(due().length)}</div>
+    <div class="wrap">${studyLinks(lesson.c)}</div>
     <section class="wrap features">
       ${duoPreview(lesson)}
       <a href="#tape" class="tape-intro"><div><div class="eyebrow">${icon("CassetteTape", 17)} Side B</div><h3>Ryan’s mixtape</h3>
@@ -322,7 +328,7 @@ function practice() {
     ],
   ];
   main.innerHTML = `<section class="narrow">${heading("Practice", "Read the English cue and try to say it in Farsi before you turn the card over.")}
-    ${invitations(deck.length)}${tuneUp(rows)}<div class="choices">${choices
+    ${studyLinks(lessons[s.last ?? 0].c)}${invitations(deck.length)}${tuneUp(rows)}<div class="choices">${choices
       .map(
         ([kind, symbol, title, desc]) => `<div class="paper">
       ${icon(symbol, 27)}<h3>${title}</h3><p>${desc}</p>
@@ -412,6 +418,18 @@ function refresh() {
   else if (page === "race") scoreboard(nextLesson());
   else if (page === "rewards") rewards(id+1);
   else if (page === "lesson") reader(id);
+  else if (page === "path") pathPage(id);
+  else if (page === "words") wordBank(id);
+  else if (page === "check") {
+    const chapter = id;
+    main.innerHTML = '<section class="narrow" role="status">Opening chapter check…</section>';
+    const loading = main.firstElementChild;
+    import("./chapter-check.js").then(({ chapterCheck }) => {
+      if (loading.isConnected) chapterCheck(chapter);
+    }).catch(() => {
+      if (loading.isConnected) loading.innerHTML = 'Couldn’t open this check. <a class="text" href="#path/' + (chapter + 1) + '">Return to study path</a>';
+    });
+  }
   else if (page === "practice") practice();
   else if (page === "phrases" || page === "search") library();
   else if (page === "guide") guide();
@@ -430,6 +448,9 @@ function route() {
   page = [
     "lesson",
     "rewards",
+    "path",
+    "words",
+    "check",
     "practice",
     "search",
     "phrases",
@@ -447,14 +468,17 @@ function route() {
   if (page === "tea" && !(Number.isInteger(id) && id >= 0 && id < 24))
     id = teaToday();
   if (page === "arash" && !expressions[id]) id = s.street;
+  if (["path", "words", "check"].includes(page) && !chapters[id])
+    id = lessons[s.last ?? 0].c;
   if (page === "tape" && !tracks[id]) id = s.tape;
   const mapLink = /^map-([1-4])-(\d{1,2})$/.exec(activity);
   if (page === "lesson") {
     if (!lessons[id]) page = "home";
     else {
-      if (activity === "speak" || mapLink) {
+      if (activity === "speak" || activity === "start" || mapLink) {
         const draft = (s.drafts[id] ??= { step: 0, picks: [] });
         draft.step = mapLink ? 0 : 3;
+        if (activity === "start") draft.reply = 1;
         history.replaceState(null, "", link(id));
       }
       s.last = id;
@@ -484,6 +508,7 @@ function route() {
   window.scrollTo(0, 0);
   if (page === "race" && document.readyState === "complete") syncRace();
   if (page !== "search") main.focus({ preventScroll: true });
+  if (page === "lesson" && activity === "start") lessonAction("lead", 0, id);
   if (page === "lesson" && activity === "speak")
     document.querySelector(".stages").scrollIntoView({ block: "start" });
   if (page === "lesson" && mapLink) {
@@ -624,6 +649,18 @@ document.addEventListener("click", async (ev) => {
   const [action, arg] = btn.dataset.action.split("/");
   const n = +arg;
   switch (action) {
+    case "keepWord": {
+      keepWord(n);
+      const kept = !!s.wordReview[n];
+      btn.setAttribute("aria-pressed", String(kept));
+      btn.innerHTML = icon(kept ? "CircleCheck" : "Bookmark", 16) + (kept ? " In review" : " Keep for review");
+      refreshDue();
+      return;
+    }
+    case "pathPattern":
+      return pattern(n);
+    case "answer":
+      return page === "path" ? pattern(id, n) : lessonAction(action, n, id);
     case "mapMode":
       s.showWordMaps = !s.showWordMaps;
       btn.setAttribute("aria-checked", String(s.showWordMaps));

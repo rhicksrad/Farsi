@@ -1,0 +1,150 @@
+.letter-step {
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.letter-step > summary {
+  padding: 12px 16px;
+  color: var(--teal);
+  gap: 11px;
+}
+.letter-step > summary small {
+  display: block;
+  font-weight: 460;
+  font-size: 0.91rem;
+  color: var(--quiet);
+}
+.letter-step[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+.letter-step [hidden] {
+  display: none;
+}
+.letter-step .lit-body {
+  padding: 14px clamp(12px, 2vw, 20px);
+  text-align: center;
+}
+.letter-step .lit-body p {
+  font-size: 1rem;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.53;
+}
+.letter-step .lit-target {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px auto 13px;
+  padding: 6px 14px 10px;
+  max-width: 100%;
+  min-width: min(9rem, 100%);
+  border-radius: 13px;
+  color: var(--teal);
+  background: var(--tint);
+}
+.letter-step .lit-target bdi {
+  font-size: clamp(1.75rem, 7vw, 2.35rem);
+  line-height: 1.7;
+}
+.letter-step .lit-target > span,
+.letter-step .lit-reset,
+.letter-step .lit-example {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 610;
+  color: var(--teal);
+}
+.letter-step .lit-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.letter-step .lit-choices button {
+  flex: 1 0 auto;
+  max-width: 100%;
+  min-height: 46px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  font-weight: 550;
+  background: var(--bg);
+}
+.letter-step .lit-choices bdi:not([hidden]) {
+  display: block;
+  font-size: 1.27rem;
+}
+.letter-step .lit-choices button.lit-other {
+  border-color: var(--copper);
+  background: var(--sand);
+}
+.letter-step .lit-choices button.lit-correct {
+  border-color: var(--solid);
+  background: var(--solid);
+  color: var(--on);
+}
+.letter-step button:is(:hover, :focus-visible) {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.letter-step .lit-body .lit-feedback:not(:empty) {
+  margin: 12px 0 0;
+  color: var(--teal);
+  font-weight: 570;
+}
+.letter-step .lit-label {
+  margin: 13px 0 6px;
+  font-size: 0.9rem;
+  color: var(--quiet);
+}
+.letter-step .lit-strip {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 4px 0 13px;
+}
+.letter-step .lit-strip span {
+  background: var(--bg);
+  color: var(--quiet);
+  border-radius: 8px;
+  padding: 3px 7px 5px;
+  min-width: 2.4rem;
+}
+.letter-step .lit-strip bdi {
+  display: block;
+  font-size: 1.35rem;
+}
+.letter-step .lit-strip small {
+  display: block;
+  font-size: 0.875rem;
+}
+.letter-step .lit-strip .lit-focus {
+  color: var(--ink);
+  background: var(--sand);
+  box-shadow: inset 0 -2px var(--copper);
+}
+.letter-step .lit-focus bdi {
+  color: var(--copper);
+  font-weight: 700;
+}
+.letter-step .lit-body .lit-answer p {
+  text-align: left;
+}
+.letter-step .lit-reset,
+.letter-step .lit-example {
+  margin: 8px 6px 0;
+  min-height: 44px;
+  font-size: 0.95rem;
+}
+.letter-step .lit-example bdi {
+  font-size: 1.3rem;
+}
+.letter-step .lit-example rt {
+  font-size: 0.9rem;
+}

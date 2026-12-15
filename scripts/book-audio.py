@@ -92,7 +92,21 @@ import {phrases} from './src/course.js';
 import {syllables} from './src/speech-beats.js';
 import {readFileSync} from 'node:fs';
 import {bonusLines} from './src/bonus-lines.js';
+import {bridges} from './src/grammar-path.js';
+import {voicemails} from './src/voicemails.js';
+import {patterns} from './src/patterns.js';
 const terms=new Map();
+for(const [,chunks] of patterns)
+  for(const [fa,say] of chunks)
+    for(const [word,reading] of align(fa,say))
+      terms.set(wordClip(reading),[wordClip(reading),word,reading]);
+for (const {lines} of voicemails)
+  for(const [,fa,say] of lines)
+    for(const [word,reading] of align(fa,say))
+      terms.set(wordClip(reading),[wordClip(reading),word,reading]);
+for (const [,,,,fa,say] of bridges)
+  for(const [word,reading] of align(fa,say))
+    terms.set(wordClip(reading),[wordClip(reading),word,reading]);
 for(const {fa,say} of bonusLines)
   for(const [word,reading] of align(fa,say))
     terms.set(wordClip(reading),[wordClip(reading),word,reading]);
@@ -167,6 +181,16 @@ def render(row):
                     "-i","-","-b:a","80k" if isolated else "64k","-y",str(output/f"{i}.mp3")],input=samples.tobytes(),check=True)
     if i%50==0:
         print(i,flush=True)
+
+if "--messages" in sys.argv:
+    lines = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", """
+import {voicemails} from './src/voicemails.js';
+console.log(JSON.stringify(voicemails.flatMap(({lines},c)=>
+  lines.map(([,fa,say],j)=>({id:3000+c*10+j,fa,say})))));
+"""]))
+    for row in lines:
+        render(row)
+    sys.exit(0)
 
 if "--bonus" in sys.argv:
     lines = json.loads(subprocess.check_output(["node", "--input-type=module", "-e",

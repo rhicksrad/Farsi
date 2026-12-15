@@ -1,7 +1,12 @@
 import { restoreDay } from "./routine.js";
+import { phrases } from "./course.js";
 const key = "ketab-v1";
 export const empty = () => ({
   done: [],
+  // Learning evidence is local. Only lesson numbers feed the book race.
+  wordReview: {},
+  checks: {},
+  independent: [],
   daily: null,
   tea: [],
   last: null,
@@ -38,6 +43,29 @@ export function parse(data) {
   if (data.layout === "list") state.layout = "list";
   const valid = (id, max = 120) => Number.isInteger(id) && id >= 0 && id < max;
   state.daily = restoreDay(data.daily);
+  if (Array.isArray(data.independent))
+    state.independent = [...new Set(data.independent.filter((i) => valid(i)))];
+  for (const [id, card] of Object.entries(data.wordReview ?? {})) {
+    const line = phrases[Math.floor(+id / 100)];
+    if (
+      String(+id) === id &&
+      line &&
+      valid(+id % 100, line.fa.trim().split(/\s+/).length) &&
+      valid(card?.step, 6) &&
+      Number.isSafeInteger(card.due) &&
+      card.due >= 0
+    )
+      state.wordReview[id] = { step: card.step, due: card.due };
+  }
+  for (const [id, outcome] of Object.entries(data.checks ?? {})) {
+    if (
+      String(+id) === id &&
+      valid(+id, 24) &&
+      valid(outcome?.score, 5) &&
+      valid(outcome.tasks, 8)
+    )
+      state.checks[id] = { score: outcome.score, tasks: outcome.tasks };
+  }
   if (Array.isArray(data.tea))
     state.tea = [...new Set(data.tea.filter((i) => valid(i, 24)))];
   if (valid(data.tape, 6)) state.tape = data.tape;
@@ -105,7 +133,11 @@ export function mergeEdits(base, local, latest) {
           ...after.filter((id) => !before.includes(id)),
         ]),
       ];
-    } else if (["focus", "schedule", "notes", "drafts"].includes(field)) {
+    } else if (
+      ["focus", "schedule", "notes", "drafts", "wordReview", "checks"].includes(
+        field,
+      )
+    ) {
       const map = (merged[field] = { ...latest[field] });
       for (const id of Object.keys(before)) if (!(id in after)) delete map[id];
       for (const [id, value] of Object.entries(after))

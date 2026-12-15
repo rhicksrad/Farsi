@@ -1,4 +1,7 @@
 import { milestone } from "./unlocks.js";
+import { warmup, grammarPair, studyLinks } from "./study.js";
+import { letterStep, mountLetterStep } from "./letter-steps.js";
+import { threads } from "./learn-thread.js";
 import { replies } from "./spoken.js";
 import { speakPage, mountSpeaking } from "./speaking.js";
 import { rehearsal } from "./rehearsal.js";
@@ -65,15 +68,18 @@ function line(w) {
   ${bookmark(w.id)}</article>`;
 }
 function read(l) {
-  return `<div class="between listenbar"><span>Conversation</span>
+  return `${warmup(l)}<div class="between listenbar"><span>Conversation</span>
     ${privateSite ? `<button class="ask-line" data-action="askArash" aria-haspopup="dialog">${icon("MessageCircle", 17)} Ask Arash</button>` : ""}
     <button data-action="listen">${icon("Play")} Listen</button></div>
     <div class="map-bar"><span>Tap a word to hear it</span><button role="switch" aria-checked="${s.showWordMaps}" data-action="mapMode">Always show maps <i></i></button></div>
     ${l.lines.map((_, i) => line(phrase(l.id, i))).join("")}
     ${l.id === 0 ? `<div class="tea-pair"><div><strong>That extra “ee”</strong><p>Both mean tea. Listen to the ending you hear in the café.</p></div><div class="row">${play(488)}${fa("چای")} ${play(1264)}${fa("چایی")}</div></div>` : ""}
+    ${grammarPair(l.id)}
+    ${letterStep(l.id)}
     ${lessonCoach(l.id)}
     <div class="note"><h4>${icon("Lightbulb")} Language note</h4>${annotated(l.note)}</div>
-    <div class="end lessonactions"><button class="text" data-action="pattern">${icon("BookA")} ${esc(patterns[l.c][0])}</button>${primary("step/1", "Check your listening")}</div>`;
+    <div class="end lessonactions"><button class="text" data-action="pattern">${icon("BookA")} ${esc(patterns[l.c][0])}</button>${primary("step/1", "Check your listening")}</div>
+    ${studyLinks(l.c)}`;
 }
 function listen(l) {
   listening ??= shuffled([0, 1, 2, 3]).slice(0, 3);
@@ -154,6 +160,7 @@ function activity(id) {
     speakPage,
   ][d.step](lessons[id], d);
   if (s.showWordMaps && d.step === 0) openMaps();
+  if (d.step === 0) mountLetterStep(document.querySelector("#activity"));
   if (d.step === 3) mountSpeaking();
 }
 function finish(id) {
@@ -175,7 +182,10 @@ function finish(id) {
     `<img class="recap" src="${plate(l.c)}" alt="">
     <h2>${fa("آفرین!")} &nbsp; Well done.</h2>
     <p>${done} of 5 lessons finished in ${esc(l.chapter.title)}. Both replies are in your review schedule.</p>
-    ${milestone(first)}${racePanel()}<div class="row">${next ? `<a class="primary" href="#lesson/${next.id + 1}">${esc(next.title)} ${arrow}</a>` : ""}
+    ${milestone(first)}${racePanel()}<div class="row">
+    ${done === 5 || l.index === 4 ? `<a class="primary" href="#check/${l.c + 1}">Chapter check ${arrow}</a>` : ""}
+    ${next ? `<a class="${done === 5 ? "secondary" : "primary"}" href="#lesson/${next.id + 1}">${esc(next.title)} ${arrow}</a>` : ""}
+    <a class="text" href="#path/${l.c + 1}">Study path</a>
     <a class="secondary" href="#tea/${l.c + 1}">Tea with Hossein</a><a class="text" href="#practice">Practice</a></div>`,
   );
 }
@@ -248,11 +258,35 @@ export function lessonAction(action, n, id) {
     return;
   release();
   switch (action) {
+    case "lead": {
+      const t = threads[id];
+      const el = document.querySelector("#activity");
+      el.innerHTML = `<button class="text" data-action="reply/1">${icon("RotateCcw", 16)} Back to replies</button>
+        <p>Switch roles with Arash. Start the conversation in Persian, then compare your version with his.</p>
+        ${rehearsal(phrases[t.model], t.prompt, "1 of 2 · You start")}
+        <div class="row">
+          ${primary("leadResult/1", "I asked on my own")}
+          <button class="secondary" data-action="leadResult/0">I needed help · Review later</button>
+        </div>`;
+      el.scrollIntoView({ block: "start" });
+      el.querySelector("button").focus({ preventScroll: true });
+      return;
+    }
+    case "leadResult": {
+      if (n === 1) {
+        if (!s.independent.includes(id)) s.independent.push(id);
+        save();
+      } else {
+        s.independent = s.independent.filter((i) => i !== id);
+        rememberMiss(threads[id].model);
+      }
+      return lessonAction("changeScene", 1, id);
+    }
     case "changeScene": {
       const challenge = replies[id];
       const el = document.querySelector("#activity");
       el.innerHTML = `<button class="text" data-action="reply/${d.reply ?? 0}">${icon("RotateCcw", 16)} Back to speaking practice</button>
-      ${rehearsal(challenge, l.challenge, "Change the scene · Optional")}
+      ${rehearsal(challenge, l.challenge, n === 1 ? "2 of 2 · Change the scene" : "Change the scene")}
       <div class="between">
       ${privateSite ? `<button class="text" data-action="askArash/${challenge.id}-all" aria-haspopup="dialog">${icon("MessageCircle", 17)} Ask Arash</button>` : ""}
       ${primary("finish", "Finish lesson")}</div>`;
@@ -316,7 +350,7 @@ export function lessonAction(action, n, id) {
   activity(id);
 }
 
-function pattern(c, answer = -1) {
+export function pattern(c, answer = -1) {
   const [name, chunks, explanation, task, choices, roman, correctIndex] =
     patterns[c];
   const feedback =
@@ -331,7 +365,7 @@ function pattern(c, answer = -1) {
     <div class="chunks" dir="rtl">${chunks.map(([p, r, e]) => `<div dir="ltr">${fa(p, r)}<div>${esc(r)}</div><small>${esc(e)}</small></div>`).join("")}</div>
     <p>${esc(explanation)}</p><h4>${esc(task)}</h4>
     <div class="options">${choices.map((p, i) => `<button data-action="answer/${i}" ${answer === i ? "disabled" : ""} class="${i === correctIndex ? "right" : ""}">${fa(p, roman[i])} <span>${esc(roman[i])}</span>${i === answer ? icon(i === correctIndex ? "Check" : "X") : ""}</button>`).join("")}</div>
-    <p role="status" class="help">${feedback}</p>${answer === correctIndex ? primary("close", "Back to lesson") : ""}`,
+    <p role="status" class="help">${feedback}</p>${answer === correctIndex ? primary("close", "Done") : ""}`,
   );
 }
 

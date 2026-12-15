@@ -106,7 +106,7 @@ export function speakPage(l, draft) {
         </div>
         <div class="sp-footer">
           <button class="text" data-sp="again">${icon("RotateCcw", 17)} Word by word</button>
-          ${turn ? `<button class="primary" data-action="finish">${icon("Check", 18)} Finish lesson</button>` : `<button class="primary" data-action="reply/1">Next reply</button>`}
+          ${turn ? `<button class="primary" data-action="lead">${icon("Repeat2", 18)} You start</button>` : `<button class="primary" data-action="reply/1">Next reply</button>`}
         </div>
       </div>
       <details class="sp-why" hidden>
@@ -123,6 +123,7 @@ export function speakPage(l, draft) {
     <details class="sp-extra">
       <summary>More practice ${icon("ChevronDown", 17)}</summary>
       <div class="row">
+        <button class="secondary" data-action="lead">${icon("Mic", 18)} You start</button>
         <button class="secondary" data-action="changeScene">${icon("Repeat2", 18)} Change the scene</button>
         <button class="secondary" data-action="duet/0">${icon("Languages", 18)} Study together</button>
         <button class="secondary" data-action="voice">${icon("MessageCircle", 18)} Practise in ChatGPT</button>
