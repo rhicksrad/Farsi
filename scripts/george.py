@@ -23,6 +23,15 @@ const lines=[...phrases,...tapeLines,...slangLines,intro,...asides];
 console.log(JSON.stringify(Object.fromEntries(lines.filter(w=>isNima(w.id))
  .map(w=>[w.id,georgeReading(w.say)]))));
 """]))
+if "--bonus" in sys.argv:
+    manifest = Path("scripts/bonus-george.json")
+    prior = json.loads(manifest.read_text()) if manifest.exists() else {}
+    lines = json.loads(subprocess.check_output(["node","--input-type=module","-e","""
+    import {bonusLines} from "./src/bonus-lines.js";
+    import {georgeReading,isNima} from "./src/pronunciation.js";
+    console.log(JSON.stringify(Object.fromEntries(bonusLines.filter(w=>isNima(w.id))
+        .map(w=>[w.id,georgeReading(w.say)]))));
+    """]))
 engine = Kokoro(str(models/"kokoro-v1.0.onnx"), str(models/"voices-v1.0.bin"))
 for key, line in lines.items():
     path=mp3/(key+".mp3")

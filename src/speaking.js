@@ -1,5 +1,5 @@
 import { phrases } from "./course.js";
-import { portrait } from "./arash.js";
+import { portrait, doubleAct } from "./arash.js";
 import { privateSite } from "./album.js";
 import { bookmark } from "./shared.js";
 import { icon, esc, play } from "./ui.js";
@@ -116,6 +116,10 @@ export function speakPage(l, draft) {
       </details>
       <div class="sp-footer sp-tools">${ask(model, "all", "Ask Arash about this reply")}</div>
     </div>
+    <details class="sp-extra sp-banter">
+      <summary>Arash &amp; Nima · Just for fun ${icon("ChevronDown", 17)}</summary>
+      ${doubleAct(l.c)}
+    </details>
     <details class="sp-extra">
       <summary>More practice ${icon("ChevronDown", 17)}</summary>
       <div class="row">

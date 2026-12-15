@@ -1,5 +1,5 @@
-import { askableLine } from "./word-map.js";
-import { register, suggestion } from "./register.js";
+import { askableLine, tokens } from "./word-map.js";
+import { register } from "./register.js";
 import { contextLink } from "./lookup.js";
 import { soundGuide } from "./readings.js";
 import { correction, compare } from "./corrections.js";
@@ -11,45 +11,83 @@ import { openDialog, bookmark } from "./shared.js";
 
 export const portrait =
   '<img class="portrait" src="./book/compact/arash.webp" alt="Arash">';
-function example(w, label) {
-  return `<section class="tone"><div class="between"><span class="eyebrow">${label}</span><span>${compare(w.id)}${correction(w.id)}${bookmark(w.id)}</span></div>
-    ${askableLine(w)}${s.roman ? `<p class="saying">${esc(w.say)}</p>` : ""}
-    <div class="lineend">${play(w.id)}<strong>${esc(w.en)}</strong></div></section>`;
+const nima = '<span class="nima-seal" aria-hidden="true">N</span>';
+const friends = `<span class="friends" aria-hidden="true">${portrait}${nima}</span>`;
+const duo = (chapter) => asides.slice(2 * chapter, 2 * chapter + 2);
+
+function playBoth(first, second, label = "Play both") {
+  return `<button type="button" class="text play-duo" data-action="aside/${first.id}" data-next="${second.id}" data-label="${label}">${icon("Play", 17)} ${label}</button>`;
+}
+
+export function duoPreview(lesson) {
+  const [arash, nima] = duo(lesson.c);
+  return `<div class="guide-intro duo-preview">
+    <a href="#arash/${lesson.id + 1}">${friends}
+      <div><div class="eyebrow">Street Farsi · Vancouver</div><h3>Arash &amp; Nima</h3></div>
+      ${icon("ArrowRight", 17)}
+    </a>
+    <div class="duo-snippet">
+      <p data-example="${arash.id}"><b>Arash</b> ${esc(arash.en)}</p>
+      <p data-example="${nima.id}"><b>Nima</b> ${esc(nima.en)}</p>
+      ${playBoth(arash, nima)}
+    </div>
+  </div>`;
+}
+
+function coachWords(w) {
+  return __KETAB_CLOUD__ ? askableLine(w) : tokens(w, () => "");
+}
+
+// Keep each speaker’s colour and name even when the polite option comes first.
+function example(w, label, polite) {
+  const name = polite ? "Nima" : "Arash";
+  return `<section class="tone ${polite ? "nima" : "arash"}">
+    <div class="duo-name">${play(w.id)}<div><strong>${name}</strong><small>${label}</small></div></div>
+    ${coachWords(w)}
+    <p class="duo-en">${esc(w.en)}</p>
+    <div class="duo-actions">${compare(w.id)}${correction(w.id)}${bookmark(w.id)}</div>
+  </section>`;
 }
 
 export function lessonCoach(id) {
-  const e = expressions[id];
-  const pick = suggestion(e);
-  return `<details class="arash-tip">
-   <summary>${portrait}<div><strong>${register(id).careful ? "Nima’s polite version" : "How Arash says it"}</strong><small>${fa(pick.fa, pick.say)} · ${esc(pick.en)}</small></div>${icon("ChevronDown", 18)}</summary>
+  return `<details class="arash-tip" open>
+   <summary>${friends}<div><strong>Arash &amp; Nima</strong><small>With a friend or a new acquaintance?</small></div>${icon("ChevronDown", 18)}</summary>
    ${comparison(id)}
+   ${doubleAct(lessons[id].c)}
    </details>`;
 }
 
-function doubleAct(c) {
-  const duo = asides.slice(2 * c, 2 * c + 2);
+export function doubleAct(c) {
+  const lines = duo(c);
   return `<section class="double-act">
-   <div class="between"><h3>Arash &amp; Nima</h3><button class="text" data-action="aside/${duo[0].id}">${icon("Play")} Play both</button></div>
-   ${duo
+   <div class="between"><h3>Nima gets the last word</h3>${playBoth(...lines)}</div>
+   ${lines
      .map(
-       (
-         w,
-         i,
-       ) => `<article class="line ${i ? "you" : ""}">${play(w.id)}<div class="speech"><small>${i ? "Nima" : "Arash"}${compare(w.id)}${correction(w.id)}</small><strong>${esc(w.en)}</strong></div>
-    <div class="translation">${askableLine(w)}${s.roman ? `<small>${esc(w.say)}</small>` : ""}</div>${bookmark(w.id)}</article>`,
+       (w, i) => `<article class="duo-turn ${i ? "nima" : "arash"}">
+     <div class="duo-name">${play(w.id)}<strong>${i ? "Nima" : "Arash"}</strong>
+       <div class="duo-actions">${compare(w.id)}${correction(w.id)}${bookmark(w.id)}</div>
+     </div>
+     <p class="duo-en">${esc(w.en)}</p>
+     ${coachWords(w)}
+    </article>`,
      )
      .join("")}
  </section>`;
 }
+
 function comparison(id) {
   const e = expressions[id];
   const tip = register(id);
-  const informal = example(e.casual, "Arash · " + tip.label);
-  const polite = example(e.polite, "Nima · Polite");
-  return `<div class="manners ${tip.careful ? "caution" : ""}"><strong>Safe to say?</strong> ${esc(tip.advice)}</div>
- <div class="tones">${tip.careful ? polite + informal : informal + polite}</div>
- <p class="coachquote">${esc(e.note)}</p>
- <div class="row"><button class="secondary" data-action="testTone/${id}">${icon("Headphones")} Test my ear</button>${__KETAB_CLOUD__ ? `<button class="secondary" data-action="askArash/tone" aria-haspopup="dialog">${icon("MessageCircle", 17)} Ask Arash</button>` : ""}<button class="text" data-action="ask/${id}">${__KETAB_CLOUD__ ? "ChatGPT voice prompt" : "Practise with Arash"} ${icon("ExternalLink", 17)}</button></div>`;
+  const informal = example(e.casual, tip.label, false);
+  const polite = example(e.polite, "Polite", true);
+  const order = tip.careful ? [e.polite, e.casual] : [e.casual, e.polite];
+  return `<div class="duo-title"><h3>Two ways to say it</h3>${playBoth(...order, "Hear both versions")}</div>
+  <div class="tones">${tip.careful ? polite + informal : informal + polite}</div>
+  <div class="duo-advice">
+   <p><b>Arash</b> ${esc(e.note)}</p>
+   <p class="${tip.careful ? "caution" : ""}"><b>Nima</b> ${esc(tip.advice)}</p>
+  </div>
+  <div class="row"><button class="secondary" data-action="testTone/${id}">${icon("Headphones")} Test my ear</button>${__KETAB_CLOUD__ ? `<button class="secondary" data-action="askArash/tone" aria-haspopup="dialog">${icon("MessageCircle", 17)} Ask Arash</button>` : ""}<button class="text" data-action="ask/${id}">${__KETAB_CLOUD__ ? "ChatGPT voice prompt" : "Practise with Arash"} ${icon("ExternalLink", 17)}</button></div>`;
 }
 
 export function arash(id) {
@@ -57,9 +95,12 @@ export function arash(id) {
   s.street = id;
   save();
   document.querySelector("main").innerHTML = `<div class="wrap arash-page">
-   <div class="intro-coach">${portrait}<div><div class="eyebrow">Tehran · Vancouver</div><h1>Salâm, I’m <em>Arash.</em></h1>
-   <p>My first winter in Vancouver I learned three words for rain. I’ll teach you what I’d say to my friends. Nima will tell you what to say to their parents.</p>
-   <div class="row">${play(intro.id)} ${fa(intro.fa, intro.say)} ${compare(intro.id)}</div></div></div>
+   <div class="intro-coach">${friends}<div><div class="eyebrow">Street Farsi · Tehran to Vancouver</div><h1>Arash <em>&amp; Nima</em></h1>
+   <div class="duo-advice">
+     <p><b>Arash</b> Ryan, I’ll teach you what I’d say to my friends back in Tehran.</p>
+     <p><b>Nima</b> And I’ll tell you which bits to leave out when you meet their parents.</p>
+   </div>
+   <div class="row">${play(intro.id)} ${fa(intro.fa, intro.say)}</div></div></div>
    <div class="coach-grid">
    <section class="paper coach-card">
      <div class="between"><a class="eyebrow" href="#lesson/${id + 1}">Lesson ${num(id + 1)} · ${esc(l.chapter.title)}</a>

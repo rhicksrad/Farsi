@@ -35,6 +35,37 @@ test("six tapes and a separate register pair for every lesson", () => {
     assert.ok(statSync("public/book/foley/" + cue + ".mp3").size > 2000);
 });
 
+test("Read plays each register in the displayed order and shares the chapter exchange with home", async (t) => {
+  globalThis.window = new EventTarget();
+  globalThis.__KETAB_CLOUD__ = false;
+  t.after(() => {
+    delete globalThis.window;
+    delete globalThis.__KETAB_CLOUD__;
+  });
+  const { lessonCoach, duoPreview } = await import("../src/arash.js");
+  const pairs = (html) =>
+    Array.from(
+      html.matchAll(/data-action="aside\/(\d+)" data-next="(\d+)"/g),
+      ([, a, b]) => [+a, +b],
+    );
+  for (const lesson of lessons) {
+    const { id, c } = lesson;
+    const { casual, polite } = expressions[id];
+    const order = [casual.id, polite.id];
+    if (register(id).careful) order.reverse();
+    const exchange = [asides[2 * c].id, asides[2 * c + 1].id];
+    const read = lessonCoach(id);
+    assert.match(read, /<details class="arash-tip" open>/);
+    assert.deepEqual(pairs(read), [order, exchange]);
+    assert.deepEqual(pairs(duoPreview(lesson)), [exchange]);
+    assert.deepEqual(
+      Array.from(read.matchAll(/data-audio="(\d+)"/g), ([, n]) => +n),
+      [...order, ...exchange],
+    );
+    assert.match(read, /data-term=/);
+  }
+});
+
 test("George voices Nima’s Persian lines only", () => {
   const manifest = JSON.parse(readFileSync("scripts/george.json"));
   const mine = [...phrases, ...tapeLines, ...coachLines].filter((w) =>

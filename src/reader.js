@@ -1,3 +1,4 @@
+import { milestone } from "./unlocks.js";
 import { replies } from "./spoken.js";
 import { speakPage, mountSpeaking } from "./speaking.js";
 import { rehearsal } from "./rehearsal.js";
@@ -157,7 +158,8 @@ function activity(id) {
 }
 function finish(id) {
   const l = lessons[id];
-  if (!s.done.includes(id)) s.done.push(id);
+  const first = !s.done.includes(id);
+  if (first) s.done.push(id);
   for (const i of [1, 3]) s.schedule[id * 4 + i] ??= rate(null, false, today());
   delete s.drafts[id];
   save();
@@ -173,7 +175,7 @@ function finish(id) {
     `<img class="recap" src="${plate(l.c)}" alt="">
     <h2>${fa("آفرین!")} &nbsp; Well done.</h2>
     <p>${done} of 5 lessons finished in ${esc(l.chapter.title)}. Both replies are in your review schedule.</p>
-    ${racePanel()}<div class="row">${next ? `<a class="primary" href="#lesson/${next.id + 1}">${esc(next.title)} ${arrow}</a>` : ""}
+    ${milestone(first)}${racePanel()}<div class="row">${next ? `<a class="primary" href="#lesson/${next.id + 1}">${esc(next.title)} ${arrow}</a>` : ""}
     <a class="secondary" href="#tea/${l.c + 1}">Tea with Hossein</a><a class="text" href="#practice">Practice</a></div>`,
   );
 }

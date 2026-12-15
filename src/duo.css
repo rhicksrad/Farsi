@@ -1,0 +1,284 @@
+/* Keep each speaker’s colour even when Nima offers the safer phrase first. */
+.friends,
+.features .duo-preview .friends {
+  --size: 42px;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding-inline: 3px;
+}
+.friends .nima-seal,
+.friends .portrait,
+.features .friends :is(.nima-seal, .portrait),
+.arash-tip summary .friends .portrait {
+  border-radius: 50%;
+  width: var(--size);
+  height: var(--size);
+}
+.friends .nima-seal,
+.features .friends .nima-seal {
+  margin-left: calc(-0.25 * var(--size));
+  display: grid;
+  place-items: center;
+  color: #fff4d8;
+  background: radial-gradient(circle at 45% 28%, #367e79, #054345 75%);
+  font: 580 calc(var(--size) * 0.57) var(--display);
+  outline: 2px solid var(--paper);
+  box-shadow:
+    inset 0 0 0 4px #09494c,
+    inset 0 0 0 5px #deb477;
+}
+.duo-preview {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: clamp(12px, 1.5vw, 21px);
+  background: var(--paper);
+}
+.features .duo-preview a {
+  gap: 15px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 3px;
+  overflow: visible;
+  box-shadow: none;
+}
+.features .duo-preview a svg {
+  color: var(--teal);
+  margin-left: auto;
+}
+.duo-preview a:hover h3 {
+  color: var(--teal);
+}
+.features .duo-preview h3 {
+  padding: 0;
+  margin: 1px 0 0;
+}
+.duo-snippet {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+}
+.duo-snippet p {
+  font-size: 0.94rem;
+  line-height: 1.45;
+  padding: 2px 0;
+}
+.duo-snippet button {
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+}
+.play-duo {
+  min-height: 40px;
+  padding-inline: 12px;
+  border-radius: 22px;
+  background: var(--tint);
+  justify-content: center;
+}
+.duo-advice {
+  margin-block: 16px;
+}
+.duo-advice p,
+.page .duo-advice p {
+  color: var(--ink);
+  line-height: 1.56;
+  font-size: 0.98rem;
+  padding: 3px 0;
+}
+.duo-advice b,
+.duo-snippet b {
+  color: var(--copper);
+  display: inline-block;
+  min-width: 3.25rem;
+}
+.duo-advice p + p b,
+.duo-snippet p + p b {
+  color: var(--teal);
+}
+.duo-snippet p.playing b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.intro-coach .friends {
+  --size: clamp(84px, 9vw, 124px);
+}
+.intro-coach .duo-advice {
+  margin: 7px 0;
+}
+.arash-tip {
+  scroll-margin-top: 14px;
+}
+.arash-tip summary {
+  gap: 12px;
+}
+.arash-tip summary strong {
+  font: 660 1.35rem/1.25 var(--display);
+}
+.arash-tip > .row,
+.coach-card > .row {
+  gap: 7px 14px;
+  flex-wrap: wrap;
+}
+.duo-title,
+.duo-name,
+.duo-actions,
+.double-act .between {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+.duo-title,
+.double-act > .between {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.duo-title h3,
+.double-act h3 {
+  font-size: 1.24rem;
+}
+.tones {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+}
+.tone,
+.duo-turn {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+:is(.tone, .duo-turn).arash {
+  background: var(--sand);
+  --who: var(--copper);
+}
+:is(.tone, .duo-turn).nima {
+  background: var(--tint);
+  --who: var(--teal);
+}
+:is(.tone, .duo-turn):has(.playing) {
+  border-color: var(--who);
+}
+.duo-name .hear {
+  color: var(--who);
+  background: var(--paper);
+}
+.duo-name .hear.playing {
+  color: var(--on);
+  background: var(--solid);
+}
+.duo-name strong {
+  display: block;
+  font:
+    750 1rem/1.2 DM,
+    sans-serif;
+  color: var(--who);
+}
+.duo-name small {
+  display: block;
+  color: var(--quiet);
+}
+.duo-en,
+.page p.duo-en {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.43;
+  font-weight: 530;
+  margin-block: 6px;
+}
+.duo-actions {
+  margin-left: auto;
+  margin-top: auto;
+  gap: 2px;
+}
+.duo-actions .george {
+  min-height: 34px;
+  margin: 0;
+}
+.duo-actions .tool {
+  width: 36px;
+  height: 36px;
+}
+:is(.tone, .duo-turn) > bdi.word-chain {
+  margin: 6px 0 0;
+  display: flex;
+  font-size: 1.32rem;
+}
+.tone .word-link:hover,
+.duo-turn .word-link:hover {
+  background: var(--paper);
+}
+.duo-turn {
+  max-width: 92%;
+  width: fit-content;
+  min-width: min(100%, 310px);
+  border-bottom-left-radius: 3px;
+}
+.duo-turn.nima {
+  margin-top: 9px;
+  margin-left: auto;
+  border-radius: 12px 12px 3px;
+}
+.sp-banter .double-act {
+  margin-top: 0;
+  padding-top: 9px;
+}
+@media (max-width: 920px) {
+  .duo-snippet {
+    grid-template-columns: 1fr;
+  }
+  .duo-snippet button {
+    grid-area: auto;
+    justify-self: start;
+    margin-top: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .intro-coach {
+    display: block;
+  }
+  .intro-coach .friends {
+    --size: 47px;
+    float: left;
+    margin: 4px 14px 12px 0;
+  }
+  .intro-coach .duo-advice {
+    clear: both;
+  }
+  .arash-page .intro-coach .row {
+    margin-left: 0;
+  }
+  .features .duo-preview a,
+  .arash-tip summary {
+    gap: 9px;
+  }
+  .arash-tip,
+  .tone,
+  .duo-turn {
+    padding: 10px;
+  }
+  .duo-turn {
+    min-width: 0;
+    max-width: 100%;
+    width: auto;
+  }
+  .duo-turn .duo-name {
+    gap: 6px;
+  }
+  .duo-name .duo-actions {
+    margin-block: 0;
+  }
+  .arash-tip summary .friends,
+  .features .duo-preview .friends {
+    --size: 35px;
+  }
+  .duo-title h3,
+  .double-act h3 {
+    font-size: 1.12rem;
+  }
+}

@@ -91,7 +91,11 @@ import {wordClip} from './src/word-audio.js';
 import {phrases} from './src/course.js';
 import {syllables} from './src/speech-beats.js';
 import {readFileSync} from 'node:fs';
+import {bonusLines} from './src/bonus-lines.js';
 const terms=new Map();
+for(const {fa,say} of bonusLines)
+  for(const [word,reading] of align(fa,say))
+    terms.set(wordClip(reading),[wordClip(reading),word,reading]);
 for(const [word,reading] of [["میای","miây"],["دومین","dovvomin"]])
   terms.set(wordClip(reading),[wordClip(reading),word,reading]);
 for(const [fa,say] of Object.values(JSON.parse(readFileSync('scripts/book-readings.json'))))
@@ -129,7 +133,7 @@ console.log(JSON.stringify([...terms.values()]));
 def render(row):
     i = row["id"]
     isolated = 480 <= i < 927 or 1264 <= i < 1366
-    v = voices[1 if isolated or i >= 1366 else i%2 if i<480 else (i-927)%2 if 927<=i<975 else 0]
+    v = voices[0 if i>=2000 else 1 if isolated or i >= 1366 else i%2 if i<480 else (i-927)%2 if 927<=i<975 else 0]
     raw = row["say"].lower().replace("«","").replace("»","").strip()
     if raw[-1] not in "?!.":
         raw += "."
@@ -163,6 +167,13 @@ def render(row):
                     "-i","-","-b:a","80k" if isolated else "64k","-y",str(output/f"{i}.mp3")],input=samples.tobytes(),check=True)
     if i%50==0:
         print(i,flush=True)
+
+if "--bonus" in sys.argv:
+    lines = json.loads(subprocess.check_output(["node", "--input-type=module", "-e",
+        "import {bonusLines} from './src/bonus-lines.js'; console.log(JSON.stringify(bonusLines))"]))
+    for row in lines:
+        render(row)
+    sys.exit(0)
 
 manifest = Path("scripts/book-readings.json")
 before = json.loads(manifest.read_text()) if manifest.exists() else {}

@@ -1,5 +1,6 @@
 // Nima models the polished alternative, then delivers each dry rejoinder.
 export const isNima = (n) =>
+  (n >= 2001 && n <= 2029 && n % 2 === 1) ||
   (n >= 976 && n <= 1214 && n % 2 === 0) ||
   (n >= 1217 && n <= 1263 && n % 2 === 1);
 

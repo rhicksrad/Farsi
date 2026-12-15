@@ -40,12 +40,15 @@ function display() {
     if (current === (state.george ? "audio/" : "george/") + el.dataset.compare)
       el.closest(".line")?.classList.add("playing");
   });
-  const aside = document.querySelector("[data-action^='aside/']");
-  if (aside)
-    aside.innerHTML =
-      queue.length && queue[0] >= 1216 && queue[0] < 1264
-        ? icon("Pause") + " Stop"
-        : icon("Play") + " Play both";
+  for (const pair of document.querySelectorAll(".play-duo")) {
+    const active =
+      queue.length === 2 &&
+      +pair.dataset.next === queue[1] &&
+      pair.dataset.action === "aside/" + queue[0];
+    pair.innerHTML = active
+      ? icon("Square", 17) + " Stop"
+      : icon("Play", 17) + " " + pair.dataset.label;
+  }
   const all = document.querySelector("[data-action=listen]");
   if (all)
     all.innerHTML =

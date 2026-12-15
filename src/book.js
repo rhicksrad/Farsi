@@ -1,3 +1,4 @@
+import { shelf, rewards } from "./unlocks.js";
 import { newLines } from "./spoken.js";
 import { teaToday } from "./tea-cards.js";
 import { tea, teaAction, refreshTeaProgress } from "./tea.js";
@@ -7,7 +8,6 @@ import { numbers } from "./numbers.js";
 import { counting, countAction, speedControl, speedClick } from "./counting.js";
 import { preparePack } from "./speech-cache.js";
 import { endpaper } from "./illumination.js";
-import { suggestion } from "./register.js";
 import { racePanel, scoreboard, followRace, syncRace } from "./race.js";
 import { correction, editor, loadVoices } from "./corrections.js";
 import "./book.css";
@@ -15,7 +15,7 @@ import "./studio.css";
 import "./endpapers.css";
 import { tape, exitTape } from "./tape.js";
 import { tapeLines, tracks } from "./tracks.js";
-import { arash, ask, toneQuiz, tuneUp, portrait } from "./arash.js";
+import { arash, ask, toneQuiz, tuneUp, portrait, duoPreview } from "./arash.js";
 import { matchesQuery, contextLink } from "./lookup.js";
 import { coachLines, expressions } from "./expressions.js";
 import { album, albumAction, closeAlbum, privateSite } from "./album.js";
@@ -44,6 +44,7 @@ import { reader, lessonAction, resetLesson, voicePrompt } from "./reader.js";
 import { showMap, askableLine, openMaps } from "./word-map.js";
 import { wordClip } from "./word-audio.js";
 import "./ask.css";
+import "./duo.css";
 
 const $ = (selector) => document.querySelector(selector);
 const main = $("main");
@@ -59,7 +60,7 @@ __KETAB_WORDS__.forEach(([en, fa, say], i) => {
 });
 const nav = [
   ["home", "BookOpen", "Textbook"],
-  ["arash", "MessageCircle", "Arash"],
+  ["arash", "MessageCircle", "Arash &amp; Nima"],
   ["tape", "CassetteTape", "Side B"],
   ["practice", "AudioLines", "Practice"],
   ["phrases", "Bookmark", "Phrasebook"],
@@ -126,7 +127,7 @@ function chrome() {
   document.documentElement.classList.toggle("large", s.large);
   $("header").innerHTML = `<div class="wrap bar">
     <a class="brand" href="#home"><img src="./book/seal.svg" alt="">Ketâb</a>
-    <nav>${nav.map(([path, symbol, name]) => `<a href="#${path}" ${page === path || (path === "home" && ["lesson", "guide", "numbers"].includes(page)) ? 'aria-current="page"' : ""}>${icon(symbol)}<span class="long-name">${name}</span><span class="short-name">${{ home: "Book", phrases: "Phrases" }[path] ?? name}</span>${path === "practice" && due().length ? '<i class="due"></i>' : ""}</a>`).join("")}</nav>
+    <nav>${nav.map(([path, symbol, name]) => `<a href="#${path}${path === "arash" && page === "lesson" ? "/" + (id + 1) : ""}" ${page === path || (path === "home" && ["lesson", "guide", "numbers"].includes(page)) ? 'aria-current="page"' : ""}>${icon(symbol)}<span class="long-name">${name}</span><span class="short-name">${{ home: "Book", phrases: "Phrases" }[path] ?? name}</span>${path === "practice" && due().length ? '<i class="due"></i>' : ""}</a>`).join("")}</nav>
     <div class="actions">${privateSite ? `<button class="ask-arash" data-action="askArash" aria-label="Ask Arash" aria-haspopup="dialog">${portrait}<span>Ask<span class="ask-name"> Arash</span></span></button><a class="tool" title="Private album" aria-label="Private album" href="#album">${icon("Camera")}</a>` : ""}${button("search", "Search", "Search textbook (/)")}${button("night", s.night ? "Sun" : "Moon", s.night ? "Light mode" : "Dark mode")}<i></i><button class="profile" data-action="profile" aria-label="Ryan’s settings and progress" title="Ryan’s settings and progress">R</button></div>
     </div>`;
   $("footer").innerHTML =
@@ -136,7 +137,6 @@ function chrome() {
 function home() {
   const lesson = lessons[nextLesson()];
   const started = s.last !== null;
-  const pick = suggestion(expressions[lesson.id]);
   main.innerHTML = `<section class="hero">
     <div class="wrap"><div class="cover">
       <div class="eyebrow flourish"><i></i>Ryan’s edition<i></i></div>
@@ -149,10 +149,7 @@ function home() {
     </div></div></section>
     <div class="wrap daily-home">${invitations(due().length)}</div>
     <section class="wrap features">
-      <a href="#arash/${lesson.id + 1}" class="guide-intro">${portrait}<div>
-       <div class="eyebrow">Tehran to Vancouver</div><h3>Street Farsi with Arash</h3>
-       <span>${fa(pick.fa, pick.say)}<span class="today-en">${esc(pick.en)}</span></span>
-      </div></a>
+      ${duoPreview(lesson)}
       <a href="#tape" class="tape-intro"><div><div class="eyebrow">${icon("CassetteTape", 17)} Side B</div><h3>Ryan’s mixtape</h3>
       <span>${s.heard.length ? `${s.heard.length} of 6 tracks played` : "Six stories to play and record"}</span></div></a>
     </section>
@@ -182,7 +179,7 @@ function home() {
           </div></a>`;
         })
         .join("")}</div>
-    </section>`;
+    ${shelf()}</section>`;
   $("#volume").onchange = (ev) => {
     volume = +ev.target.value;
     home();
@@ -282,6 +279,7 @@ function guide() {
     <p>Short <b>a</b> as in cat, <b>e</b> as in bed and <b>o</b> as in the start of “go” are usually invisible. Look for <b>â</b> as in father, <b>i</b> as in see and <b>u</b> as in food.</p>
     <p><b>Kh</b> sounds like the ch in Scottish loch. <b>Gh</b> comes from farther back in the throat. <b>Zh</b> is the middle sound of measure. An apostrophe can mark a brief catch. The little link <b>-e</b> or <b>-ye</b> joins words, as in <em>chây-e dâgh</em> (hot tea).</p>
     <p>We practise spoken Iranian Persian. A book might say ${fa("خانه")} (khâne) where a friend says ${fa("خونه")} (khune). Both mean house.</p>
+    <a class="text" href="#arash/${nextLesson() + 1}">Hear Arash &amp; Nima compare casual and polite Farsi ${arrow}</a>
     </div><h2>32 letters</h2><div class="letters" dir="rtl">${alphabet.map((w) => `<button data-action="letter/${w.id - 895}" data-example="${w.id}">${fa(w.letter, w.name)}</button>`).join("")}</div>
     <div class="paper" id="letter"></div>
     ${counting()}
@@ -385,6 +383,7 @@ function profile() {
     "Ryan’s edition",
     `<p>${s.done.length} of 120 lessons complete · ${s.saved.length} saved</p>
     <progress value="${s.done.length}" max="120"></progress>
+    <a href="#rewards" class="reward-link">${icon("Trophy")} Lesson rewards ${arrow}</a>
     ${[
       ["roman", "Show pronunciation"],
       ["george", "Use George for Nima’s Farsi"],
@@ -411,6 +410,7 @@ function refresh() {
   else if (page === "tape") tape(id);
   else if (page === "album") album();
   else if (page === "race") scoreboard(nextLesson());
+  else if (page === "rewards") rewards(id+1);
   else if (page === "lesson") reader(id);
   else if (page === "practice") practice();
   else if (page === "phrases" || page === "search") library();
@@ -429,6 +429,7 @@ function route() {
   let [path, n, activity] = location.hash.slice(1).split("/");
   page = [
     "lesson",
+    "rewards",
     "practice",
     "search",
     "phrases",
@@ -477,7 +478,9 @@ function route() {
               ? "Everyday Farsi"
               : page === "tape"
                 ? "Side B · " + tracks[id].title
-                : page[0].toUpperCase() + page.slice(1)) + " · Ketâb";
+                : page === "arash"
+                  ? "Arash & Nima"
+                  : page[0].toUpperCase() + page.slice(1)) + " · Ketâb";
   window.scrollTo(0, 0);
   if (page === "race" && document.readyState === "complete") syncRace();
   if (page !== "search") main.focus({ preventScroll: true });
@@ -655,7 +658,7 @@ document.addEventListener("click", async (ev) => {
     case "deleteTape":
       return albumAction(action, n, page);
     case "aside":
-      return speak([n, n + 1]);
+      return speak([n, +btn.dataset.next]);
     case "testTone":
       return toneQuiz(n);
     case "toneAnswer":
@@ -772,6 +775,6 @@ route();
 
 loadVoices();
 window.addEventListener("ketab-merged", () => {
-  if (page === "home" || page === "race") refresh();
+  if (["home", "race", "rewards"].includes(page)) refresh();
 });
 followRace();

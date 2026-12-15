@@ -33,7 +33,8 @@ If you change addresses or switch from a browser to a saved app, export a backup
 - [Numbers 0–100](https://rhicksrad.github.io/Farsi/#numbers) shows the digits, spelling and reading. Tap any card to hear or repeat the number, or play the range in order. The speed button works for numbers and letter examples.
 - Ganji voices the isolated practice words, number cards and alphabet examples. They have about 145 ms of quiet before speech. The Vite build groups the 32 examples and each number range into small sound packs. Personal recordings always take priority.
 - The small readings follow the Persian words from right to left. A second, continuous reading runs left to right. Search and typed review accept either form. Try the two tea buttons in lesson 1 to compare [chây](https://en.wiktionary.org/wiki/چای) and [châyi](https://en.wiktionary.org/wiki/چایی).
-- Open **Arash** to compare 120 casual phrases with polite alternatives. Each pair includes a note on where the expression fits. Arash is a fictional young Iranian who moved from Tehran to Vancouver. His friend Nima gets the last word in 24 short exchanges. All lesson dialogue is spoken in Persian. The English translations are for reading.
+- In **Read**, tap **Hear both versions** to compare Arash’s casual phrase with Nima’s polite alternative. Nima goes first when the slang is best kept for close friends. Open **Arash & Nima** to browse all 120 pairs or jump straight to the current lesson’s pair.
+- Arash is a fictional young Iranian who moved from Tehran to Vancouver. His deadpan friend Nima gets the last word in 24 chapter exchanges. Tap **Play both** on the home page, in Read or under **Just for fun** in Speak. All lesson dialogue is spoken in Persian. The English translations are for reading.
 - Arash uses Piper Amir. Nima uses the George voice from Voice Studio with phonetic input. George has an accent. Compare replays Nima’s line with the Iranian Persian model. In the register quiz, both options use the same voice to avoid giving away the answer.
 - **Side B** contains six fictional scenes inspired by family conversations and Ryan’s games. Record any of Ryan’s replies and play My mix, download it as a WAV, or save it in the private edition. Unsaved takes last only on the current track.
 
@@ -106,3 +107,9 @@ The game includes an arcade-style, three-character top-10 scoreboard. Without co
 3. Add the same `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` values to the deployment environment.
 
 Only the public anon key belongs in the browser; never use a service-role key here.
+
+### Lesson rewards
+
+Open **Lesson rewards** below the chapters, from the profile or in a lesson completion message. A distinct finished lesson is worth one point, just as in Book race. Five points unlock three café exchanges and 30 unlock three games exchanges. At 120, the last chapter opens with nine examples of Persian swearing, a guide to how each lands and Nima’s milder versions. Reward audio plays only on request. This is an in-app progress feature. It does not restrict direct access to shipped textbook files.
+
+To regenerate just the extra dialogue use `python scripts/book-audio.py /path/to/piper/models --bonus` and `python scripts/george.py /path/to/kokoro/models --bonus`. Use `--word-maps` with the Piper script for any missing single words.

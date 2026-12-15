@@ -1,0 +1,104 @@
+.prizes,
+.reward-card {
+  margin: 20px 0;
+  padding: clamp(15px, 3vw, 30px);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.prizes .between,
+.reward-card .between,
+.reward-link {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.prizes h2,
+.prizes h3,
+.prizes p,
+.reward-card p {
+  margin: 0;
+}
+.prizes p,
+.reward-card p {
+  color: var(--quiet);
+  margin: 8px 0 0;
+}
+.prizes b,
+.prize span,
+.reward-link,
+.reward-link strong,
+.reward-sound {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.prizes b,
+.prize .eyebrow {
+  color: var(--copper);
+}
+.prize-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  margin-top: 16px;
+}
+.prize {
+  padding: 16px;
+  background: var(--sand);
+  border-radius: 12px;
+}
+.prize h3 {
+  font: 600 1.4rem/1.19 var(--display);
+  margin: 9px 0;
+}
+.prize span:last-child {
+  font-size: 0.91rem;
+}
+.prize.ready,
+.reward-link {
+  background: var(--tint);
+  color: var(--teal);
+}
+.prize.ready:hover,
+.reward-link:hover {
+  outline: 1px solid var(--teal);
+}
+.reward-link {
+  border-radius: 10px;
+  margin: 14px 0;
+  padding: 12px;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+.reward-page .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.reward-line {
+  margin: 10px 0;
+  background: var(--sand);
+  padding: 13px 16px;
+  border-radius: 12px;
+}
+.reward-line + .reward-line {
+  background: var(--tint);
+}
+.reward-sound {
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0;
+}
+.reward-sound bdi {
+  font-size: 1.5rem;
+  color: var(--teal);
+  line-height: 2.2;
+  overflow-wrap: anywhere;
+}
+.reward-sound rt {
+  font-size: 0.9rem;
+}
+.reward-sound .hear {
+  flex: none;
+}

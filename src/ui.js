@@ -1,5 +1,6 @@
 import { align, phonetic } from "./readings.js";
 import {
+  LockKeyhole,
   Network,
   Send,
   Trophy,
@@ -56,6 +57,7 @@ import {
 } from "lucide";
 
 const icons = {
+  LockKeyhole,
   Network,
   Send,
   Trophy,
