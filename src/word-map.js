@@ -1,7 +1,13 @@
 import { align, phonetic } from "./readings.js";
 import { icon, esc, fa } from "./ui.js";
 import { phrases } from "./course.js";
+import { links as first } from "./links-1.js";
+import { links as second } from "./links-2.js";
+import { links as third } from "./links-3.js";
 
+// Only the small translation index is needed before the first tap. The
+// longer grammar notes can still load on demand after playback starts.
+const linkTables = [first, second, third];
 const volumes = [
   () => import("./maps-1.js"),
   () => import("./maps-2.js"),
@@ -18,7 +24,7 @@ export function tokens(w, action, selected, glosses) {
   const tiles = align(w.fa, w.say).map(([word, reading], i) => {
     const sound = phonetic(reading);
     const gloss = glosses?.[i];
-    return `<button type="button" class="word-link" ${action(i)} aria-pressed="${Array.isArray(selected) ? selected.includes(i) : i === selected}" aria-label="${esc([word, sound, gloss].filter(Boolean).join(" · "))}"><ruby>${esc(word)}<rt lang="en" dir="ltr">${esc(sound)}</rt></ruby>${gloss ? ' <span class="meaning" lang="en" dir="ltr">' + esc(gloss) + "</span>" : ""}</button>`;
+    return `<button type="button" class="word-link" ${action(i)} data-term="${esc(reading)}" aria-pressed="${Array.isArray(selected) ? selected.includes(i) : i === selected}" aria-label="${esc([word, sound, gloss].filter(Boolean).join(" · "))}"><ruby>${esc(word)}<rt lang="en" dir="ltr">${esc(sound)}</rt></ruby>${gloss ? ' <span class="meaning" lang="en" dir="ltr">' + esc(gloss) + "</span>" : ""}</button>`;
   });
   return `<bdi lang="fa" dir="rtl" class="word-chain${glosses ? " mapped" : ""}">${tiles.join("")}</bdi>`;
 }
@@ -39,27 +45,36 @@ export function wordToggle(w) {
   return `<button class="word-toggle" data-action="map/${w.id}" aria-expanded="false" aria-controls="why-${w.id}">${icon("Network", 15)} Word map</button>`;
 }
 
+function piece(word, reading) {
+  return `<button type="button" class="word-piece" data-term="${esc(reading)}" title="Play Persian">${fa(word, reading)}</button>`;
+}
+
+function contrastWords(text, reading) {
+  const words = align(text, reading).map((pair) => piece(...pair));
+  return '<bdi dir="rtl">' + words.join(" ") + "</bdi>";
+}
+
 function contrast(i) {
   if (i === 2)
     return (
       "The formal ending -eed often becomes -een in conversation. With a close friend, try " +
-      fa("میای؟", "miây") +
+      contrastWords("میای؟", "miây") +
       " The question stays the same. Only the relationship changes."
     );
   if (i === 3)
     return (
       "Someone at the door already knows the place. You can drop “here” and simply ask " +
-      fa("اولین باره؟", "avvalin bâre")
+      contrastWords("اولین باره؟", "avvalin bâre")
     );
   if (i === 0)
     return (
       "Swap “first” for “second” with " +
-      fa("دومین باره", "dovvomin bâre") +
+      contrastWords("دومین باره", "dovvomin bâre") +
       " and you get “It’s the second time.”"
     );
   return (
     "Try " +
-    fa("اولین باره؟", "avvalin bâre") +
+    contrastWords("اولین باره؟", "avvalin bâre") +
     " on its own. It already means “Is it the first time?” The rest tells us what’s happening for the first time."
   );
 }
@@ -72,7 +87,7 @@ export function teaching(w, i, map, chat = false) {
     ?.split(/\s+\+\s+/)
     .map((bit) => "<span>" + esc(bit) + "</span>")
     .join("<b>+</b>");
-  const focus = `<div class="word-parts">${fa(word, sound)}<span aria-hidden="true">=</span>${bits || "<span>" + esc(glosses[i]) + "</span>"}</div>`;
+  const focus = `<button type="button" class="word-parts" data-term="${esc(sound)}" title="Play Persian">${fa(word, sound)}<span aria-hidden="true">=</span>${bits || "<span>" + esc(glosses[i]) + "</span>"}</button>`;
   return (
     focus +
     '<div class="why-line"><h4>Why it works</h4><p>' +
@@ -89,24 +104,28 @@ export function teaching(w, i, map, chat = false) {
 // One code per English token. Each digit points to a Persian token in
 // reading order, starting at 1. "0" indicates an implicit meaning. Multiple
 // digits represent a shared construction such as meyl + daarin.
-export async function connections(id) {
-  const { links } = await volumes[Math.floor(id / 160)]();
-  return links[id % 160]
+export function connections(id) {
+  return linkTables[Math.floor(id / 160)][id % 160]
     .split(" ")
     .map((code) =>
       code === "0" ? [] : [...code].map((d) => parseInt(d, 36) - 1),
     );
 }
 
-export const englishWords = (w, highlighted = []) =>
-  w.en
+export function englishWords(w, highlighted = []) {
+  const links = connections(w.id);
+  const pairs = align(w.fa, w.say);
+  return w.en
     .trim()
     .split(/\s+/)
-    .map(
-      (word, i) =>
-        `<button class="english-word" data-action="map/${w.id}-e${i}" aria-pressed="${highlighted.includes(i)}">${esc(word)}</button>`,
-    )
+    .map((word, i) => {
+      const group = links[i];
+      const target =
+        group.length === 1 ? ` data-term="${esc(pairs[group[0]][1])}"` : "";
+      return `<button class="english-word" data-action="map/${w.id}-e${i}"${target} aria-pressed="${highlighted.includes(i)}">${esc(word)}</button>`;
+    })
     .join(" ");
+}
 
 export function openMaps(open = true) {
   const buttons = document.querySelectorAll(".word-toggle");
@@ -119,7 +138,7 @@ export function openMaps(open = true) {
 function combination(w, selected, highlighted) {
   const en = w.en.trim().split(/\s+/);
   const pairs = align(w.fa, w.say);
-  const pieces = selected.map((i) => fa(...pairs[i])).join(" + ");
+  const pieces = selected.map((i) => piece(...pairs[i])).join(" + ");
   const meaning = highlighted.map((i) => esc(en[i])).join(" ");
   return (
     '<div class="together"><span dir="rtl">' +
@@ -161,7 +180,8 @@ export async function showMap(button, code, scroll = false) {
         ?.focus({ preventScroll: true });
   };
   if (choice === undefined && !panel.hidden) return render(linkedLine(w), "");
-  const [map, links] = await Promise.all([explanation(id), connections(id)]);
+  const map = await explanation(id);
+  const links = connections(id);
   if (!card.isConnected || state !== panel.dataset.change) return;
   const english = choice?.startsWith("e") ? Number(choice.slice(1)) : null;
   const fallback = id === 6 ? 1 : Number(Object.keys(map.parts)[0] ?? 0);

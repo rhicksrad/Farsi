@@ -78,6 +78,44 @@ def standalone(v, line):
     return np.pad(core, (round(22.05*145)-(voiced[0]-start),
                          round(22.05*105)-(end-1-voiced[-1])))
 
+# Generate only offline map words when requested. Optional partition arguments
+# let multiple local renderers share the work without changing the lesson audio.
+if "--word-maps" in sys.argv:
+    args = sys.argv[sys.argv.index("--word-maps")+1:]
+    partition, count = map(int, args) if args else (0, 1)
+    if not 0 <= partition < count:
+        raise ValueError("Expected a zero-based partition and positive count")
+    rows = json.loads(subprocess.check_output(["node","--input-type=module","-e","""
+import {align} from './src/readings.js';
+import {wordClip} from './src/word-audio.js';
+import {readFileSync} from 'node:fs';
+const terms=new Map();
+for(const [word,reading] of [["میای","miây"],["دومین","dovvomin"]])
+  terms.set(wordClip(reading),[wordClip(reading),word,reading]);
+for(const [fa,say] of Object.values(JSON.parse(readFileSync('scripts/book-readings.json'))))
+  for(const [word,reading] of align(fa,say)){
+    const key=wordClip(reading);
+    if(!terms.has(key)) terms.set(key,[key,word,reading]);
+  }
+console.log(JSON.stringify([...terms.values()]));
+"""]))
+    v = voices[1]
+    for n, (path, word, reading) in enumerate(rows[partition::count]):
+        dest = Path("public/book") / (path + ".mp3")
+        if dest.exists():
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        guess = "".join("".join(part) for part in v.phonemize(word)).strip(".,?! ")
+        samples = standalone(v, phone(reading, guess) + ".")
+        temp = dest.with_suffix(".part.mp3")
+        subprocess.run(["ffmpeg","-loglevel","error","-f","s16le","-ar","22050",
+                        "-ac","1","-i","-","-b:a","64k","-y",str(temp)],
+                       input=(samples*27500).astype("<i2").tobytes(),check=True)
+        temp.replace(dest)
+        if n%100==0:
+            print(partition, n, reading, flush=True)
+    sys.exit(0)
+
 def render(row):
     i = row["id"]
     isolated = 480 <= i < 927 or 1264 <= i < 1366

@@ -1,6 +1,7 @@
 import { esc, icon, play } from "./ui.js";
 import { portrait } from "./arash.js";
 import { silence } from "./media.js";
+import { align } from "./readings.js";
 import { tokens, explanation, teaching, connections } from "./word-map.js";
 import {
   topicFor,
@@ -114,15 +115,16 @@ const errors = {
 
 function exampleMarkup(e, turn, n, rows) {
   const sounds = e.say.trim().split(/\s+/);
+  const audio = rows.find((w) => w?.fa === e.fa && w.en === e.en);
+  const recorded = audio ? align(audio.fa, audio.say) : [];
   const line = e.fa
     .trim()
     .split(/\s+/)
     .map(
       (word, i) =>
-        `<button type="button" class="word-link" data-example-word="${turn}-${n}-${i}" title="Ask about this word"><ruby>${esc(word)}<rt lang="en" dir="ltr">${esc(sounds[i])}</rt></ruby></button>`,
+        `<button type="button" class="word-link" data-example-word="${turn}-${n}-${i}"${recorded[i] ? ' data-term="' + esc(recorded[i][1]) + '"' : ""} title="Ask about this word"><ruby>${esc(word)}<rt lang="en" dir="ltr">${esc(sounds[i])}</rt></ruby></button>`,
     )
     .join("");
-  const audio = rows.find((w) => w?.fa === e.fa && w.en === e.en);
   return `<div class="ask-example"><bdi lang="fa" dir="rtl" class="word-chain">${line}</bdi><div>${audio ? play(audio.id) : ""}${esc(e.en)}</div></div>`;
 }
 
@@ -168,7 +170,7 @@ export function openTutor(args) {
     $("[data-clear]").hidden = !!busy || !thread.length;
     sheet
       .querySelectorAll(
-        "select, [data-word-index], [data-quick], [data-example-word], [data-reply]",
+        'select, [data-word-index="all"], [data-quick], [data-example-word], [data-reply]',
       )
       .forEach((el) => (el.disabled = !!busy));
   }
@@ -222,7 +224,7 @@ export function openTutor(args) {
             ? '<button data-word-index="all" class="whole-line">' +
               icon("X", 14) +
               " Whole line</button>"
-            : "<small>Tap a word to focus on it</small>");
+            : "<small>Tap a word to hear it and ask about it</small>");
         if (map) {
           $(".ask-analysis").innerHTML = subject.word
             ? teaching(w, word, map, true)
@@ -427,7 +429,7 @@ export function openTutor(args) {
   viewport?.addEventListener("resize", size);
   viewport?.addEventListener("scroll", size);
   size();
-  silence();
+  if (!args.keepWordAudio) silence();
   sheet.showModal();
   if (thread.length) scroll.scrollTop = scroll.scrollHeight;
   check = new AbortController();

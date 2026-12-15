@@ -42,6 +42,7 @@ import {
 } from "./media.js";
 import { reader, lessonAction, resetLesson, voicePrompt } from "./reader.js";
 import { showMap, askableLine, openMaps } from "./word-map.js";
+import { wordClip } from "./word-audio.js";
 import "./ask.css";
 
 const $ = (selector) => document.querySelector(selector);
@@ -79,20 +80,20 @@ let page,
   query = "",
   noteTimer;
 const link = (i) => "#lesson/" + (i + 1);
-async function askArash(mode) {
+const micInUse = () =>
+  isRecording() ||
+  !!document.querySelector(
+    '[data-deck="mic"].live, [data-deck="mic"]:disabled',
+  );
+async function askArash(mode, keepWordAudio = false) {
   if (!privateSite || dialog.open) return;
   const route = location.hash;
   try {
     const { openTutor } = await import("./live-tutor.js");
     if (location.hash !== route || dialog.open) return;
-    if (
-      isRecording() ||
-      document.querySelector(
-        '[data-deck="mic"].live, [data-deck="mic"]:disabled',
-      )
-    )
+    if (micInUse())
       return toast("Finish your recording first, then ask Arash.");
-    openTutor({ page, id, rows, mode });
+    openTutor({ page, id, rows, mode, keepWordAudio });
   } catch {
     toast("Couldn’t open Arash. Check your connection and try again.");
   }
@@ -613,6 +614,16 @@ document.addEventListener("keydown", (ev) => {
   }
   if (ev.key === "Escape") silence();
 });
+// Start on the user's tap, before the tutor replaces the selected tile or
+// the map loads its notes. Programmatic map opens have no word target.
+document.addEventListener(
+  "click",
+  (ev) => {
+    const sound = ev.target.closest("[data-term]")?.dataset.term;
+    if (sound && !micInUse()) speak(wordClip(sound), false, true);
+  },
+  true,
+);
 document.addEventListener("click", async (ev) => {
   const voice = ev.target.closest("[data-compare]");
   if (voice)
@@ -634,7 +645,7 @@ document.addEventListener("click", async (ev) => {
         toast("Couldn’t load the word map. Try again."),
       );
     case "askArash":
-      return askArash(arg);
+      return askArash(arg, btn.hasAttribute("data-term"));
     case "cueWord":
     case "hearAnswer":
     case "hearBoth":
