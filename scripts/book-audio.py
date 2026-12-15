@@ -78,7 +78,7 @@ def standalone(v, line):
     return np.pad(core, (round(22.05*145)-(voiced[0]-start),
                          round(22.05*105)-(end-1-voiced[-1])))
 
-# Generate only offline map words when requested. Optional partition arguments
+# Generate offline words and syllables when requested. Optional partition arguments
 # let multiple local renderers share the work without changing the lesson audio.
 if "--word-maps" in sys.argv:
     args = sys.argv[sys.argv.index("--word-maps")+1:]
@@ -88,6 +88,8 @@ if "--word-maps" in sys.argv:
     rows = json.loads(subprocess.check_output(["node","--input-type=module","-e","""
 import {align} from './src/readings.js';
 import {wordClip} from './src/word-audio.js';
+import {phrases} from './src/course.js';
+import {syllables} from './src/speech-beats.js';
 import {readFileSync} from 'node:fs';
 const terms=new Map();
 for(const [word,reading] of [["میای","miây"],["دومین","dovvomin"]])
@@ -97,6 +99,14 @@ for(const [fa,say] of Object.values(JSON.parse(readFileSync('scripts/book-readin
     const key=wordClip(reading);
     if(!terms.has(key)) terms.set(key,[key,word,reading]);
   }
+// Reuse a recorded word when its reading is also a syllable. For new
+// pieces the spelling alone would be ambiguous, so use only the reading.
+for(const {fa,say} of phrases)
+  for(const [,reading] of align(fa,say))
+    for(const part of syllables(reading)){
+      const key=wordClip(part);
+      if(!terms.has(key)) terms.set(key,[key,null,part]);
+    }
 console.log(JSON.stringify([...terms.values()]));
 """]))
     v = voices[1]
@@ -105,7 +115,7 @@ console.log(JSON.stringify([...terms.values()]));
         if dest.exists():
             continue
         dest.parent.mkdir(parents=True, exist_ok=True)
-        guess = "".join("".join(part) for part in v.phonemize(word)).strip(".,?! ")
+        guess = "".join("".join(part) for part in v.phonemize(word)).strip(".,?! ") if word else ""
         samples = standalone(v, phone(reading, guess) + ".")
         temp = dest.with_suffix(".part.mp3")
         subprocess.run(["ffmpeg","-loglevel","error","-f","s16le","-ar","22050",

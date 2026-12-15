@@ -1,4 +1,5 @@
 import { replies } from "./spoken.js";
+import { speakPage, mountSpeaking } from "./speaking.js";
 import { rehearsal } from "./rehearsal.js";
 import { scene } from "./illumination.js";
 import { racePanel, syncRace } from "./race.js";
@@ -29,11 +30,10 @@ import { speak, silence, release, prepareWord } from "./media.js";
 // CSS resolves image URLs relative to the built stylesheet in assets/.
 const paintings = new URL("./book/scenes/", document.baseURI).href;
 const steps = ["Read", "Listen", "Build", "Speak"];
-let options, listening, order, mistakes, correct, revealed, hint;
+let options, listening, order, mistakes, correct, hint;
 export function resetLesson() {
   listening = options = order = null;
   mistakes = [];
-  revealed = [];
   correct = hint = false;
 }
 const get = (id) => (s.drafts[id] ??= { step: 0, picks: [] });
@@ -56,30 +56,19 @@ function chapterMenu(l) {
   <div class="between">${l.c ? `<a href="#lesson/${l.c * 5 - 4}">${icon("ChevronLeft", 16)} Chapter ${l.c}</a>` : "<span></span>"}${l.c < 23 ? `<a href="#lesson/${l.c * 5 + 6}">Chapter ${l.c + 2} ${icon("ChevronRight", 16)}</a>` : ""}</div>
   </aside>`;
 }
-function line(w, hide = false) {
+function line(w) {
   return `<article class="line ${w.id % 2 ? "you" : ""}">${play(w.id)}
-  <div class="speech"><small>${w.id % 2 ? "You" : "Arash" + compare(w.id)}${correction(w.id)}</small><strong>${hide ? esc(w.en) : englishWords(w)}</strong>${hide ? "" : wordToggle(w)}</div>
-  <div class="translation">${
-    hide
-      ? `<button class="text" data-action="model/${w.id}">Show model ${icon("Eye")}</button>`
-      : linkedLine(w) + (s.roman ? `<small>${esc(w.say)}</small>` : "")
-  }</div>
-  ${hide ? "" : '<div class="word-detail" id="why-' + w.id + '" hidden></div>'}
+  <div class="speech"><small>${w.id % 2 ? "You" : "Arash" + compare(w.id)}${correction(w.id)}</small><strong>${englishWords(w)}</strong>${wordToggle(w)}</div>
+  <div class="translation">${linkedLine(w)}${s.roman ? `<small>${esc(w.say)}</small>` : ""}</div>
+  <div class="word-detail" id="why-${w.id}" hidden></div>
   ${bookmark(w.id)}</article>`;
-}
-function transcript(l, role = false) {
-  return l.lines
-    .map((_, i) =>
-      line(phrase(l.id, i), role && i % 2 && !revealed.includes(l.id * 4 + i)),
-    )
-    .join("");
 }
 function read(l) {
   return `<div class="between listenbar"><span>Conversation</span>
     ${privateSite ? `<button class="ask-line" data-action="askArash" aria-haspopup="dialog">${icon("MessageCircle", 17)} Ask Arash</button>` : ""}
     <button data-action="listen">${icon("Play")} Listen</button></div>
     <div class="map-bar"><span>Tap a word to hear it</span><button role="switch" aria-checked="${s.showWordMaps}" data-action="mapMode">Always show maps <i></i></button></div>
-    ${transcript(l)}
+    ${l.lines.map((_, i) => line(phrase(l.id, i))).join("")}
     ${l.id === 0 ? `<div class="tea-pair"><div><strong>That extra “ee”</strong><p>Both mean tea. Listen to the ending you hear in the café.</p></div><div class="row">${play(488)}${fa("چای")} ${play(1264)}${fa("چایی")}</div></div>` : ""}
     ${lessonCoach(l.id)}
     <div class="note"><h4>${icon("Lightbulb")} Language note</h4>${annotated(l.note)}</div>
@@ -125,15 +114,7 @@ function build(l, d) {
     <div class="tiles" dir="rtl">${order.map((i) => `<button data-action="pick/${i}" ${d.picks.includes(i) ? "disabled" : ""}>${fa(parts[i], sounds[i][1])}</button>`).join("")}</div>
     <div class="between"><button class="text" data-action="clear">${icon("RotateCcw", 16)} Reset</button><button class="text" data-action="hint">${icon("Eye")} ${hint ? "Hide" : "Show"} pronunciation</button></div>
     ${hint || ok ? `<p>${esc(w.say)}</p>` : ""}
-    <div role="status">${ok ? `<div class="note">${icon("Check")} You matched the model. ${fa(w.fa, w.say)}</div><div class="end">${primary("step/3", "Take your part")}</div>` : full ? "<p>That order differs from the model. Listen once more and rearrange the words.</p>" : ""}</div>`;
-}
-function speakPage(l) {
-  return `<h3>Take your part</h3><p>Listen to your partner and say each reply aloud before checking the model.</p>
-  ${transcript(l, true)}
-  ${rehearsal(replies[l.id], l.challenge, "Change the scene")}
-  <div class="row">${privateSite ? `<button class="secondary" data-action="askArash/reply" aria-haspopup="dialog">${icon("MessageCircle")} Ask Arash</button>` : ""}<button class="secondary" data-action="duet/0">${icon("Languages")} Study together</button>
-  <button class="secondary" data-action="voice">Practise in ChatGPT ${icon("ArrowUpRight")}</button></div>
-    <div class="end">${primary("finish", "Finish lesson")}</div>`;
+    <div role="status">${ok ? `<div class="note">${icon("Check")} You matched the model. ${fa(w.fa, w.say)}</div><div class="end">${primary("step/3", "Say your reply")}</div>` : full ? "<p>That order differs from the model. Listen once more and rearrange the words.</p>" : ""}</div>`;
 }
 export function reader(id) {
   const l = lessons[id],
@@ -153,9 +134,6 @@ export function reader(id) {
     <h1>${esc(l.title)}</h1></div>
     <div class="tabs stages">${steps.map((stage, j) => `<button class="${j === d.step ? "selected" : ""}" data-action="step/${j}">${stage}</button>`).join("")}</div>
     <div id="activity"></div>
-    <details class="jot" ${s.notes[id] ? "open" : ""}><summary>${icon("NotebookPen")} Lesson notes ${icon("ChevronDown", 16)}</summary>
-    <textarea id="note" dir="auto" aria-label="Lesson notes" placeholder="A phrase to remember…">${esc(s.notes[id] ?? "")}</textarea>
-    <small id="saved">Saved locally</small></details>
     </section></div>`;
   chapterPhoto(l.c);
   for (let i = 0; i < 4; i++) prepareWord(id * 4 + i);
@@ -175,6 +153,7 @@ function activity(id) {
     speakPage,
   ][d.step](lessons[id], d);
   if (s.showWordMaps && d.step === 0) openMaps();
+  if (d.step === 3) mountSpeaking();
 }
 function finish(id) {
   const l = lessons[id];
@@ -203,7 +182,7 @@ export function voicePrompt(id) {
   const text = `You are Arash, my fictional 26-year-old friend from Tehran who lives in Vancouver. I’m Ryan, an English-speaking game developer. Give me one chance to practise “${expressions[id].casual.fa}” and contrast it with “${expressions[id].polite.fa}”. Give me five minutes of patient spoken practice in this scene: ${l.chapter.aim} Start in Persian with your first line. Wait for my reply after every turn. Keep your turns short. Use Farsi for speech. Put English hints and word-by-word phonetic spellings on screen. Point out overly familiar phrasing and let me retry. Accept natural alternatives. Here is the model:\n${l.lines.map(([en, p], i) => `${i % 2 ? "Me" : "Partner"}: ${p} (${en})`).join("\n")}\nFor a second round, ask me to do this: ${l.challenge} When I say finish or تمام, give me one useful correction and one natural expression in Persian, romanization and English.`;
   openDialog(
     "Practise in ChatGPT",
-    `<p>Copy this prompt, open ChatGPT and paste it into a conversation. You can switch to voice there. No recordings or notes are sent by this page.</p>
+    `<p>Copy this prompt, open ChatGPT and paste it into a conversation. You can switch to voice there. Recordings stay on this page.</p>
     <textarea readonly id="prompt">${esc(text)}</textarea><div class="row"><button class="primary" data-action="copy">${icon("ClipboardCopy")} Copy prompt</button>
     <a class="secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ${icon("ExternalLink")}</a></div>`,
   );
@@ -239,12 +218,6 @@ export function lessonAction(action, n, id) {
     );
   }
   silence();
-  if (action === "model") {
-    revealed.push(n);
-    const el = document.querySelector(`[data-action="model/${n}"]`);
-    el.closest("article").outerHTML = line(phrases[n]);
-    return;
-  }
   if (action === "pattern" || action === "answer")
     return pattern(l.c, action === "answer" ? n : -1);
   if (action === "duet" || action === "duetcheck")
@@ -255,19 +228,52 @@ export function lessonAction(action, n, id) {
     document.querySelector(".rate").textContent = s.slow ? "0.75×" : "1×";
     return;
   }
+  if (action === "roman") {
+    s.roman = !s.roman;
+    document.documentElement.classList.toggle("script-only", !s.roman);
+    save();
+    if (d.step !== 3) return reader(id);
+    const toggle = document.querySelector('[data-action="roman"]');
+    toggle.classList.toggle("active", s.roman);
+    toggle.innerHTML = icon(s.roman ? "Eye" : "EyeOff", 20);
+    return;
+  }
+  if (
+    action === "reply" &&
+    document.querySelector(".speaking") &&
+    n === (d.reply ?? 0)
+  )
+    return;
   release();
   switch (action) {
+    case "changeScene": {
+      const challenge = replies[id];
+      const el = document.querySelector("#activity");
+      el.innerHTML = `<button class="text" data-action="reply/${d.reply ?? 0}">${icon("RotateCcw", 16)} Back to speaking practice</button>
+      ${rehearsal(challenge, l.challenge, "Change the scene · Optional")}
+      <div class="between">
+      ${privateSite ? `<button class="text" data-action="askArash/${challenge.id}-all" aria-haspopup="dialog">${icon("MessageCircle", 17)} Ask Arash</button>` : ""}
+      ${primary("finish", "Finish lesson")}</div>`;
+      el.scrollIntoView({ block: "start" });
+      el.querySelector("button").focus({ preventScroll: true });
+      return;
+    }
+    case "reply":
+      if (n === 1) d.reply = 1;
+      else delete d.reply;
+      save();
+      activity(id);
+      document.querySelector(".speaking h3").focus({ preventScroll: true });
+      document.querySelector(".stages").scrollIntoView({ block: "start" });
+      return;
     case "step":
+      if (d.step === 2 && n === 3) delete d.reply;
       d.step = n;
       save();
       reader(id);
-      document.querySelector(".page").scrollIntoView({ block: "start" });
-      return;
-    case "roman":
-      s.roman = !s.roman;
-      document.documentElement.classList.toggle("script-only", !s.roman);
-      save();
-      reader(id);
+      document
+        .querySelector(n === 3 ? ".stages" : ".page")
+        .scrollIntoView({ block: "start" });
       return;
     case "another":
       listening.shift();

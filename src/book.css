@@ -898,11 +898,6 @@ aside .between {
   justify-content: flex-end;
   margin: 26px 0;
 }
-.jot {
-  border-top: 1px solid var(--line);
-  padding: 18px 0;
-  margin-top: 2rem;
-}
 summary {
   list-style: none;
   cursor: pointer;
@@ -919,9 +914,6 @@ summary svg:last-child {
 }
 details[open] summary svg:last-child {
   transform: rotate(180deg);
-}
-.jot small {
-  color: var(--quiet);
 }
 textarea,
 .input,
@@ -1153,18 +1145,6 @@ textarea {
 .empty .secondary,
 .more {
   margin: 1.5rem auto 0;
-}
-.memo {
-  display: block;
-  margin-top: 16px;
-}
-.memo:hover {
-  border-color: var(--teal);
-}
-.memo p {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  margin-top: 10px;
 }
 dialog {
   background: var(--paper);

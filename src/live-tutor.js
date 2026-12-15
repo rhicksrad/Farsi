@@ -65,7 +65,8 @@ function courseSelection({ page, id, rows, mode }) {
     ? mode.split("-").map(Number)
     : [];
   const response = find(".rehearsal");
-  let selected = target ?? Number(response?.dataset.word);
+  let selected =
+    target ?? Number(response?.dataset.word ?? find(".speaking")?.dataset.line);
   if (page === "numbers" || page === "guide")
     selected =
       target ??

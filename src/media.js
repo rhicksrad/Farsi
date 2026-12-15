@@ -6,6 +6,7 @@ import { icon } from "./ui.js";
 let run = 0,
   track,
   current,
+  gap,
   queue = [];
 export function prepareWord(id) {
   prepareClip(audioSource(id));
@@ -62,6 +63,7 @@ function clearTrack() {
 }
 function stopModel() {
   run++;
+  clearTimeout(gap);
   document.dispatchEvent(new Event("ketab-stop"));
   clearTrack();
   current = null;
@@ -72,7 +74,9 @@ export function silence() {
   stopModel();
   document.querySelector("#replay audio")?.pause();
 }
-export function speak(ids, model = false, replay = false, onEnd) {
+// A speaking exercise can request a gap between clips. Keep the same audio
+// element and cancellation token so interrupting a pause also stops the queue.
+export function speak(ids, model = false, replay = false, onEnd, pace) {
   const stop =
     !replay && (Array.isArray(ids) ? queue[0] === ids[0] : current === ids);
   silence();
@@ -83,6 +87,7 @@ export function speak(ids, model = false, replay = false, onEnd) {
   function next(i) {
     if (i > 0) clearTrack();
     current = queue.length ? queue[i] : ids;
+    pace?.start(i);
     const path =
       typeof current === "number"
         ? audioSource(current, model)
@@ -97,8 +102,13 @@ export function speak(ids, model = false, replay = false, onEnd) {
       track.playbackRate = speed;
       track.onended = () => {
         if (run !== token) return;
-        if (i + 1 < queue.length) next(i + 1);
-        else {
+        if (i + 1 < queue.length) {
+          const wait = pace?.pause(i, track.duration / speed);
+          if (!wait) return next(i + 1);
+          gap = setTimeout(() => {
+            if (token === run) next(i + 1);
+          }, wait);
+        } else {
           silence();
           onEnd?.();
         }
@@ -118,6 +128,16 @@ export function speak(ids, model = false, replay = false, onEnd) {
   }
   next(0);
 }
+export function compareTake(id) {
+  const audio = document.querySelector("#replay audio");
+  if (!audio) return;
+  speak(id, false, true, () => {
+    if (!audio.isConnected) return;
+    audio.currentTime = 0;
+    audio.play().catch(() => audio.focus());
+  });
+}
+
 let recording,
   url,
   session = 0;
@@ -127,8 +147,15 @@ export function release() {
   session++;
   recording?.stream.getTracks().forEach((t) => t.stop());
   recording = null;
+  const button = document.querySelector('[data-action="record"]');
+  if (button) {
+    button.disabled = false;
+    button.innerHTML = icon("Mic", 18) + " Record yourself";
+  }
   if (url) {
-    document.querySelector("#replay audio")?.pause();
+    const host = document.querySelector("#replay");
+    host?.querySelector("audio")?.pause();
+    host?.replaceChildren();
     URL.revokeObjectURL(url);
   }
   url = null;
@@ -179,7 +206,7 @@ export async function record(btn) {
     release();
     toast("Microphone unavailable. You can still practise aloud.");
   } finally {
-    btn.disabled = false;
+    if (token === session) btn.disabled = false;
   }
 }
 

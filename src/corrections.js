@@ -42,9 +42,9 @@ function updateBadges() {
     el.title = active ? "Manage my recording" : "Correct pronunciation";
   });
 }
-export function correction(n) {
+export function correction(n, label = "") {
   if (!__KETAB_CLOUD__) return "";
-  return `<button class="correct ${custom.has(n) ? "custom" : ""}" data-action="correct/${n}" title="${custom.has(n) ? "Manage my recording" : "Correct pronunciation"}" aria-label="Correct pronunciation">${icon("Mic", 14)}</button>`;
+  return `<button class="correct ${custom.has(n) ? "custom" : ""}" data-action="correct/${n}" title="${custom.has(n) ? "Manage my recording" : "Correct pronunciation"}" aria-label="Correct pronunciation">${icon("Mic", 14)}${esc(label)}</button>`;
 }
 
 export function editor(word) {

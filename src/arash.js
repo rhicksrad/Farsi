@@ -134,7 +134,7 @@ export function ask(id) {
   const text = `Be Arash, my fictional 26-year-old Iranian friend from Tehran now living in Vancouver. I'm Ryan, an English-speaking game developer learning conversational Iranian Farsi. Coach me with warmth, quick wit and realistic Tehrani slang. Take the role of someone in this scene: ${lessons[id].chapter.aim} Give me only one short spoken Persian turn at a time and wait. Help me use “${casual.fa}” (${casual.say}, ${casual.en}) with a friend, then switch the situation so “${polite.fa}” (${polite.say}, ${polite.en}) fits. ${note} Register advice: ${register(id).advice} ${focus.length ? "Work in one of these phrases I missed: " + focus.map((n) => expressions[Math.floor((n - 975) / 2)][n % 2 ? "casual" : "polite"].fa).join(" / ") + "." : ""} Speak only in Farsi. Write English hints and word-by-word phonetic spellings on screen. Tell me if the register is off and let me retry. When I say finish, give me one correction and a useful reply in Persian, romanization and English.`;
   openDialog(
     "Talk with Arash",
-    `<p>Copy this role-play into ChatGPT and switch to voice there. It includes the lesson and up to three phrases to revisit. Your notes, photos and audio stay out of the prompt.</p>
+    `<p>Copy this role-play into ChatGPT and switch to voice there. It includes the lesson and up to three phrases to revisit. Your photos and recordings stay private.</p>
     <textarea readonly id="prompt">${esc(text)}</textarea><div class="row"><button class="primary" data-action="copy">${icon("ClipboardCopy")} Copy prompt</button><a class="secondary" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/">Open ChatGPT ${icon("ExternalLink")}</a></div>`,
   );
 }

@@ -63,7 +63,6 @@ const nav = [
   ["tape", "CassetteTape", "Side B"],
   ["practice", "AudioLines", "Practice"],
   ["phrases", "Bookmark", "Phrasebook"],
-  ["notes", "NotebookPen", "Notebook"],
 ];
 const volumes = [
   "All chapters",
@@ -77,8 +76,7 @@ let page,
   limit,
   filter,
   review,
-  query = "",
-  noteTimer;
+  query = "";
 const link = (i) => "#lesson/" + (i + 1);
 const micInUse = () =>
   isRecording() ||
@@ -128,7 +126,7 @@ function chrome() {
   document.documentElement.classList.toggle("large", s.large);
   $("header").innerHTML = `<div class="wrap bar">
     <a class="brand" href="#home"><img src="./book/seal.svg" alt="">Ketâb</a>
-    <nav>${nav.map(([path, symbol, name]) => `<a href="#${path}" ${page === path || (path === "home" && ["lesson", "guide", "numbers"].includes(page)) ? 'aria-current="page"' : ""}>${icon(symbol)}<span class="long-name">${name}</span><span class="short-name">${{ home: "Book", phrases: "Phrases", notes: "Notes" }[path] ?? name}</span>${path === "practice" && due().length ? '<i class="due"></i>' : ""}</a>`).join("")}</nav>
+    <nav>${nav.map(([path, symbol, name]) => `<a href="#${path}" ${page === path || (path === "home" && ["lesson", "guide", "numbers"].includes(page)) ? 'aria-current="page"' : ""}>${icon(symbol)}<span class="long-name">${name}</span><span class="short-name">${{ home: "Book", phrases: "Phrases" }[path] ?? name}</span>${path === "practice" && due().length ? '<i class="due"></i>' : ""}</a>`).join("")}</nav>
     <div class="actions">${privateSite ? `<button class="ask-arash" data-action="askArash" aria-label="Ask Arash" aria-haspopup="dialog">${portrait}<span>Ask<span class="ask-name"> Arash</span></span></button><a class="tool" title="Private album" aria-label="Private album" href="#album">${icon("Camera")}</a>` : ""}${button("search", "Search", "Search textbook (/)")}${button("night", s.night ? "Sun" : "Moon", s.night ? "Light mode" : "Dark mode")}<i></i><button class="profile" data-action="profile" aria-label="Ryan’s settings and progress" title="Ryan’s settings and progress">R</button></div>
     </div>`;
   $("footer").innerHTML =
@@ -267,12 +265,6 @@ function results() {
            : '<p class="empty">No matches here. Try another tab or a shorter search.</p>'
    }`;
 }
-function notebook() {
-  const entries = Object.keys(s.notes).filter((key) => s.notes[key]?.trim());
-  main.innerHTML = `<section class="narrow">${heading("Notebook", "Your notes stay in this browser. Open a lesson to write or edit a note.")}
-    ${privateSite ? `<a class="secondary" href="#album">${icon("Camera")} My private album</a>` : ""}${entries.map((key) => `<a class="paper memo" href="${link(+key)}"><span class="eyebrow">Chapter ${lessons[key].c + 1} · ${esc(lessons[key].title)} ${icon("Pencil", 15)}</span><p dir="auto">${esc(s.notes[key])}</p></a>`).join("") || `<div class="empty">${icon("NotebookPen", 32)}<h3>What do you want to remember?</h3><p>Try writing down a phrase you’d like to say at your next family dinner.</p><a class="primary" href="${link(nextLesson())}">Open lesson ${arrow}</a></div>`}
-  </section>`;
-}
 function numberPage() {
   main.innerHTML = `<section class="narrow"><div class="pagehead">
     <a class="back" href="#guide">${icon("ArrowLeft", 17)} Alphabet & sounds</a>
@@ -406,7 +398,7 @@ function profile() {
           `<label class="setting">${label}<input type="checkbox" data-pref="${key}" ${s[key] ? "checked" : ""}></label>`,
       )
       .join("")}
-    <p class="help">${privateSite ? 'Completed lessons sync across devices. Only your total is shared with Hossein. Notes and practice history stay in this browser. <a href="#race">View standings</a>' : "Your notes and progress are saved only in this browser."} Export a copy to move them between devices.</p>
+    <p class="help">${privateSite ? 'Completed lessons sync across devices. Only your total is shared with Hossein. Your practice history stays in this browser. <a href="#race">View standings</a>' : "This browser stores your progress and settings."} Export a private backup to move your data to another device.</p>
     <div class="row"><button class="secondary" data-action="export">${icon("Download")} Export</button><label class="secondary">${icon("Upload")} Import<input type="file" id="import" accept=".json" class="hiddenfile"></label></div>`,
   );
 }
@@ -422,7 +414,6 @@ function refresh() {
   else if (page === "lesson") reader(id);
   else if (page === "practice") practice();
   else if (page === "phrases" || page === "search") library();
-  else if (page === "notes") notebook();
   else if (page === "guide") guide();
   else if (page === "numbers") numberPage();
   else home();
@@ -441,7 +432,6 @@ function route() {
     "practice",
     "search",
     "phrases",
-    "notes",
     "guide",
     "numbers",
     "tea",
@@ -491,6 +481,8 @@ function route() {
   window.scrollTo(0, 0);
   if (page === "race" && document.readyState === "complete") syncRace();
   if (page !== "search") main.focus({ preventScroll: true });
+  if (page === "lesson" && activity === "speak")
+    document.querySelector(".stages").scrollIntoView({ block: "start" });
   if (page === "lesson" && mapLink) {
     const line = id * 4 + Number(mapLink[1]) - 1;
     const toggle = document.querySelector('[data-action="map/' + line + '"]');
@@ -548,7 +540,7 @@ document.addEventListener("change", async (e) => {
       const next = parse(JSON.parse(await file.text()));
       if (
         confirm(
-          "Replace this browser’s progress, notes and preferences with the exported copy?",
+          "Replace the study data and settings saved in this browser with this backup?",
         )
       ) {
         if (privateSite) next.done = [...new Set([...s.done, ...next.done])];
@@ -562,21 +554,6 @@ document.addEventListener("change", async (e) => {
       toast("Choose a valid Ketâb progress file.");
       dialog.close();
     }
-  }
-});
-document.addEventListener("input", (e) => {
-  if (e.target.id === "note") {
-    s.notes[id] = e.target.value;
-    const stored = save();
-    clearTimeout(noteTimer);
-    if (!stored) {
-      $("#saved").textContent = "Not saved · Export a copy";
-      return;
-    }
-    $("#saved").textContent = "Saving…";
-    noteTimer = setTimeout(() => {
-      if ($("#saved")) $("#saved").textContent = "Saved locally";
-    }, 350);
   }
 });
 document.addEventListener("keydown", (ev) => {
@@ -619,6 +596,15 @@ document.addEventListener("keydown", (ev) => {
 document.addEventListener(
   "click",
   (ev) => {
+    if (
+      isRecording() &&
+      ev.target.closest(".page") &&
+      ev.target.closest("button") &&
+      !ev.target.closest('[data-action="record"]')
+    ) {
+      ev.stopPropagation();
+      return toast("Stop your recording first.");
+    }
     const sound = ev.target.closest("[data-term]")?.dataset.term;
     if (sound && !micInUse()) speak(wordClip(sound), false, true);
   },

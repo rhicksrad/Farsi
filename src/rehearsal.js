@@ -5,7 +5,7 @@ import { align } from "./readings.js";
 import { compareWords } from "./recall.js";
 import { correction } from "./corrections.js";
 import { bookmark } from "./shared.js";
-import { prepareWord, speak } from "./media.js";
+import { prepareWord, compareTake } from "./media.js";
 
 export function feedback(w, input) {
   const result = compareWords(w, input);
@@ -54,17 +54,7 @@ export function rehearseAction(btn, w) {
     if (count >= words.length) btn.hidden = true;
     return;
   }
-  if (btn.dataset.action === "hearBoth") {
-    const audio = card.querySelector("#replay audio");
-    if (audio)
-      speak(w.id, false, true, () => {
-        if (audio.isConnected) {
-          audio.currentTime = 0;
-          audio.play().catch(() => audio.focus());
-        }
-      });
-    return;
-  }
+  if (btn.dataset.action === "hearBoth") return compareTake(w.id);
   const input = card.querySelector(".response-input");
   const revealed = card.querySelector(".answer-check");
   const hint = card.querySelector('[data-action="cueWord"]');

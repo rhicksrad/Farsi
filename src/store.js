@@ -71,6 +71,7 @@ export function parse(data) {
     )
       state.drafts[+id] = {
         step: draft.step,
+        ...(draft.reply === 1 ? { reply: 1 } : {}),
         picks: [...new Set(draft.picks)],
       };
   return state;
