@@ -78,7 +78,7 @@ function read(l) {
   return `<div class="between listenbar"><span>Conversation</span>
     ${privateSite ? `<button class="ask-line" data-action="askArash" aria-haspopup="dialog">${icon("MessageCircle", 17)} Ask Arash</button>` : ""}
     <button data-action="listen">${icon("Play")} Listen</button></div>
-    <div class="map-bar"><span>Tap any word to explore</span><button role="switch" aria-checked="${s.maps}" data-action="mapMode">Always show maps <i></i></button></div>
+    <div class="map-bar"><span>Tap any word to explore</span><button role="switch" aria-checked="${s.showWordMaps}" data-action="mapMode">Always show maps <i></i></button></div>
     ${transcript(l)}
     ${l.id === 0 ? `<div class="tea-pair"><div><strong>That extra “ee”</strong><p>Both mean tea. Listen to the ending you hear in the café.</p></div><div class="row">${play(488)}${fa("چای")} ${play(1264)}${fa("چایی")}</div></div>` : ""}
     ${lessonCoach(l.id)}
@@ -174,7 +174,7 @@ function activity(id) {
     build,
     speakPage,
   ][d.step](lessons[id], d);
-  if (s.maps && d.step === 0) openMaps();
+  if (s.showWordMaps && d.step === 0) openMaps();
 }
 function finish(id) {
   const l = lessons[id];

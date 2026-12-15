@@ -19,7 +19,8 @@ export const empty = () => ({
   large: false,
   slow: false,
   roman: true,
-  maps: false,
+  // Older saves wrote maps: false even when the reader never touched the switch.
+  showWordMaps: true,
   layout: "grid",
 });
 export function parse(data) {
@@ -29,7 +30,7 @@ export function parse(data) {
     "large",
     "slow",
     "roman",
-    "maps",
+    "showWordMaps",
     "george",
     "illustrated",
   ])

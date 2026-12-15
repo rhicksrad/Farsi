@@ -625,10 +625,10 @@ document.addEventListener("click", async (ev) => {
   const n = +arg;
   switch (action) {
     case "mapMode":
-      s.maps = !s.maps;
-      btn.setAttribute("aria-checked", String(s.maps));
+      s.showWordMaps = !s.showWordMaps;
+      btn.setAttribute("aria-checked", String(s.showWordMaps));
       save();
-      return openMaps(s.maps);
+      return openMaps(s.showWordMaps);
     case "map":
       return showMap(btn, arg).catch(() =>
         toast("Couldn’t load the word map. Try again."),

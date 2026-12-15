@@ -91,3 +91,18 @@ test("progress round-trips without accepting invalid lesson and audio IDs", () =
   );
   assert.throws(() => parse({}));
 });
+
+test("word maps start open on new and existing devices and remember a later opt-out", () => {
+  assert.equal(empty().showWordMaps, true);
+  const saved = parse({
+    maps: false,
+    done: [5],
+    saved: [],
+    notes: { 5: "Review" },
+  });
+  assert.equal(saved.showWordMaps, true);
+  assert.deepEqual(saved.done, [5]);
+  assert.equal(saved.notes[5], "Review");
+  saved.showWordMaps = false;
+  assert.equal(parse(JSON.parse(JSON.stringify(saved))).showWordMaps, false);
+});
