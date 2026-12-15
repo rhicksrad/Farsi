@@ -32,8 +32,17 @@ import {
 } from "./course.js";
 import { state as s, save, today, toast, parse } from "./store.js";
 import { icon, esc, fa, num, button, play, arrow } from "./ui.js";
-import { speak, silence, record, release, prepareWord } from "./media.js";
+import {
+  speak,
+  silence,
+  record,
+  release,
+  prepareWord,
+  isRecording,
+} from "./media.js";
 import { reader, lessonAction, resetLesson, voicePrompt } from "./reader.js";
+import { showMap, askableLine, openMaps } from "./word-map.js";
+import "./ask.css";
 
 const $ = (selector) => document.querySelector(selector);
 const main = $("main");
@@ -70,6 +79,24 @@ let page,
   query = "",
   noteTimer;
 const link = (i) => "#lesson/" + (i + 1);
+async function askArash(mode) {
+  if (!privateSite || dialog.open) return;
+  const route = location.hash;
+  try {
+    const { openTutor } = await import("./live-tutor.js");
+    if (location.hash !== route || dialog.open) return;
+    if (
+      isRecording() ||
+      document.querySelector(
+        '[data-deck="mic"].live, [data-deck="mic"]:disabled',
+      )
+    )
+      return toast("Finish your recording first, then ask Arash.");
+    openTutor({ page, id, rows, mode });
+  } catch {
+    toast("Couldn’t open Arash. Check your connection and try again.");
+  }
+}
 const thumbnail = (c) => `./book/compact/folio/${c + 1}.webp`;
 function nextLesson() {
   const i = s.last ?? 0;
@@ -101,7 +128,7 @@ function chrome() {
   $("header").innerHTML = `<div class="wrap bar">
     <a class="brand" href="#home"><img src="./book/seal.svg" alt="">Ketâb</a>
     <nav>${nav.map(([path, symbol, name]) => `<a href="#${path}" ${page === path || (path === "home" && ["lesson", "guide", "numbers"].includes(page)) ? 'aria-current="page"' : ""}>${icon(symbol)}<span class="long-name">${name}</span><span class="short-name">${{ home: "Book", phrases: "Phrases", notes: "Notes" }[path] ?? name}</span>${path === "practice" && due().length ? '<i class="due"></i>' : ""}</a>`).join("")}</nav>
-    <div class="actions">${privateSite ? `<a class="tool" title="Private album" aria-label="Private album" href="#album">${icon("Camera")}</a>` : ""}${button("search", "Search", "Search textbook (/)")}${button("night", s.night ? "Sun" : "Moon", s.night ? "Light mode" : "Dark mode")}<i></i><button class="profile" data-action="profile" aria-label="Ryan’s settings and progress" title="Ryan’s settings and progress">R</button></div>
+    <div class="actions">${privateSite ? `<button class="ask-arash" data-action="askArash" aria-label="Ask Arash" aria-haspopup="dialog">${portrait}<span>Ask<span class="ask-name"> Arash</span></span></button><a class="tool" title="Private album" aria-label="Private album" href="#album">${icon("Camera")}</a>` : ""}${button("search", "Search", "Search textbook (/)")}${button("night", s.night ? "Sun" : "Moon", s.night ? "Light mode" : "Dark mode")}<i></i><button class="profile" data-action="profile" aria-label="Ryan’s settings and progress" title="Ryan’s settings and progress">R</button></div>
     </div>`;
   $("footer").innerHTML =
     `<div class="wrap"><a href="#home">${icon("BookOpen")} Everyday Farsi</a>
@@ -167,7 +194,7 @@ const item = (word) => {
   return `<article class="entry">
   ${play(word.id)}
   <div><strong>${esc(word.en)}</strong>${s.roman ? `<small>${esc(word.say)}</small>` : ""}</div>
-  ${fa(word.fa, word.say)}
+  ${askableLine(word)}
   <div class="tools">${destination ? `<a class="tool" title="Open in context" aria-label="Open in context" href="${destination}">${icon("ArrowUpRight")}</a>` : ""}${correction(word.id)}${bookmark(word.id)}</div></article>`;
 };
 function heading(title, sub) {
@@ -429,12 +456,13 @@ function route() {
     id = teaToday();
   if (page === "arash" && !expressions[id]) id = s.street;
   if (page === "tape" && !tracks[id]) id = s.tape;
+  const mapLink = /^map-([1-4])-(\d{1,2})$/.exec(activity);
   if (page === "lesson") {
     if (!lessons[id]) page = "home";
     else {
-      if (activity === "speak") {
+      if (activity === "speak" || mapLink) {
         const draft = (s.drafts[id] ??= { step: 0, picks: [] });
-        draft.step = 3;
+        draft.step = mapLink ? 0 : 3;
         history.replaceState(null, "", link(id));
       }
       s.last = id;
@@ -462,6 +490,21 @@ function route() {
   window.scrollTo(0, 0);
   if (page === "race" && document.readyState === "complete") syncRace();
   if (page !== "search") main.focus({ preventScroll: true });
+  if (page === "lesson" && mapLink) {
+    const line = id * 4 + Number(mapLink[1]) - 1;
+    const toggle = document.querySelector('[data-action="map/' + line + '"]');
+    if (toggle)
+      showMap(toggle, line + "-" + (Number(mapLink[2]) - 1), true).catch(() =>
+        toast("Couldn’t load the word map. Try again."),
+      );
+  }
+  if (
+    privateSite &&
+    (path === "ask" || (page === "lesson" && activity === "ask"))
+  ) {
+    history.replaceState(null, "", page === "lesson" ? link(id) : "#home");
+    askArash();
+  }
 }
 window.addEventListener("hashchange", route);
 window.addEventListener("storage", (event) => {
@@ -556,6 +599,7 @@ document.addEventListener("keydown", (ev) => {
   }
   if (
     dialog.open ||
+    ev.target.closest(".ask-sheet") ||
     ev.target.matches("textarea, input, select") ||
     ev.altKey ||
     ev.ctrlKey ||
@@ -580,6 +624,17 @@ document.addEventListener("click", async (ev) => {
   const [action, arg] = btn.dataset.action.split("/");
   const n = +arg;
   switch (action) {
+    case "mapMode":
+      s.maps = !s.maps;
+      btn.setAttribute("aria-checked", String(s.maps));
+      save();
+      return openMaps(s.maps);
+    case "map":
+      return showMap(btn, arg).catch(() =>
+        toast("Couldn’t load the word map. Try again."),
+      );
+    case "askArash":
+      return askArash(arg);
     case "cueWord":
     case "hearAnswer":
     case "hearBoth":

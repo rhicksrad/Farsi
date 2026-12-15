@@ -1,5 +1,7 @@
 import { align, phonetic } from "./readings.js";
 import {
+  Network,
+  Send,
   Trophy,
   BookOpen,
   NotebookPen,
@@ -56,6 +58,8 @@ import {
 } from "lucide";
 
 const icons = {
+  Network,
+  Send,
   Trophy,
   BookOpen,
   NotebookPen,

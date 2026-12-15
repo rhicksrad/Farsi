@@ -1,3 +1,4 @@
+import { askableLine } from "./word-map.js";
 import { register, suggestion } from "./register.js";
 import { contextLink } from "./lookup.js";
 import { soundGuide } from "./readings.js";
@@ -12,7 +13,7 @@ export const portrait =
   '<img class="portrait" src="./book/compact/arash.webp" alt="Arash">';
 function example(w, label) {
   return `<section class="tone"><div class="between"><span class="eyebrow">${label}</span><span>${compare(w.id)}${correction(w.id)}${bookmark(w.id)}</span></div>
-    ${fa(w.fa, w.say)}${s.roman ? `<p class="saying">${esc(w.say)}</p>` : ""}
+    ${askableLine(w)}${s.roman ? `<p class="saying">${esc(w.say)}</p>` : ""}
     <div class="lineend">${play(w.id)}<strong>${esc(w.en)}</strong></div></section>`;
 }
 
@@ -35,7 +36,7 @@ function doubleAct(c) {
          w,
          i,
        ) => `<article class="line ${i ? "you" : ""}">${play(w.id)}<div class="speech"><small>${i ? "Nima" : "Arash"}${compare(w.id)}${correction(w.id)}</small><strong>${esc(w.en)}</strong></div>
-    <div class="translation">${fa(w.fa, w.say)}${s.roman ? `<small>${esc(w.say)}</small>` : ""}</div>${bookmark(w.id)}</article>`,
+    <div class="translation">${askableLine(w)}${s.roman ? `<small>${esc(w.say)}</small>` : ""}</div>${bookmark(w.id)}</article>`,
      )
      .join("")}
  </section>`;
@@ -48,7 +49,7 @@ function comparison(id) {
   return `<div class="manners ${tip.careful ? "caution" : ""}"><strong>Safe to say?</strong> ${esc(tip.advice)}</div>
  <div class="tones">${tip.careful ? polite + informal : informal + polite}</div>
  <p class="coachquote">${esc(e.note)}</p>
- <div class="row"><button class="secondary" data-action="testTone/${id}">${icon("Headphones")} Test my ear</button><button class="text" data-action="ask/${id}">Practise with Arash ${icon("MessageCircle", 17)}</button></div>`;
+ <div class="row"><button class="secondary" data-action="testTone/${id}">${icon("Headphones")} Test my ear</button>${__KETAB_CLOUD__ ? `<button class="secondary" data-action="askArash/tone" aria-haspopup="dialog">${icon("MessageCircle", 17)} Ask Arash</button>` : ""}<button class="text" data-action="ask/${id}">${__KETAB_CLOUD__ ? "ChatGPT voice prompt" : "Practise with Arash"} ${icon("ExternalLink", 17)}</button></div>`;
 }
 
 export function arash(id) {

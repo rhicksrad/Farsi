@@ -1,3 +1,4 @@
+import { askableLine } from "./word-map.js";
 import { icon, esc, play, fa, annotated } from "./ui.js";
 import { state as s } from "./store.js";
 import { align } from "./readings.js";
@@ -16,7 +17,7 @@ export function feedback(w, input) {
   return `<div class="try-feedback">${i >= 0 ? `<p>Listen for ${fa(...words[i])} in this version.</p>` : ""}<p class="help">Compare the meaning. Other ways of saying this can work too.</p></div>`;
 }
 export function answerLine(w, showEnglish = true) {
-  return `<div class="response-line">${play(w.id)}<div>${fa(w.fa, w.say)}
+  return `<div class="response-line">${play(w.id)}<div>${askableLine(w)}
  ${s.roman ? `<p class="sound-line">${esc(w.say)}</p>` : ""}
  ${showEnglish ? `<p>${esc(w.en)}</p>` : ""}</div>
  <div class="tools">${correction(w.id)}${bookmark(w.id)}</div></div>`;

@@ -156,6 +156,20 @@ async function finishList(bucket, path, submitted) {
   }
   throw Error("Retry later");
 }
+async function signatureFor(secret, message) {
+  const encode = (s) => new TextEncoder().encode(s);
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const tag = await crypto.subtle.sign("HMAC", key, encode(message));
+  return Array.from(new Uint8Array(tag), (n) =>
+    n.toString(16).padStart(2, "0"),
+  ).join("");
+}
 async function relay(env, ryan, endpoint) {
   const url = new URL(endpoint);
   if (
@@ -170,18 +184,7 @@ async function relay(env, ryan, endpoint) {
     throw Error("Race unavailable");
   const time = String(Date.now());
   const body = JSON.stringify({ ryan });
-  const encode = (s) => new TextEncoder().encode(s);
-  const key = await crypto.subtle.importKey(
-    "raw",
-    encode(env.BOOK_RACE_KEY),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
-  const tag = await crypto.subtle.sign("HMAC", key, encode(time + "." + body));
-  const signature = Array.from(new Uint8Array(tag), (n) =>
-    n.toString(16).padStart(2, "0"),
-  ).join("");
+  const signature = await signatureFor(env.BOOK_RACE_KEY, time + "." + body);
   const r = await fetch(url.href, {
     method: "POST",
     // The deployed Worker supports manual redirects. Reject 3xx below
@@ -268,15 +271,164 @@ async function race(request, env, prefix) {
   });
 }
 
+const tutorURL = "https://hossein.hicksfamily.app/api/farsi-tutor";
+const tutorLimit = 65536;
+const tutorReply = (status, data) =>
+  reply(status, JSON.stringify(data), { "Content-Type": "application/json" });
+const tutorError = (status, error) => tutorReply(status, { error });
+const tutorText = (s, max) =>
+  typeof s === "string" && s.length <= max && s.trim().length > 0;
+
+// Bound both requests and answers, including chunked bodies without a length.
+async function tutorJSON(message) {
+  // An upstream response may have been decompressed. Its wire length is
+  // not the size of the decoded stream, which is always capped below.
+  const length = message.headers.has("Content-Encoding")
+    ? null
+    : message.headers.get("Content-Length");
+  if (Number(length) > tutorLimit) throw new RangeError();
+  if (!message.body || (length !== null && !/^\d+$/.test(length)))
+    throw new Error();
+  const bytes = new Uint8Array(tutorLimit);
+  const reader = message.body.getReader();
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (size + value.byteLength > bytes.length) {
+      await reader.cancel();
+      throw new RangeError();
+    }
+    bytes.set(value, size);
+    size += value.byteLength;
+  }
+  if (length !== null && Number(length) !== size) throw new Error();
+  return JSON.parse(
+    new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, size)),
+  );
+}
+
+function validQuestion(data) {
+  return (
+    tutorText(data?.topic, 120) &&
+    tutorText(data.context, 2500) &&
+    Array.isArray(data.messages) &&
+    Object.keys(data).length === 3 &&
+    [1, 3, 5, 7].includes(data.messages.length) &&
+    data.messages.every(
+      (line, i) =>
+        line?.role === (i % 2 ? "assistant" : "user") &&
+        tutorText(line.content, i % 2 ? 3000 : 1000) &&
+        Object.keys(line).length === 2,
+    )
+  );
+}
+
+function validExample(example) {
+  const persian = /\p{Script=Arabic}/u;
+  return (
+    tutorText(example?.fa, 250) &&
+    tutorText(example.say, 250) &&
+    tutorText(example.en, 250) &&
+    persian.test(example.fa) &&
+    !persian.test(example.say + example.en) &&
+    example.fa.trim().split(/\s+/).length ===
+      example.say.trim().split(/\s+/).length
+  );
+}
+
+async function ask(request, env) {
+  const { method } = request;
+  let body = "";
+  if (method === "POST") {
+    if (
+      !/^application\/json(?:\s*;|$)/i.test(request.headers.get("Content-Type"))
+    )
+      return tutorError(415, "invalid");
+    try {
+      const data = await tutorJSON(request);
+      if (!validQuestion(data)) return tutorError(400, "invalid");
+      body = JSON.stringify(data);
+    } catch (err) {
+      return tutorError(err instanceof RangeError ? 413 : 400, "invalid");
+    }
+  }
+
+  const unavailable = () => tutorError(503, "unavailable");
+  if (!/^[a-f0-9]{64}$/.test(env.FARSI_TUTOR_KEY) || request.signal?.aborted)
+    return unavailable();
+  // A distinct signature authorizes only the tutor operation. Never forward
+  // the reader's identity, credentials, or headers. No redirects or retries
+  // for a question that may already have incurred a model charge.
+  let response;
+  try {
+    const time = String(Date.now());
+    const signature = await signatureFor(
+      env.FARSI_TUTOR_KEY,
+      "ketab-tutor-v1\n" + time + "\n" + method + "\n" + body,
+    );
+    response = await fetch(tutorURL, {
+      method,
+      redirect: "manual",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Tutor-Time": time,
+        "X-Tutor-Signature": signature,
+      },
+      body: method === "POST" ? body : undefined,
+      signal: AbortSignal.timeout(52000),
+    });
+  } catch {
+    return unavailable();
+  }
+
+  const incomplete = () => tutorError(502, "incomplete");
+  try {
+    const { status } = response;
+    if (status !== 200 && status !== 400) {
+      await response.body?.cancel();
+      if (status === 429) return tutorError(429, "busy");
+      if (status === 502) return incomplete();
+      return unavailable();
+    }
+    const data = await tutorJSON(response);
+    if (status === 400)
+      return tutorError(400, data?.error === "private" ? "private" : "invalid");
+    const { live, model, answer, examples } = data;
+    if (!tutorText(model, 100) || !/^[a-z0-9._-]+$/i.test(model))
+      return incomplete();
+    if (method === "GET")
+      return typeof live === "boolean"
+        ? tutorReply(200, { live, model })
+        : incomplete();
+    if (
+      !tutorText(answer, 1200) ||
+      /\p{Script=Arabic}/u.test(answer) ||
+      !Array.isArray(examples) ||
+      examples.length > 3 ||
+      !examples.every(validExample)
+    )
+      return incomplete();
+    return tutorReply(200, {
+      answer,
+      examples: examples.map(({ fa, say, en }) => ({ fa, say, en })),
+      model,
+    });
+  } catch {
+    return incomplete();
+  }
+}
+
 async function api(request, env, url) {
   const bucket = env.BUCKET;
   const user = request.headers.get("oai-authenticated-user-id");
   if (!user || /[\s,]/.test(user)) return reply(401);
   const path = url.pathname.slice(5);
   const item = slot(path);
-  if (path !== "album" && path !== "race" && !item) return reply(404);
-  const methods =
-    path === "race" ? ["POST"] : item ? ["GET", "PUT", "DELETE"] : ["GET"];
+  const methods = item
+    ? ["GET", "PUT", "DELETE"]
+    : { album: ["GET"], race: ["POST"], ask: ["GET", "POST"] }[path];
+  if (!Array.isArray(methods)) return reply(404);
   if (!methods.includes(request.method))
     return reply(405, null, { Allow: methods.join(", ") });
   if (request.method !== "GET") {
@@ -288,6 +440,7 @@ async function api(request, env, url) {
       return reply(403);
     }
   }
+  if (path === "ask") return ask(request, env);
   if (!bucket) return reply(503);
   const prefix = await namespace(user);
   if (path === "race") return race(request, env, prefix);

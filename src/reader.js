@@ -2,6 +2,7 @@ import { replies } from "./spoken.js";
 import { rehearsal } from "./rehearsal.js";
 import { scene } from "./illumination.js";
 import { racePanel, syncRace } from "./race.js";
+import { linkedLine, wordToggle, englishWords, openMaps } from "./word-map.js";
 import { align } from "./readings.js";
 import { correction, compare } from "./corrections.js";
 import { lessonCoach } from "./arash.js";
@@ -57,12 +58,13 @@ function chapterMenu(l) {
 }
 function line(w, hide = false) {
   return `<article class="line ${w.id % 2 ? "you" : ""}">${play(w.id)}
-  <div class="speech"><small>${w.id % 2 ? "You" : "Arash" + compare(w.id)}${correction(w.id)}</small><strong>${esc(w.en)}</strong></div>
+  <div class="speech"><small>${w.id % 2 ? "You" : "Arash" + compare(w.id)}${correction(w.id)}</small><strong>${hide ? esc(w.en) : englishWords(w)}</strong>${hide ? "" : wordToggle(w)}</div>
   <div class="translation">${
     hide
       ? `<button class="text" data-action="model/${w.id}">Show model ${icon("Eye")}</button>`
-      : fa(w.fa, w.say) + (s.roman ? `<small>${esc(w.say)}</small>` : "")
+      : linkedLine(w) + (s.roman ? `<small>${esc(w.say)}</small>` : "")
   }</div>
+  ${hide ? "" : '<div class="word-detail" id="why-' + w.id + '" hidden></div>'}
   ${bookmark(w.id)}</article>`;
 }
 function transcript(l, role = false) {
@@ -74,7 +76,9 @@ function transcript(l, role = false) {
 }
 function read(l) {
   return `<div class="between listenbar"><span>Conversation</span>
+    ${privateSite ? `<button class="ask-line" data-action="askArash" aria-haspopup="dialog">${icon("MessageCircle", 17)} Ask Arash</button>` : ""}
     <button data-action="listen">${icon("Play")} Listen</button></div>
+    <div class="map-bar"><span>Tap any word to explore</span><button role="switch" aria-checked="${s.maps}" data-action="mapMode">Always show maps <i></i></button></div>
     ${transcript(l)}
     ${l.id === 0 ? `<div class="tea-pair"><div><strong>That extra “ee”</strong><p>Both mean tea. Listen to the ending you hear in the café.</p></div><div class="row">${play(488)}${fa("چای")} ${play(1264)}${fa("چایی")}</div></div>` : ""}
     ${lessonCoach(l.id)}
@@ -127,7 +131,7 @@ function speakPage(l) {
   return `<h3>Take your part</h3><p>Listen to your partner and say each reply aloud before checking the model.</p>
   ${transcript(l, true)}
   ${rehearsal(replies[l.id], l.challenge, "Change the scene")}
-  <div class="row"><button class="secondary" data-action="duet/0">${icon("Languages")} Study together</button>
+  <div class="row">${privateSite ? `<button class="secondary" data-action="askArash/reply" aria-haspopup="dialog">${icon("MessageCircle")} Ask Arash</button>` : ""}<button class="secondary" data-action="duet/0">${icon("Languages")} Study together</button>
   <button class="secondary" data-action="voice">Practise in ChatGPT ${icon("ArrowUpRight")}</button></div>
     <div class="end">${primary("finish", "Finish lesson")}</div>`;
 }
@@ -170,6 +174,7 @@ function activity(id) {
     build,
     speakPage,
   ][d.step](lessons[id], d);
+  if (s.maps && d.step === 0) openMaps();
 }
 function finish(id) {
   const l = lessons[id];

@@ -19,6 +19,7 @@ export const empty = () => ({
   large: false,
   slow: false,
   roman: true,
+  maps: false,
   layout: "grid",
 });
 export function parse(data) {
@@ -28,6 +29,7 @@ export function parse(data) {
     "large",
     "slow",
     "roman",
+    "maps",
     "george",
     "illustrated",
   ])

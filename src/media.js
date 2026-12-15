@@ -121,6 +121,8 @@ export function speak(ids, model = false, replay = false, onEnd) {
 let recording,
   url,
   session = 0;
+export const isRecording = () =>
+  !!recording || !!document.querySelector('[data-action="record"]:disabled');
 export function release() {
   session++;
   recording?.stream.getTracks().forEach((t) => t.stop());

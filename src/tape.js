@@ -1,3 +1,4 @@
+import { askableLine } from "./word-map.js";
 import { audioSource, correction } from "./corrections.js";
 import { state as s, save, toast } from "./store.js";
 import { tracks, labels, tapeLines } from "./tracks.js";
@@ -170,7 +171,7 @@ function turn(w) {
   return `<article class="turn ${ryan ? "ryan" : ""}" data-turn="${w.id}">
    <div class="between"><div class="row"><small>${ryan ? "Ryan" : trackIndex < 2 || trackIndex === 5 ? "Family" : "Arash"}</small></div>
    <div class="tools">${ryan ? recButton(w.id) : ""}${play(w.id)}${correction(w.id)}${bookmark(w.id)}</div></div>
-   <div class="script-copy"><strong>${esc(w.en)}</strong><div>${fa(w.fa, w.say)}${s.roman ? `<small>${esc(w.say)}</small>` : ""}</div></div>
+   <div class="script-copy"><strong>${esc(w.en)}</strong><div>${askableLine(w)}${s.roman ? `<small>${esc(w.say)}</small>` : ""}</div></div>
    ${ryan ? `<details><summary>${icon("Lightbulb", 15)} Language note</summary><p>${esc(tracks[w.track].notes[(w.turn - 1) / 2])}</p></details>` : ""}
    </article>`;
 }
